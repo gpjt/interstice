@@ -1,0 +1,13 @@
+{"shots":[],"eval":[
+{"js":"['courtyard, up the steps, onto the terrace', __dbg.walk([0, 6],[0, -7])]","expect":["courtyard, up the steps, onto the terrace",{"x":0,"z":-6.78,"y":1.5,"reached":true}]},
+{"js":"['back down the steps', __dbg.walk([0, -7],[0, 0])]","expect":["back down the steps",{"x":0,"z":-0.21,"y":0,"reached":true}]},
+{"js":"['into the side of the steps (stopped by the low wall, near x=2.7)', __dbg.walk([5, -3.5],[0, -3.5])]","expect":["into the side of the steps (stopped by the low wall, near x=2.7)",{"x":2.68,"z":-3.5,"y":0,"reached":false}]},
+{"js":"['along the terrace', __dbg.walk([0, -6],[6, -6])]","expect":["along the terrace",{"x":5.76,"z":-6,"y":1.5,"reached":true}]},
+{"js":"['off the edge of the terrace (stopped: too far to drop)', __dbg.walk([6, -6],[6, 0])]","expect":["off the edge of the terrace (stopped: too far to drop)",{"x":6,"z":-5.01,"y":1.5,"reached":false}]},
+{"js":"['into the yellow wall (stopped near z=3.9)', __dbg.walk([5, 6],[5, 0])]","expect":["into the yellow wall (stopped near z=3.9)",{"x":5,"z":3.88,"y":0,"reached":false}]},
+{"js":"['past the end of the yellow wall', __dbg.walk([8, 6],[8, 1])]","expect":["past the end of the yellow wall",{"x":8,"z":1.23,"y":0,"reached":true}]},
+{"js":"['past the pillar, sliding round it', __dbg.walk([-5.7, 4],[-5.7, -4])]","expect":["past the pillar, sliding round it",{"x":-5.66,"z":-3.76,"y":0,"reached":true}]},
+{"js":"['into the portal (stopped at the sheet, near x=9.9)', __dbg.walk([5, 0],[12, 0])]","expect":["into the portal (stopped at the sheet, near x=9.9)",{"x":9.92,"z":0,"y":0,"reached":false}]},
+{"js":"['into the south wall (stopped near z=9.6)', __dbg.walk([0, 6],[0, 14])]","expect":["into the south wall (stopped near z=9.6)",{"x":0,"z":9.62,"y":0,"reached":false}]},
+{"js":"['behind the portal and in line with it (not taken through: null)', (__dbg.view({ walk: [12, 0], yaw: 270 }), __dbg.portalTaken || null)]","expect":["behind the portal and in line with it (not taken through: null)",null]}
+]}

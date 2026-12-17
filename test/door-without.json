@@ -1,0 +1,6 @@
+{"w":900,"h":600,"noStatic":true,"eval":[
+{"js":"window.__dbg.loaded().then((came) => came.some(Boolean))","expect":false},
+{"js":"window.__dbg.portalHasPicture()","expect":false}
+],"shots":[
+{"out":"shots/door_without.jpg","walk":[4.5,0],"yaw":270}
+]}

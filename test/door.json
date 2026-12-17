@@ -1,0 +1,9 @@
+{"w":900,"h":600,"eval":[
+{"js":"window.__dbg.loaded().then((came) => came.length > 0 && came.every(Boolean))","expect":true},
+{"js":"window.__dbg.portalHasPicture()","expect":true}
+],"shots":[
+{"out":"shots/door.jpg","walk":[4.5,0],"yaw":270},
+{"out":"shots/door_close.jpg","walk":[8.2,0.3],"yaw":270},
+{"out":"shots/door_aslant.jpg","walk":[7,5],"yaw":300},
+{"out":"shots/door_far.jpg","walk":[-8,-6],"yaw":250}
+]}
