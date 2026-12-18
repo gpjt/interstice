@@ -1,0 +1,4 @@
+{"timeout":60000,"cfg":{"manual":true,"server":null,"sound":{"u":0.8,"still":true}},"shots":[],"eval":[
+{"js":"['every sound is made once and nothing falls over', __dbg.soundCheck()]","expect":["every sound is made once and nothing falls over","running, 5 portals, 4 voices"]},
+{"js":"__dbg.chantHeard().then((notes) => ['the two sides of the choir sing the opening of Flow, my tears (measured from what sounds)', notes.join(' ')])","expect":["the two sides of the choir sing the opening of Flow, my tears (measured from what sounds)","A G F E C B A G#"]}
+]}

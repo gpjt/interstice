@@ -95,12 +95,28 @@ walls and in the piers where there is nothing to stand on, some of them
 on their sides or upside down. Flights of steps whose undersides are
 also flights of steps.
 
-**Sound.** No music. The visitor's own footsteps, given back by a very
-large building; now and then someone else's, far off, where nobody is;
-a pen on paper; a page turned; the building settling; and close to a
-portal a little of what is on its other side. All of it is made by the
-page from noise and a few tones: nothing is downloaded. It starts at
-the visitor's first key or touch, and the Sound button turns it off.
+**Sound.** Mostly silence. The visitor makes no footsteps: a robe
+moves as they walk, and the building gives each tread back a moment
+later, low and from nowhere. Now and then someone else walks, far
+off, where nobody is; a pen on paper; a page turned; the building
+settling; and close to a portal a little of what is on its other
+side.
+
+And a chant, far away, which comes for a minute and is gone for one
+or two. It is the opening of John Dowland's "Flow, my tears" (1600),
+very slowly: four notes falling by step, A G F E, answered a third
+higher, C B A G sharp, by the two sides of a choir over a held A and
+E. It is loudest out over the well and faint in the galleries, and is
+meant to be hardly noticed. Its pitch follows the visitor's height,
+one octave to a turn of the tower, and every voice sounds in four
+octaves at once, fading out above and below: so climbing carries the
+chant up and it is never any higher, as the stairs are.
+
+All of it is made by the page from noise and a few tones: nothing is
+downloaded. It starts at the visitor's first key or touch, and the
+Sound button turns it off. `#chant=loud`, `#chant=still` and
+`#chant=off` after the address are for trying the chant
+(`src/70-sound.js` says what each does).
 
 ## Places
 
@@ -268,9 +284,20 @@ writing desk for him to stand at has not been built.
   Later the same day, the newels and the balustrades beside the
   bridges, which he said had put right what he had found.
 - **Not checked by anyone**:
-  - **How it sounds.** The sound code runs without error in the tests'
-    browser and reports that it is playing; nobody has listened to it.
-    Loudness, and whether the footsteps are convincing, are untried.
+  - **How it sounds.** The owner listened to the first cut and
+    called its footsteps comical; they are gone. He has listened to
+    the chant on a desktop (18 December 2026): it "sounds more like
+    an organ than voices, but that's no bad thing", it "works pretty
+    well" at its ordinary loudness, and the rising pitch was "a bit
+    odd the first time" and then liked. He did not notice the robe or
+    the treads, which may mean they are too quiet: not yet settled.
+    Nobody has heard any of it on a phone. The rest is measured in
+    the tests' browser: the choir sings the notes it should (a test), and the
+    parts stand in this relation, as loudness at the output: close to
+    the loudest portal about -44 dB; walking, robe and treads
+    together, about -42; the chant out over the well about -48 and in
+    a gallery about -60. Whether that is a robe, a building and a
+    choir, or hiss, thumps and an organ, only ears can say.
   - **How fast it is.** The tests' browser draws in software. At a
     desktop's settings the arrival view is about 395,000 triangles in
     12 draws; at a phone's, about 230,000. The hatching also costs more
@@ -346,6 +373,14 @@ Choices that someone might otherwise undo by accident.
 - **Sound is on unless turned off**, and the choice is kept in the
   browser. A browser plays nothing before the first key or touch in
   any case.
+- **No footsteps, and a chant.** The brief asked for footsteps and
+  "probably no continuous background music". The first cut's
+  footsteps did not work, and the owner chose a robe and the
+  building's answer in their place, and asked for a chant "very
+  background", swelling up the well, with "Flow, my tears" as its
+  tune and recognisable as that (18 December 2026). It comes and
+  goes, so there is still silence. Tying its pitch to height was the
+  agent's suggestion; `#chant=still` is how to hear it without.
 - **The sideways repeat is not walkable**, because the server would
   refuse the jump. If `wwwad-core` ever lets a place declare itself
   periodic, the broken bridges could be finished.

@@ -1,18 +1,37 @@
 // ===========================================================================
-// Sound. There is no music. There are the visitor's own footsteps, which a
-// very large building gives back some time afterwards; now and then someone
-// else's, far off, where nobody is; a pen on paper; a page turned; the
-// building settling; and, close to a portal, a little of what is on its other
-// side. Most of the time there is nothing, which is the point.
+// Sound. Most of the time there is nothing, which is the point.
+//
+// What the visitor makes: no footsteps. A robe moves as they walk, and the
+// building gives each tread back some time afterwards, low and from nowhere in
+// particular. (The first cut had footsteps, made of noise. They sounded like
+// taps, and came five to the second: the owner called them comical.)
+//
+// What the building makes: now and then someone else walking, far off, where
+// nobody is; a pen on paper; a page turned; the building settling; and, close
+// to a portal, a little of what is on its other side.
+//
+// And a chant, far away, which comes and goes: see "The chant", below.
 //
 // Nothing is downloaded: every sound is made here, from noise and a few tones,
 // when the page opens. A browser lets a page make no sound until the visitor
 // has touched it, so the sound begins at their first key or touch. The Sound
 // button turns it off and on, and the choice is remembered in this browser.
 // Under test there is no sound unless the test asks (TEST.sound).
+//
+// Nobody who wrote this could hear it. To try things from the address bar:
+//   #chant=loud    the chant several times louder, and hardly a pause between
+//   #chant=still   the chant keeps one pitch, whatever storey the visitor is on
+//   #chant=off     no chant
+// (together with a comma: #chant=loud,still). Reload after changing it.
 // ===========================================================================
 
-const sound = { on: true, ctx: null, out: null, hall: null, far: null, portals: [], lastStep: 0, next: {} };
+const sound = { on: true, ctx: null, out: null, hall: null, far: null, portals: [], next: {}, since: 0, at: null, choir: [], key: 0, opt: null };
+{
+  const asked = (new URLSearchParams(location.hash.replace(/^#/, '')).get('chant') || '').split(',');
+  // u: the length of the chant's shortest beat, in seconds. A test may ask for it quicker.
+  sound.opt = Object.assign({ loud: asked.includes('loud'), still: asked.includes('still'), off: asked.includes('off'), u: 1.5 }, (TEST && typeof TEST.sound === 'object' && TEST.sound) || {});
+}
+const ease = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 try { sound.on = localStorage.getItem('interstice-sound') !== 'off'; } catch (err) { /* a browser that keeps nothing: sound stays on */ }
 
 function soundButton() {
@@ -60,8 +79,19 @@ function startSound() {
     src.connect(band); band.connect(breath); breath.connect(gain); gain.connect(sound.out); gain.connect(sound.hall); src.start();
     sound.portals.push({ view, gain, loud });
   }
+  // The robe: noise through two bands, a hiss of cloth and the weight of it, silent until the visitor moves (soundFrame).
+  {
+    const src = ctx.createBufferSource(); src.buffer = sound.noise; src.loop = true;
+    const hiss = ctx.createBiquadFilter(); hiss.type = 'bandpass'; hiss.frequency.value = 2400; hiss.Q.value = 0.7;
+    const body = ctx.createBiquadFilter(); body.type = 'bandpass'; body.frequency.value = 650; body.Q.value = 0.9;
+    const weight = ctx.createGain(); weight.gain.value = 0.5; const away = ctx.createGain(); away.gain.value = 0.5;
+    sound.cloth = ctx.createGain(); sound.cloth.gain.value = 0; sound.hiss = hiss;
+    src.connect(hiss); hiss.connect(sound.cloth); src.connect(body); body.connect(weight); weight.connect(sound.cloth);
+    sound.cloth.connect(sound.out); sound.cloth.connect(away); away.connect(sound.hall); src.start();
+  }
+  if (!sound.opt.off) raiseChoir();
   const now = ctx.currentTime;
-  sound.next = { steps: now + 25 + 30 * Math.random(), pen: now + 8 + 10 * Math.random(), page: now + 30 + 20 * Math.random(), creak: now + 40 + 40 * Math.random() };
+  sound.next = { steps: now + 25 + 30 * Math.random(), pen: now + 8 + 10 * Math.random(), page: now + 30 + 20 * Math.random(), creak: now + 40 + 40 * Math.random(), chant: now + (sound.opt.loud ? 2 : 9) };
 }
 
 // A burst of the noise through a filter: from, to: the band it sweeps; len: seconds; loud; where it goes.
@@ -73,24 +103,130 @@ function rustle(at, from, to, len, loud, into, q = 1.2) {
   src.connect(band); band.connect(gain); for (const node of into) gain.connect(node);
   src.start(at, Math.random() * 1.5, len + 0.05);
 }
-// A footfall: the tap of a heel and the weight behind it.
-function footfall(at, loud, into) {
+// A tread: the weight of a foot coming down, with no tap to it. It goes only to what is far off (sound.far), so that
+// nothing of it is heard but what the building gives back.
+function tread(at, loud) {
   const ctx = sound.ctx, pitch = 0.85 + 0.3 * Math.random();
-  rustle(at, 1500 * pitch, 500 * pitch, 0.07, loud, into, 0.9);
+  rustle(at, 420 * pitch, 160, 0.11, loud * 0.5, [sound.far], 0.8);
   const thud = ctx.createOscillator(), gain = ctx.createGain();
-  thud.frequency.setValueAtTime(120 * pitch, at); thud.frequency.exponentialRampToValueAtTime(55, at + 0.09);
-  gain.gain.setValueAtTime(loud * 0.9, at); gain.gain.exponentialRampToValueAtTime(0.0008, at + 0.11);
-  thud.connect(gain); for (const node of into) gain.connect(node); thud.start(at); thud.stop(at + 0.13);
+  thud.frequency.setValueAtTime(85 * pitch, at); thud.frequency.exponentialRampToValueAtTime(48, at + 0.1);
+  gain.gain.setValueAtTime(loud, at); gain.gain.exponentialRampToValueAtTime(0.0008, at + 0.14);
+  thud.connect(gain); gain.connect(sound.far); thud.start(at); thud.stop(at + 0.16);
 }
+
+// --- The chant ---------------------------------------------------------------------------
+// Far away, somebody is singing the opening of John Dowland's "Flow, my tears" (1600), very slowly: four notes falling by
+// step, A G F E, and the answer a third higher, C B A G sharp. One side of a choir sings the first and the other the
+// second, twice over, above a held A and E; then all of them come to rest on A and E, and there is a long silence. It is
+// meant to be hardly noticed: loudest out over the well, fainter in the galleries.
+//
+// Its pitch follows the visitor's height: once round the tower is one octave. And each voice is sung in four octaves at
+// once, loudest near the middle of a man's voice and fading to nothing above and below (a Shepard tone). So climbing
+// carries the chant up, and it is never any higher: the sound of the staircase that comes back to where it started.
+// At the seam, where the visitor's height drops by a whole period, every voice drops an octave and sounds the same.
+//
+// A voice is a sawtooth through three bands, which is roughly what a mouth does to a throat. It would not pass for a
+// singer close to. Through five seconds of the building, and this quietly, it may.
+const CHANT = { A: 110, centre: 205, spread: 0.6, octaves: [-1, 0, 1, 2] };
+const TEARS = [
+  [[0, 3], [-2, 0.5], [-4, 0.5], [-5, 4]],      // Flow, my tears: semitones from A, and beats
+  [[3, 1.5], [2, 0.5], [0, 1], [-1, 4]],        // fall from your springs
+];
+const VOWELS = { o: [[430, 4, 1], [820, 6, 0.5], [2500, 8, 0.12]], a: [[620, 4, 1], [1080, 6, 0.6], [2500, 8, 0.15]], u: [[320, 4, 1], [700, 6, 0.25], [2300, 8, 0.05]] };
+
+// One side of the choir. `flat`: how many cents out of tune with the others it is, which is what makes them several.
+function chantVoice(vowel, flat, loud) {
+  const ctx = sound.ctx, raw = ctx.createGain(), env = ctx.createGain(), level = ctx.createGain();
+  env.gain.value = 0; level.gain.value = loud;
+  const waver = ctx.createOscillator(), depth = ctx.createGain(); waver.frequency.value = 4.6 + Math.random(); depth.gain.value = 6; waver.connect(depth); waver.start();
+  const parts = CHANT.octaves.map((k) => {
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'sawtooth'; osc.frequency.value = CHANT.A * 2 ** k; osc.detune.value = flat; gain.gain.value = 0;
+    depth.connect(osc.detune); osc.connect(gain); gain.connect(raw); osc.start();
+    return { osc, gain, k };
+  });
+  for (const [freq, q, much] of VOWELS[vowel]) {
+    const band = ctx.createBiquadFilter(), g = ctx.createGain(); band.type = 'bandpass'; band.frequency.value = freq; band.Q.value = q; g.gain.value = much;
+    raw.connect(band); band.connect(g); g.connect(env);
+  }
+  const chest = ctx.createBiquadFilter(), g = ctx.createGain(); chest.type = 'lowpass'; chest.frequency.value = 380; g.gain.value = 0.35; raw.connect(chest); chest.connect(g); g.connect(env);
+  env.connect(level); level.connect(sound.chant);
+  return { parts, raw, env, flat, notes: [{ t: 0, semi: 0 }] };
+}
+function raiseChoir() {
+  const ctx = sound.ctx;
+  sound.chant = ctx.createGain(); sound.chant.gain.value = 0;
+  const dull = ctx.createBiquadFilter(); dull.type = 'lowpass'; dull.frequency.value = 2200;
+  const near = ctx.createGain(); near.gain.value = 0.12;                      // a very little of it straight to the ear; the rest by way of the building
+  sound.chant.connect(dull); dull.connect(sound.hall); dull.connect(near); near.connect(sound.out);
+  sound.choir = [chantVoice('o', -5, 1), chantVoice('a', 6, 1), chantVoice('u', 2, 0.6), chantVoice('u', -3, 0.6)];      // the two sides, and those who hold A and E under them
+}
+// A voice sings these notes from `at`, joined up, and is silent again afterwards. Gives when it ends.
+function sing(voice, at, notes, u) {
+  let t = at;
+  for (const [semi, beats] of notes) {
+    for (const p of voice.parts) {
+      const f = CHANT.A * 2 ** (p.k + semi / 12);
+      if (t === at) p.osc.frequency.setValueAtTime(f, at); else p.osc.frequency.setTargetAtTime(f, t, 0.05);      // a singer slides a little from one note to the next
+    }
+    voice.notes.push({ t, semi }); t += beats * u;
+  }
+  voice.env.gain.setTargetAtTime(1, at, 0.3 * u); voice.env.gain.setTargetAtTime(0, t - 1.2 * u, 0.45 * u);
+  return t;
+}
+// The whole of it, from `at`. Gives when the last of it has died away.
+function chantEpisode(at) {
+  const u = sound.opt.u, [one, two, lowA, lowE] = sound.choir;
+  for (const v of sound.choir) v.notes = v.notes.slice(-1);
+  let t = at + 2 * u;
+  for (let round = 0; round < 2; round++) {
+    const first = t; t = sing(one, t, TEARS[0], u) + 1.5 * u;
+    sing(lowA, first - 2 * u, [[0, 2 + 8 + 1.5 + 3 + 0.4]], u);               // A is held under all of that, and let go before the G sharp, which it would quarrel with
+    t = sing(two, t, TEARS[1], u) + 2 * u;
+  }
+  sing(lowE, at, [[-5, (t - at) / u + 7]], u);                                // E is held under everything
+  sing(lowA, t - u, [[0, 8]], u); sing(one, t, [[0, 7]], u); sing(two, t + 0.5 * u, [[-5, 6.5]], u);      // and the close: A and E, and nothing else
+  return t + 9 * u;
+}
+// Every frame: where each voice is in its octaves, for the height the visitor is at; and how much of the chant reaches them.
+function chantFrame(now) {
+  const turn = sound.opt.still ? 0 : withinTower(P.gy) / TOWER_H, key = 1200 * turn, jump = Math.abs(key - sound.key) > 600;      // at the seam the key drops an octave at once
+  sound.key = key;
+  for (const v of sound.choir) {
+    let semi = v.notes[0].semi;
+    for (const n of v.notes) if (n.t <= now) semi = n.semi;
+    if (!jump && semi === v.semi && Math.abs(key - v.key) < 0.5) continue;      // nothing has moved: leave it be
+    v.semi = semi; v.key = key;
+    for (const p of v.parts) {
+      const off = p.k + semi / 12 + turn - Math.log2(CHANT.centre / CHANT.A), w = Math.exp(-off * off / (2 * CHANT.spread * CHANT.spread));
+      if (jump) { p.osc.detune.cancelScheduledValues(now); p.osc.detune.setValueAtTime(v.flat + key, now); p.gain.gain.cancelScheduledValues(now); p.gain.gain.setValueAtTime(w, now); }
+      else { p.osc.detune.setTargetAtTime(v.flat + key, now, 0.06); p.gain.gain.setTargetAtTime(w, now, 0.04); }
+    }
+  }
+  const d = Math.max(Math.abs(P.x), Math.abs(P.z)), well = 1 - 0.55 * ease(10.5, 15, d) - 0.2 * ease(19.5, 21.5, d);      // out over the well; in a gallery; out on a balcony
+  sound.chant.gain.setTargetAtTime(CHANT_LOUD * well * (sound.opt.loud ? 3.5 : 1), now, 0.4);
+  if (now > sound.next.chant) sound.next.chant = chantEpisode(now + 0.1) + (sound.opt.loud ? 6 : 45 + 70 * Math.random());
+}
+const CHANT_LOUD = 0.07, CLOTH_LOUD = 0.025;
 
 // Called every frame while walking.
 function soundFrame(evenIfSilent) {
   const ctx = sound.ctx;
   if (!ctx || !sound.on || (ctx.state !== 'running' && !evenIfSilent)) return;
   const now = ctx.currentTime, speed = Math.hypot(P.vx, P.vz);
-  // The visitor's own steps, one at each fall of the walking library's stride.
-  const stride = Math.floor(P.bob);
-  if (stride !== sound.lastStep) { sound.lastStep = stride; if (speed > 0.6) footfall(now, 0.1 + 0.03 * Math.min(speed, 5), [sound.out, sound.hall]); }
+  // The visitor's own movement. How far they have come since the last tread says when the next one falls: a longer
+  // stride at a run, so that hurrying is two and a half to the second and not ten. (The walking library's `bob` is the
+  // nod of the head, several to a stride: the first cut took it for the stride.)
+  const here = [P.x, P.z], moved = sound.at ? Math.min(Math.hypot(here[0] - sound.at[0], here[1] - sound.at[1]), 1) : 0;
+  sound.at = here; sound.since += moved;
+  const stride = 0.75 + 0.25 * speed;
+  if (speed < 0.3) sound.since = stride * 0.5;                                 // standing: the next tread is half a stride off
+  else if (sound.since > stride) { sound.since = 0; tread(now, 0.26 + 0.02 * Math.min(speed, 5.6)); }
+  // The robe: louder the faster they go, and it swings with the stride.
+  const swing = 0.6 + 0.4 * Math.sin(PI * clamp(sound.since / stride, 0, 1));
+  sound.cloth.gain.setTargetAtTime(CLOTH_LOUD * ease(0.3, 2.7, speed) * (0.7 + 0.3 * Math.min(speed / 5.6, 1)) * swing, now, 0.07);
+  sound.hiss.frequency.setTargetAtTime(2200 + 180 * Math.min(speed, 5.6), now, 0.2);
+  if (sound.chant) chantFrame(now);
   // What comes through the portals, by how near each is.
   for (const p of sound.portals) {
     const d = Math.hypot(P.x - p.view.at.x, P.z - p.view.at.z), near = Math.abs(P.gy - p.view.at.y) < 1 ? clamp(1 - (d - 1) / 6.5, 0, 1) : 0;
@@ -99,7 +235,7 @@ function soundFrame(evenIfSilent) {
   // And what happens by itself.
   if (now > sound.next.steps) {                            // someone walking, a long way off, where nobody is
     const n = 4 + Math.floor(Math.random() * 7), gap = 0.5 + 0.2 * Math.random();
-    for (let i = 0; i < n; i++) footfall(now + i * gap + 0.03 * Math.random(), 0.16, [sound.far]);
+    for (let i = 0; i < n; i++) tread(now + i * gap + 0.03 * Math.random(), 0.4);
     sound.next.steps = now + 50 + 70 * Math.random();
   }
   if (now > sound.next.pen) {                              // a pen: a few strokes, a pause, a few more
@@ -116,4 +252,33 @@ function soundFrame(evenIfSilent) {
     osc.connect(band); band.connect(gain); gain.connect(sound.far); osc.start(now); osc.stop(now + len + 0.1);
     sound.next.creak = now + 60 + 90 * Math.random();
   }
+}
+
+// Since nobody who works on this can hear it: how loud something is, in decibels below full, and the pitch that is
+// strongest in it between 150 and 420 Hz, as it is `ms` from now. `what`: 'out' (everything), 'chant', 'cloth', or a node.
+function soundListen(what = 'out', ms = 400) {
+  const ctx = sound.ctx, node = typeof what === 'string' ? { out: sound.out, chant: sound.chant, cloth: sound.cloth }[what] : what;
+  const an = ctx.createAnalyser(); an.fftSize = 16384; an.smoothingTimeConstant = 0; node.connect(an);
+  return new Promise((done) => setTimeout(() => {
+    const wave = new Float32Array(an.fftSize), spec = new Float32Array(an.frequencyBinCount), bin = ctx.sampleRate / an.fftSize;
+    an.getFloatTimeDomainData(wave); an.getFloatFrequencyData(spec); node.disconnect(an);
+    let sum = 0; for (const x of wave) sum += x * x;
+    let top = Math.ceil(150 / bin); for (let i = top; i * bin < 420; i++) if (spec[i] > spec[top]) top = i;
+    const [l, m, r] = [spec[top - 1], spec[top], spec[top + 1]], hz = (top + 0.5 * (l - r) / (l - 2 * m + r)) * bin;      // between the bins, by the curve through three of them
+    const semi = Math.round(12 * Math.log2(hz / 110));
+    done({ db: +(10 * Math.log10(sum / wave.length + 1e-12)).toFixed(1), hz: +hz.toFixed(1), note: ['A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#'][((semi % 12) + 12) % 12] });
+  }, ms));
+}
+// The notes the two sides of the choir sing the first time through, as they are heard and not as they were written down:
+// for a test. It starts the chant now.
+function chantHeard() {
+  startSound();
+  const ctx = sound.ctx, u = sound.opt.u, [one, two] = sound.choir;
+  sound.next.chant = Infinity; chantEpisode(ctx.currentTime + 0.2);
+  const tick = setInterval(() => soundFrame(true), 30), listens = [];
+  for (const [voice, tune] of [[one, TEARS[0]], [two, TEARS[1]]]) tune.forEach(([, beats], i) => {
+    const from = voice.notes[1 + i].t, when = Math.min(from + beats * u - 0.05, from + 1.5 * u);      // late in a short note, and before a long one dies away
+    listens.push(soundListen(voice.raw, (when - ctx.currentTime) * 1000));
+  });
+  return Promise.all(listens).then((heard) => { clearInterval(tick); return heard.map((h) => h.note); });
 }

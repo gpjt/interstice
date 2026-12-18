@@ -135,6 +135,7 @@ npm run check            # build, and check the script parses
 npm run test:page        # the page as published, by keyboard, mouse and touch, alone
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the pictures in the portals: there when their files come, and the place all right when they do not
+npm run test:sound       # every sound is made without falling over, and the chant sings the notes it should
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 ```
@@ -285,7 +286,11 @@ uses what an earlier one defines.
 - `src/60-portal.js` the portals: where each leads, which arch it is
   in, what is seen through it, and when a visitor is in one. Its top
   says how to add a destination.
-- `src/70-sound.js` the sound, all of it made in the page.
+- `src/70-sound.js` the sound, all of it made in the page: the robe,
+  the treads the building gives back, the chant. You cannot hear it,
+  and must say so. `__dbg.soundListen` measures how loud a part of it
+  is and what pitch is strongest in it, which is how its levels were
+  set; the owner's ears are the only test of whether it is any good.
 - `src/80-visitors.js` how other people, the visitor's own copies and
   the Cartographer are drawn, and the join to the shared visitors code.
 - `src/90-walk.js` the places, the join to the walking library,

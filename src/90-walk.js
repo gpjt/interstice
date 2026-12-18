@@ -133,7 +133,9 @@ function installDebug() {
     loaded: () => Promise.all(settling).then(() => Promise.all(arriving)),
     portalPictures: () => portalViews.filter((v) => v.came).map((v) => v.portal.key),
     // Make every sound once, whether or not the browser will play it, and say what state the sound is in: a test that nothing in it falls over.
-    soundCheck() { startSound(); if (!sound.ctx) return 'no sound here'; for (const k of Object.keys(sound.next)) sound.next[k] = 0; sound.lastStep = -1; P.vx = 2; soundFrame(true); P.vx = 0; return sound.ctx.state + ', ' + sound.portals.length + ' portals'; },
+    soundCheck() { startSound(); if (!sound.ctx) return 'no sound here'; for (const k of Object.keys(sound.next)) sound.next[k] = 0; sound.since = 99; P.vx = 2; soundFrame(true); P.vx = 0; return sound.ctx.state + ', ' + sound.portals.length + ' portals, ' + sound.choir.length + ' voices'; },
+    // What is sounding, measured, since nobody here can listen: see soundListen in 70-sound.js.
+    soundListen, chantHeard, sound, soundStart: startSound, soundFrame: () => soundFrame(true), tread,
     towers: () => lattice.map((part) => ({ tris: part.tris, copies: part.mesh.geometry.instanceCount })),
   };
 }
