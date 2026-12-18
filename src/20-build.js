@@ -191,8 +191,23 @@ function archedWall(b, a0, a1, y0, y1, z0, z1, o) {
 
 // A balustrade from (xa, za) to (xb, zb), level, standing on y: a plinth, a row of balusters and a rail. It runs along x or
 // along z. The balusters are a flat panel, drawn on both sides (style 1 in 10-ink.js). o.solid === false: it stops nobody.
+// A newel: the square post that a balustrade ends in. The balusters are drawn on a flat panel (see rail), and a panel seen
+// from its end is nothing at all: a rail and a plinth with air between. So every end that does not run into a wall has
+// one of these in front of it. It is drawn and not solid: the rail's own collider is as near as makes no difference.
+function newel(b, x, z, y) {
+  if (b.detail === 0) return;
+  if (b.detail === 1) { b.box(x - 0.17, x + 0.17, y, y + 1.25, z - 0.17, z + 0.17, { no: 'y' }); return; }      // seen across the chasm: one block
+  b.box(x - 0.15, x + 0.15, y, y + 1.16, z - 0.15, z + 0.15, { no: 'yY' });
+  b.box(x - 0.19, x + 0.19, y + 1.16, y + 1.25, z - 0.19, z + 0.19);
+}
+
+// A balustrade from (xa, za) to (xb, zb), standing on a floor at height y. o.posts says which ends have a newel: 'a' the
+// first, 'b' the second, 'ab' both, and none unless asked. Where two balustrades meet, give their ends the same point and
+// let one of them bring the post.
 function rail(b, xa, za, xb, zb, y, o = {}) {
   if (!b.want(o.d)) return;
+  if (o.posts && o.posts.includes('a')) newel(b, xa, za, y);
+  if (o.posts && o.posts.includes('b')) newel(b, xb, zb, y);
   const alongX = Math.abs(xb - xa) > Math.abs(zb - za), x0 = Math.min(xa, xb), x1 = Math.max(xa, xb), z0 = Math.min(za, zb), z1 = Math.max(za, zb);
   const w = 0.11, base = 0.14, panel = 0.8, topY = y + base + panel;
   const grow = (g) => (alongX ? [x0, x1, z0 - g, z0 + g] : [x0 - g, x0 + g, z0, z1]);
@@ -240,6 +255,8 @@ function flight(b, l0, l1, s0, y0, s1, y1, o = {}) {
     b.quad(P[1], P[0], P[3], P[2], { style: 1, uv: [uv[1], uv[0], uv[3], uv[2]], ink: [0, 0, 0, 0] });
     const t0 = y0 + base + panel, t1 = y1 + base + panel;
     b.hexa([[l - w, t0, s0], [l + w, t0, s0], [l + w, t0 + 0.14, s0], [l - w, t0 + 0.14, s0], [l - w, t1, s1], [l + w, t1, s1], [l + w, t1 + 0.14, s1], [l - w, t1 + 0.14, s1]]);
+    // A newel at each end, set a little past it: on the line of the balustrade that the flight meets there.
+    newel(b, l, s0 - dir * 0.13, y0); newel(b, l, s1 + dir * 0.13, y1);
     // What stops a body: a row of short boxes that climb with the flight.
     const pieces = Math.ceil(Math.abs(run) / 0.8);
     for (let i = 0; i < pieces; i++) {

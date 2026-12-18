@@ -177,6 +177,9 @@ void main() {
     float pitch = 0.3, px = max(fwidth(uv.x), 1e-5);
     float a = (fract(uv.x / pitch) - 0.5) * pitch, h = uv.y / 0.8;
     float r = 0.034 + 0.062 * smoothstep(0.06, 0.3, h) * (1.0 - smoothstep(0.3, 0.92, h)) + 0.03 * (step(h, 0.07) + step(0.93, h));
+    // A baluster is round, and this is a flat picture of one. Seen from the side, a round thing hides more of what is
+    // behind it: by one over the cosine. So they thicken as the eye moves round, and close up, as a real row does.
+    r /= max(abs(dot(normalize(toEye.xz), normalize(N.xz + 1e-5))), 0.1);
     r = mix(r, pitch * 0.55, smoothstep(0.03, 0.09, px));
     float q = abs(a) - r;
     if (q > 0.0) discard;

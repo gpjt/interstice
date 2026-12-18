@@ -374,6 +374,15 @@ their own). Read the whole of the one they choose before starting.
   `b.box` is neither unless told `{ solid: true }`; `archedWall` and
   `rail` are solid unless told `{ solid: false }`; only `b.floor` and
   `flight` add floors.
+- A balustrade (`rail` in `src/20-build.js`) is a flat panel, and seen
+  from its end it is a rail and a plinth with air between. An end that
+  does not run into a wall needs a newel: `{ posts: 'a' }` for the
+  first end given, `'b'` for the second, `'ab'` for both. Where two
+  balustrades meet, give them the same end point and let one bring
+  the post; two posts a hand's width apart look like a mistake. A
+  flight of steps brings newels for its own ends. And leave no gap
+  between a balustrade and the wall or balustrade beside it, however
+  narrow: it is seen, even where nobody could walk through it.
 - **The tower is built three times** (`raiseTowers` in
   `src/40-scene.js`), at three levels of detail, from the one
   description. Only the fullest fills the lists of solids and floors.

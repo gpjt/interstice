@@ -157,6 +157,16 @@ files, and a picture.
   levels of detail, and each is drawn many times over at different
   offsets. Which copies are drawn is chosen every frame from where the
   visitor looks.
+- **A balustrade is a flat panel with a post at each end.** Its
+  balusters are drawn on the panel by the shader, which throws away
+  what lies between them. Two things keep that from showing. Seen at
+  an angle, the shader thickens each baluster by as much as a round
+  one would hide, so a row closes up as a real one does. And a panel
+  seen from its end is nothing, so every end that does not run into a
+  wall has a newel in front of it (`posts`, in `rail`; a flight brings
+  its own). The owner asked for both on 18 December 2026, having
+  found an end with air where the balusters should be, and a gap
+  between each bridge's balustrade and the arch it leaves by.
 - **The repeat for walking** (`src/90-walk.js`). The floors and solids
   of one period are listed three times (a period down, here, a period
   up), and a visitor's height is kept within one period: whoever climbs
@@ -279,6 +289,10 @@ writing desk for him to stand at has not been built.
   visitor's own period. Someone standing just above the seam, seen from
   just below it, is drawn close by (as their copy) with their name
   twenty-one metres away.
+- **A balustrade has no thickness.** Looked down on from close above,
+  along its length, the panel of balusters is a sheet between the
+  rail and the plinth. The newels hide its ends and nothing hides
+  that.
 - **Copies further above and below are plainer**, by how far they
   are from the visitor's eye (`Q.whole`, in metres). A copy changes as
   the visitor climbs toward it. It is some way off when it does, and

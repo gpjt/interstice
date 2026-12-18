@@ -109,7 +109,10 @@ function tower(b) {
         archedWall(b, at - BAY / 2, at + BAY / 2, y, top, -ARC1, -ARC0, { at, half: 2, spring: y + 4, bottom: 1, shadeNorth: 0.16, ends: plainest });
         if (plainest) continue;
         const stairs = flightAt(storey, side, bay);      // a flight arrives here, or leaves
-        if (lower && bay === 0) continue;                // a bridge leaves here
+        if (lower && bay === 0) {                        // a bridge leaves here: a short length each side, from the arch to the bridge's own balustrade
+          rail(b, -2, -ARC0 - 0.2, -BRIDGE + 0.13, -ARC0 - 0.2, y); rail(b, BRIDGE - 0.13, -ARC0 - 0.2, 2, -ARC0 - 0.2, y);
+          continue;
+        }
         if (stairs) { const s = Math.sign(bay); rail(b, at - 2 * s, -ARC0 - 0.2, s * stairs[0], -ARC0 - 0.2, y); rail(b, s * stairs[1], -ARC0 - 0.2, at + 2 * s, -ARC0 - 0.2, y); }
         else rail(b, at - 2, -ARC0 - 0.2, at + 2, -ARC0 - 0.2, y);
       }
@@ -122,7 +125,7 @@ function tower(b) {
           archedWall(b, a0, a1, y, y + STOREY, -WALL1, -WALL0, { at, half: 1.5, spring: y + 3.4, ...indoors });
           b.box(at - 2.6, at + 2.6, y - SLAB, y, -WALL1 - 2.6, -WALL1, { floor: 2, no: 'Z' });       // the balcony
           b.floor(at - 2.6, at + 2.6, -WALL1 - 2.6, -WALL1, y);
-          rail(b, at - 2.45, -WALL1 - 2.45, at + 2.45, -WALL1 - 2.45, y, { d: 1 });
+          rail(b, at - 2.45, -WALL1 - 2.45, at + 2.45, -WALL1 - 2.45, y, { d: 1, posts: 'ab' });
           rail(b, at - 2.45, -WALL1 - 2.45, at - 2.45, -WALL1, y, { d: 1 }); rail(b, at + 2.45, -WALL1 - 2.45, at + 2.45, -WALL1, y, { d: 1 });
           // What it rests on. These must stop short of the top of the arch in the storey below, and they have backs: the lower
           // one is seen from inside, through that arch.
@@ -133,7 +136,7 @@ function tower(b) {
           archedWall(b, a0, a1, y, y + STOREY, -WALL1, -WALL0, { at, half: 1.5, spring: y + 3.4, ...indoors });
           b.box(at - BRIDGE, at + BRIDGE, y - SLAB, y, end, -WALL1, { floor: 2, no: 'Z', under: 0.12 });
           b.floor(at - BRIDGE, at + BRIDGE, end, -WALL1, y);
-          rail(b, at - BRIDGE + 0.13, end + 0.5, at - BRIDGE + 0.13, -WALL1, y, { d: 1 }); rail(b, at + BRIDGE - 0.13, end + 0.2, at + BRIDGE - 0.13, -WALL1, y, { d: 1 });
+          rail(b, at - BRIDGE + 0.13, end + 0.5, at - BRIDGE + 0.13, -WALL1, y, { d: 1, posts: 'a' }); rail(b, at + BRIDGE - 0.13, end + 0.2, at + BRIDGE - 0.13, -WALL1, y, { d: 1, posts: 'a' });
           b.box(at - BRIDGE, at - 0.5, y - SLAB, y - 0.05, end - 0.7, end, { d: 2, no: 'Z' }); b.box(at + 0.4, at + BRIDGE, y - SLAB, y - 0.25, end - 0.4, end, { d: 2, no: 'Z' });       // broken stones at its end
           b.box(at - 1.2, at + 1.2, y - 1.3, y - SLAB, -WALL1 - 2.6, -WALL1, { no: 'Y', d: 1 }); b.box(at - 1, at + 1, y - 2.0, y - 1.3, -WALL1 - 1.2, -WALL1, { no: 'Y', d: 1 });       // what it rests on: as for the balcony
         } else if (kind === 'window') {
@@ -163,17 +166,20 @@ function tower(b) {
       // The bridge from the Concourse to this side's gallery. The east and west bridges are left open where the flights cross them.
       b.box(-BRIDGE, BRIDGE, -SLAB, 0, -ARC0, -CON, { floor: 2, no: 'zZ', under: 0.12 });
       b.floor(-BRIDGE, BRIDGE, -ARC0, -CON, 0);
+      // Its balustrades run from the one in the gallery's arch to the one round the Concourse, and bring the post at each
+      // of those corners. Where a flight crosses, the flight's own newels end them.
       for (const x of [-BRIDGE + 0.13, BRIDGE - 0.13]) {
-        if (ns) rail(b, x, -ARC0, x, -CON, 0, { d: 1 });
-        else { rail(b, x, -ARC0, x, -STAIR1, 0, { d: 1 }); rail(b, x, -STAIR0, x, -CON, 0, { d: 1 }); }
+        if (ns) rail(b, x, -ARC0 - 0.2, x, -CON + 0.13, 0, { d: 1, posts: 'ab' });
+        else { rail(b, x, -ARC0 - 0.2, x, -STAIR1, 0, { d: 1, posts: 'a' }); rail(b, x, -STAIR0, x, -CON + 0.13, 0, { d: 1, posts: 'b' }); }
       }
 
       // A quarter of the Concourse, with the balustrade round its edge and round its eye.
       const c0 = ns ? -CON : -OCU, c1 = -c0;
       b.box(c0, c1, -SLAB, 0, -CON, -OCU, { floor: 2, under: 0.12, no: ns ? '' : 'xX' });
       b.floor(c0, c1, -CON, -OCU, 0);
-      rail(b, -CON, -CON + 0.13, -BRIDGE, -CON + 0.13, 0, { d: 1 }); rail(b, BRIDGE, -CON + 0.13, CON, -CON + 0.13, 0, { d: 1 });
-      rail(b, -OCU - 0.13, -OCU - 0.13, OCU + 0.13, -OCU - 0.13, 0, { d: 1 });
+      // Each corner of the Concourse and of its eye is shared by two sides: the post comes with the balustrade that starts there.
+      rail(b, -CON + 0.13, -CON + 0.13, -BRIDGE + 0.13, -CON + 0.13, 0, { d: 1, posts: 'a' }); rail(b, BRIDGE - 0.13, -CON + 0.13, CON - 0.13, -CON + 0.13, 0, { d: 1 });
+      rail(b, -OCU - 0.13, -OCU - 0.13, OCU + 0.13, -OCU - 0.13, 0, { d: 1, posts: 'a' });
     }
   }
 
