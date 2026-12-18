@@ -358,33 +358,47 @@ function soundFrame(evenIfSilent) {
 // Since nobody who works on this can hear it: how loud something is, in decibels below full, and the pitch that is
 // strongest in it between 150 and 420 Hz, as it is `ms` from now. `what`: 'out' (everything), 'chant', 'cloth', or a node.
 function soundListen(what = 'out', ms = 400) {
-  const ctx = sound.ctx, node = typeof what === 'string' ? { out: sound.out, chant: sound.chant, cloth: sound.cloth }[what] : what;
-  const an = ctx.createAnalyser(); an.fftSize = 16384; an.smoothingTimeConstant = 0; node.connect(an);
-  return new Promise((done) => setTimeout(() => {
-    const wave = new Float32Array(an.fftSize), spec = new Float32Array(an.frequencyBinCount), bin = ctx.sampleRate / an.fftSize;
-    an.getFloatTimeDomainData(wave); an.getFloatFrequencyData(spec); node.disconnect(an);
-    let sum = 0; for (const x of wave) sum += x * x;
-    let top = Math.ceil(150 / bin); for (let i = top; i * bin < 420; i++) if (spec[i] > spec[top]) top = i;
-    const [l, m, r] = [spec[top - 1], spec[top], spec[top + 1]], hz = (top + 0.5 * (l - r) / (l - 2 * m + r)) * bin;      // between the bins, by the curve through three of them
-    const semi = Math.round(12 * Math.log2(hz / 110));
-    done({ db: +(10 * Math.log10(sum / wave.length + 1e-12)).toFixed(1), hz: +hz.toFixed(1), note: ['A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#'][((semi % 12) + 12) % 12] });
-  }, ms));
+  const ctx = sound.ctx, node = typeof what === 'string' ? { out: sound.out, chant: sound.chant, cloth: sound.cloth }[what] : what, an = soundEar(node);
+  return new Promise((done) => setTimeout(() => { const heard = soundRead(an); node.disconnect(an); done(heard); }, ms));
+}
+// Something to listen with, and what it has just heard: how loud, and the strongest pitch between 150 and 420 Hz.
+function soundEar(node) { const an = sound.ctx.createAnalyser(); an.fftSize = 16384; an.smoothingTimeConstant = 0; node.connect(an); return an; }
+function soundRead(an) {
+  const ctx = sound.ctx, wave = new Float32Array(an.fftSize), spec = new Float32Array(an.frequencyBinCount), bin = ctx.sampleRate / an.fftSize;
+  an.getFloatTimeDomainData(wave); an.getFloatFrequencyData(spec);
+  let sum = 0; for (const x of wave) sum += x * x;
+  let top = Math.ceil(150 / bin); for (let i = top; i * bin < 420; i++) if (spec[i] > spec[top]) top = i;
+  const [l, m, r] = [spec[top - 1], spec[top], spec[top + 1]], hz = (top + 0.5 * (l - r) / (l - 2 * m + r)) * bin;      // between the bins, by the curve through three of them
+  const semi = Math.round(12 * Math.log2(hz / 110));
+  return { db: +(10 * Math.log10(sum / wave.length + 1e-12)).toFixed(1), hz: +hz.toFixed(1), note: ['A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#'][((semi % 12) + 12) % 12] };
 }
 // The notes of every phrase of the tune, as they are heard and not as they were written down: for a test. Each phrase
 // is given a voice of its own and all are sung at once, so that it takes as long as the longest and no longer. Nothing
 // of them reaches the visitor.
 function chantHeard() {
   startSound();
-  const ctx = sound.ctx, u = sound.opt.u, at = ctx.currentTime + 0.3, mine = sound.choir.length, listens = [];
+  const ctx = sound.ctx, u = sound.opt.u, mine = sound.choir.length;
   sound.next.chant = Infinity;
   const tick = setInterval(() => soundFrame(true), 30);
-  PHRASES.forEach((phrase, i) => {
-    const voice = chantVoice('o', 0, 0), heard = []; sound.choir.push(voice); sing(voice, at, phrase.tune, u, true);
-    phrase.tune.filter((n) => n[0] !== null).forEach(([, beats], k) => {
-      const from = voice.notes[1 + k].t, when = Math.min(from + beats * u - 0.05, from + 1.5 * u);      // late in a short note, and before a long one dies away
-      heard.push(soundListen(voice.raw, (when - ctx.currentTime) * 1000));
-    });
-    listens.push(Promise.all(heard).then((notes) => (i + 1) + ': ' + notes.map((h) => h.note).join(' ')));
+  // Everything is made first, the singing is set going a while ahead, and only then, in a turn of its own, is the
+  // listening arranged. Making twelve voices and giving them their notes takes the browser the best part of a second,
+  // in which the sound's clock as the page reads it stands still: a moment to listen at that was reckoned in the same
+  // turn came late by as much, and the first note of a phrase was now and then heard as its second. Each listening
+  // waits by the sound's own clock, half of what is left at a time, and one that still comes after its note has ended
+  // is marked with a question mark, not given as a note.
+  const voices = PHRASES.map(() => { const voice = chantVoice('o', 0, 0); sound.choir.push(voice); return { voice, ear: soundEar(voice.raw) }; });
+  const later = (then) => new Promise((done) => setTimeout(() => done(then()), 60));
+  const hear = (ear, when) => new Promise((done) => {
+    const wait = () => { const left = when - ctx.currentTime; if (left > 0.004) setTimeout(wait, Math.max(4, left * 500)); else done(soundRead(ear).note + (left < -0.1 ? '?' : '')); };
+    wait();
   });
-  return Promise.all(listens).then((lines) => { clearInterval(tick); for (const v of sound.choir.splice(mine)) v.raw.disconnect(); return lines; });
+  return later(() => { const at = ctx.currentTime + 2; voices.forEach(({ voice }, i) => sing(voice, at, PHRASES[i].tune, u, true)); })
+    .then(() => later(() => Promise.all(PHRASES.map((phrase, i) => {
+      const { voice, ear } = voices[i];
+      return Promise.all(phrase.tune.filter((n) => n[0] !== null).map(([, beats], k) => {
+        const from = voice.notes[1 + k].t;
+        return hear(ear, Math.min(from + beats * u - 0.05, from + 1.5 * u));      // late in a short note, and before a long one dies away
+      })).then((notes) => (i + 1) + ': ' + notes.join(' '));
+    }))))
+    .then((all) => { clearInterval(tick); for (const v of sound.choir.splice(mine)) v.raw.disconnect(); return all; });
 }
