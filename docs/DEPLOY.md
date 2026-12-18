@@ -12,22 +12,25 @@ This note is its steps with this site's names: it is called
 To put it somewhere else, change the address throughout, here and in
 `deploy/nginx.conf`, and the port if the machine already uses it.
 
-Status, as of 17 December 2026.
+Status, as of 18 December 2026.
 
-- **Tried:** a site made from this template, under another name and on
-  another port, added by the steps from "Installing" on to a machine
-  that already ran sites of this kind; on Arch Linux, with a web
-  server in front of nginx providing `https`. It worked, sign-in
-  included, from a desktop and from a phone.
+- **Tried:** this site, added by the steps from "Installing" on to a
+  machine that already ran sites of this kind: Arch Linux, a web
+  server in front of nginx providing `https`, nginx serving the
+  pictures, and the Google lines copied from another site's settings
+  (step 3's second way). The page, sign-in with Google from a desktop,
+  and one visitor seeing another all worked, and the pictures showed
+  in the portals. On a phone the site loaded, and sign-in and chat
+  worked. The check of the static files from outside (`static.cjs
+  check`, under "Checking it") said `ok`: the file the same as the one
+  in the repository, not sent twice when asked for again, sent by
+  nginx, and part of it could be asked for. The commands under "Is the
+  machine already set up?" were run there first.
 - **Not tried:** "Setting up the machine" on a new machine; its Debian
-  and Ubuntu lines; and the certificate in step 5. If one of them
-  fails, the tool's own documentation is the authority. Nor has the Interstice
-  itself been deployed by these steps yet: what was tried was the
-  template it began as, before it had files beside the page. nginx
-  serving such files was tried on another site built on the same
-  wwwad-core (its `docs/STATIC.md` says what was checked); the steps
-  for it here were written from that and have not been run.
-
+  and Ubuntu lines; the certificate in step 5; step 3's first way (the
+  prompts), on this site; the site's own server sending the pictures,
+  on a deployed machine; updating; bots. If a tool's step fails, the
+  tool's own documentation is the authority.
 **Is the machine already set up?** If it already runs a World-wide WAD
 site, skip "Setting up the machine, once" and start at "Installing":
 the user, the settings folder and nginx's part are all there. Two
@@ -219,8 +222,43 @@ and in `deploy/nginx.conf`.
    sudo rm /etc/wwwad/interstice.env
    ```
 
+   **If another site on the machine already uses the same Google
+   client**, there is nothing to type: its two lines can be copied
+   from that site's settings without being shown. In place of the
+   three blocks above (with that site's name for `palazzo`):
+
+   ```
+   sudo -v
+   ```
+
+   ```
+   F=/etc/wwwad/interstice.env
+   echo "PORT=8780" | sudo tee $F > /dev/null
+   echo "WWWAD_PUBLIC_URL=https://interstice.gpjt.dev" | sudo tee -a $F > /dev/null
+   sudo grep -E '^WWWAD_GOOGLE_CLIENT_(ID|SECRET)=' /etc/wwwad/palazzo.env | sudo tee -a $F > /dev/null
+   echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
+   echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
+   echo "WWWAD_SERVE_STATIC=no" | sudo tee -a $F > /dev/null
+   sudo chown root:wwwad $F
+   sudo chmod 640 $F
+   ```
+
+   The session secret is new: each site has its own. To see what went
+   in, by name only:
+
+   ```
+   sudo sh -c 'cut -d= -f1 /etc/wwwad/interstice.env; grep -c "apps.googleusercontent.com$" /etc/wwwad/interstice.env; ls -l /etc/wwwad/interstice.env'
+   ```
+
+   It should print seven names (`PORT`, `WWWAD_PUBLIC_URL`,
+   `WWWAD_GOOGLE_CLIENT_ID`, `WWWAD_GOOGLE_CLIENT_SECRET`,
+   `WWWAD_SESSION_SECRET`, `WWWAD_ALLOWED_EMAILS`,
+   `WWWAD_SERVE_STATIC`), then `1`, then the file as `-rw-r-----` and
+   `root wwwad`.
+
    Then the people who may join in, one Google account's address to a
-   line, starting with your own. The server reads this file again
+   line, starting with your own. (Where the list is shared with other
+   sites and is already there, leave it be.) The server reads this file again
    whenever it changes:
 
    ```

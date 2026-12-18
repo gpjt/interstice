@@ -248,6 +248,13 @@ writing desk for him to stand at has not been built.
   one side and from across the well, with its picture and without; the
   balcony and the broken bridge; visitors and the Cartographer on a
   bridge; the plaques in their typeface.
+- **Seen by the owner on the deployed site** (18 December 2026, at
+  `https://interstice.gpjt.dev`): on a desktop, the place, the
+  pictures in the portals, signing in with Google, and one visitor
+  seeing another from a second window; on a phone, that it loads and
+  that signing in and chat work. A second window that has not signed
+  in is a watcher, and is shown other people in colours the server
+  picks, not their own: the owner's visitor looked white from one.
 - **Not checked by anyone**:
   - **How it sounds.** The sound code runs without error in the tests'
     browser and reports that it is playing; nobody has listened to it.
@@ -255,13 +262,14 @@ writing desk for him to stand at has not been built.
   - **How fast it is.** The tests' browser draws in software. At a
     desktop's settings the arrival view is about 395,000 triangles in
     12 draws; at a phone's, about 230,000. The hatching also costs more
-    for each pixel than the ruled lines of the first cut did. Whether a real phone keeps
-    up is not known. `Q` in `src/00-setup.js` is where to turn it down.
+    for each pixel than the ruled lines of the first cut did. Nobody
+    has measured how fast a real phone or desktop draws it, or said
+    that it is slow. `Q` in `src/00-setup.js` is where to turn it down.
   - **Whether the climb is seamless to the eye** on a real machine:
     it rests on the copies being identical, which the code makes them,
     and has been seen only in still pictures.
-  - A real phone, a real graphics card, any browser but Chromium, and
-    a deployed copy of this site.
+  - Any browser but the owner's own on his desktop and phone, and
+    the tests' Chromium.
   - Whether a watcher's or a visitor's name sits over the right copy
     of a figure across the seam (below).
 
