@@ -301,7 +301,13 @@ writing desk for him to stand at has not been built.
     rest 10 (`MIX`, in `src/70-sound.js`). He then asked for the
     chant 2 dB higher again on a desktop and the robe 8 dB lower
     again on a phone, which is how they stand. With that the
-    desktop is "just right"; the phone's robe he has not yet heard. The rest is measured in
+    desktop is "just right" and the phone, heard on the deployed
+    site through its own speaker, "perfect". With headphones on the phone the
+    chant and the rest were right and the robe "a bit too deep": with
+    its hiss thinned for the speaker, the low part of it was most of
+    what was left. That part is now less than half as much on a
+    phone, which a phone's speaker should hardly notice; he has heard
+    it neither way yet. The rest is measured in
     the tests' browser: the choir sings the notes it should (a test), and the
     parts stand in this relation, as loudness at the output: close to
     the loudest portal about -44 dB; walking, robe and treads

@@ -95,7 +95,8 @@ function startSound() {
     const src = ctx.createBufferSource(); src.buffer = sound.noise; src.loop = true;
     const hiss = ctx.createBiquadFilter(); hiss.type = 'bandpass'; hiss.frequency.value = 2400; hiss.Q.value = 0.7;
     const body = ctx.createBiquadFilter(); body.type = 'bandpass'; body.frequency.value = 650; body.Q.value = 0.9;
-    const weight = ctx.createGain(); weight.gain.value = 0.5; const away = ctx.createGain(); away.gain.value = 0.5;
+    const weight = ctx.createGain(); weight.gain.value = PHONE ? 0.2 : 0.5;      // with the hiss thinned, the weight of the cloth was most of what was left: "a bit too deep" in headphones. A phone's speaker hardly gives it at all.
+    const away = ctx.createGain(); away.gain.value = 0.5;
     sound.cloth = ctx.createGain(); sound.cloth.gain.value = 0; sound.hiss = hiss;
     const thin = ctx.createGain(); thin.gain.value = PHONE ? 0.35 : 1;
     src.connect(hiss); hiss.connect(thin); thin.connect(sound.cloth); src.connect(body); body.connect(weight); weight.connect(sound.cloth);
