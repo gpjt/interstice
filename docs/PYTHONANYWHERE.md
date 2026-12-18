@@ -95,7 +95,7 @@ version beginning `v22`. If `nvm install 22` fails, try
 Use your own repository's address:
 
 ```
-git clone https://github.com/<you>/<your-site>.git ~/$WWWAD_SITE
+git clone https://github.com/gpjt/interstice.git ~/$WWWAD_SITE
 cd ~/$WWWAD_SITE
 npm ci --omit=dev
 npm run build
@@ -297,8 +297,11 @@ the page again.
 and restart the site again, as in 4.
 
 Then, in the browser: "Sign in with Google", "Join in", choose a name
-and a colour. Open the site in a second browser, or on a phone, and
-see yourself; say something.
+and a colour. Open the site in a second browser, or on a phone, sign
+in and join in there too, and see yourself; say something. Until that
+second browser has joined in it is only watching, and a watcher is
+shown everyone with a number for a name and a colour picked at random:
+your own colour will look wrong from there, and is meant to.
 
 If the site stops answering after this step, the error log from step 7
 says which setting is missing or wrong.

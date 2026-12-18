@@ -21,6 +21,17 @@ all of it is optional.
 - **Left out on purpose:** anything that was true only of the owner's
   own machines, addresses and other sites.
 
+**Answered.** The keeper of the template and the shared code read
+these notes as they stood at this repository's commit `fe79944`, and
+replied on 18 December 2026: most of the suggestions are built
+(`wwwad-core` `73d34c3`, `wwwad-walk` `787e097`, the template
+`e14d349`, whose `CHANGES.md` lists them), and four limits in section
+5 were decided by the owner and are not to be built. This site took
+the new shared code the same day. The notes below are left as they
+were sent, with one correction marked where it applies. Anything met
+after that reply goes in section 7, at the end, so that what is new
+can be told from what has been answered.
+
 Each item says what happened, what it rests on, and one thing that
 would have prevented it. The items are in rough order of what they
 cost, within each section.
@@ -142,6 +153,13 @@ it on the deployed site.
 laid over the scene) whenever `"ui":0` is asked, or say in the
 template's notes on pictures that a frame can be drawn before the log
 has gone, with the line that hides it.
+
+*Correction, from the keeper's reply:* `"ui":0` had nothing to do with
+it. The template's own page stops its log fading under test; the
+owner's older sites do not, and their pages fade the log out and the
+view in, so a picture taken at once caught both part-way. The fix is
+in the shared picture tool, which now runs every CSS transition to
+its end before a picture (`wwwad-core` from `73d34c3`).
 
 ### Sound was mixed on one device and wrong on the others
 
@@ -372,3 +390,30 @@ room ran into them.
   found a real mistake (above) that no other test did.
 - **"Look at what you build."** Almost every fault in the scene was
   found in a picture, not in the code or a test.
+
+## 7. Since the reply of 18 December 2026
+
+### A test that listens must not set its timers in the turn that makes the sound
+
+For the `AGENTS.md` section on sound. This site's test of the chant
+sings twelve phrases at once on voices made for the test and reads the
+pitch of each note at its moment. It began to fail about one run in
+three, always the same way: the first note of four phrases was heard
+as their second. Measured: those listenings came 0.5 to 1.7 seconds
+after their moment, and the rest within a few milliseconds.
+
+Making the voices and giving them their notes takes the tests' browser
+the best part of a second, and the moments to listen at were reckoned
+in that same turn, from `currentTime`, and set with `setTimeout`. What
+fits the measurements, and is not proved, is that `currentTime` as the
+page reads it does not move during one turn of script, so every timer
+was late by however long the turn took.
+
+What cured it (six runs of six afterwards): make everything first;
+start the sound a second or two ahead, in a turn of its own; arrange
+the listening in the turn after that; have each listener wait by the
+sound's clock, checking again when its timer fires, not trusting one
+`setTimeout`; and mark a reading that still came too late as late,
+not as a wrong note. It showed first after the shared code was moved
+to `73d34c3`, but the fault was in this site's test, and nothing says
+the new code caused it.

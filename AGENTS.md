@@ -118,6 +118,10 @@ and ask them to share it with the template's owner.
   and so each bot, can bring an avatar of its own, which is work to be
   done in the shared code first. Until then, add nothing more here
   that is for a bot or depends on a visitor being one.
+- **If the owner's brief promises something that has not arrived**
+  (pictures to work from, a list of places, a file), say so before you
+  start, and say what you will assume meanwhile. Do not build a whole
+  first version on a guess and mention it at the end.
 - **Every command the owner must run goes in a command block**, in
   notes and in messages, not only in a sentence.
 - Say what a claim rests on: read in the code, shown by a test, seen in
@@ -150,6 +154,23 @@ npm run test:portal      # this site's side of its portals
 Run browser tests one at a time. Several at once, drawing without a
 graphics card, make each other time out.
 
+A new walking route goes into `test/walk.json` as a line with no
+expectation: a string holding the expression, like the `js` of the
+routes already there. Say where it should end, then record it and
+compare:
+
+```
+RECORD=new npm run test:walk
+```
+
+That writes down where each new route ended, checks every route that
+already had an expectation, and writes nothing if one of those fails.
+`RECORD=all` is another thing altogether: it rewrites every
+expectation in the file, a route that has quietly broken along with
+the rest. Keep it for a change that was meant to move many routes, and
+look at each one it changes (`git diff test/walk.json`). (`RECORD=1`
+was the same thing and is now refused.)
+
 Every one of these builds the page first, and so does `npm run shot`:
 what is tested or pictured is what is in `src/` now. `npm run serve`
 builds once, as it starts. After an edit, `npm run build` and a reload
@@ -158,12 +179,13 @@ in the browser show the change; the server need not be restarted.
 Pictures, written to `shots/` (which is not committed):
 
 ```
-npm run shot -- '{"w":1000,"h":640,"shots":[{"out":"shots/a.jpg","place":0},{"out":"shots/b.jpg","walk":[5.2,-15],"yaw":0,"under":0.4},{"out":"shots/c.jpg","walk":[-16,3],"yaw":270,"pitch":-20},{"out":"shots/out.jpg","ui":0,"pos":[0,9,-34],"look":[0,-0.1,1]}]}'
+npm run shot -- '{"w":1000,"h":640,"shots":[{"out":"shots/a.jpg","place":0},{"out":"shots/b.jpg","walk":[5.2,-15],"yaw":0,"under":0.4},{"out":"shots/c.jpg","walk":[-16,3],"yaw":270,"pitch":-20},{"out":"shots/out.jpg","ui":0,"pos":[0,9,-34],"look":[0,0,0]}]}'
 ```
 
 `place` is an index into `PLACES`; `walk` puts the visitor at `[x, z]`
 facing `yaw` degrees (0 north, 90 west, 180 south, 270 east); `pos` and
-`look` put a free camera anywhere. `"ui":0` leaves the buttons out. The
+`look` put a free camera anywhere: `look` is the point it looks at,
+not a direction. `"ui":0` leaves the buttons out. The
 same tool runs expressions in the page: see the top of
 `node_modules/wwwad-core/test/tools/shot.cjs`.
 
@@ -444,6 +466,15 @@ their own). Read the whole of the one they choose before starting.
   (`{"walk":[4,-3],"under":0}`), the fourth argument of `__dbg.walk`
   in a route (`__dbg.walk([4,-3],[4,2],undefined,0)`). Give routes
   both over and under.
+- Building a floor over something changes the meaning of what is under
+  it. Every place, route and picture at that spot that gave no height
+  now means the new floor: a place moves up a storey, and a route sets
+  off from the wrong level and ends somewhere odd though nothing on
+  its way has changed. When you add a floor above anything, give the
+  height to each place, route and picture beneath it in the same piece
+  of work. Two things are there to catch it: a route's result has
+  `y0`, the height it set off from, and `npm run test:page` checks
+  each place's height against `place.json`.
 - A collider stops anyone whose body is level with it, whichever floor
   they are on: it is passed over or under only if its top is no more
   than 0.3 m above their feet, or its bottom more than 1.75 m above

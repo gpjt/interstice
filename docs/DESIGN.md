@@ -259,10 +259,14 @@ copies, one line was added to each to take it
 before the frame is drawn). Nothing remakes a picture when its site
 changes. Together they are 540 kB.
 
-A site's start-up log fades out over its first moments, and the
-picture tool draws its frame before that is over. Hide the log before
-taking a picture of any site that has one, and look at the whole
-picture afterwards, corners included, at its full size.
+Those two sites' pages fade their start-up log out, and the view in,
+over their first moments, and the picture tool they had drew its frame
+before that was over. The shared picture tool has since been changed
+to run every such fade to its end first (`wwwad-core` from `73d34c3`,
+which this site has; the keeper of the shared code found the cause).
+A site still on an older version needs its log hidden as above. Either
+way, look at the whole picture afterwards, corners included, at its
+full size.
 
 ## The Cartographer
 

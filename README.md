@@ -37,6 +37,13 @@ npm run serve
 (npm 11 and older warn about a setting they do not know, `allow-git`.
 That is expected and harmless: `.npmrc` says why it is there.)
 
+If something else on your machine has port 8780, give another for this
+one run. (The site's usual port is the one in `package.json`.)
+
+```
+npm run serve -- --port 8790
+```
+
 Then open `http://localhost:8780/`. You are standing at the mouth of
 a bridge, facing the Concourse: W A S D or the arrow keys walk,
 dragging looks around. On a phone, the left thumb walks and the right

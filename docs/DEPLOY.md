@@ -23,8 +23,11 @@ Status, as of 18 December 2026.
   in the portals. On a phone the site loaded, and sign-in and chat
   worked. The check of the static files from outside (`static.cjs
   check`, under "Checking it") said `ok`: the file the same as the one
-  in the repository, not sent twice when asked for again, sent by
-  nginx, and part of it could be asked for. The commands under "Is the
+  in the repository, not sent twice when asked for again, and part of
+  it could be asked for, which the site's own server never allows.
+  (That was the check as it then was. It has been reworded since, with
+  the shared code of 18 December 2026, and the new one has not been
+  run against the deployed site.) The commands under "Is the
   machine already set up?" were run there first. The short form under
   "Updating" (a pull and a build, with no restart) was run once, for a
   change to the page alone, and a reload showed the change.
@@ -397,8 +400,12 @@ sudo -u wwwad -H bash -c "cd /opt/interstice && node node_modules/wwwad-core/scr
 ```
 
 It asks the site for a file from each folder and should say `ok` for
-each, with its type and size, and who sent it, and that part of it can
-be asked for, which only nginx does.
+each, with its type and size. Then it gives the name the reply is
+signed with, which is the outermost web server's and so, where another
+stands in front of nginx, not the one that read the file; and whether
+part of the file can be asked for, which is what tells who read it. A
+web server that read the file itself allows that, as nginx does here;
+the site's own server sends a file whole or not at all.
 
 Then in a browser:
 
@@ -411,8 +418,11 @@ Then in a browser:
    over the arches is in an old printer's typeface if Google Fonts
    can be reached from where you are, and in a plain serif if not.
 2. "Sign in with Google", then "Join in": choose a name and a colour.
-3. Open the site in a second browser, or on a phone, and see yourself;
-   say something.
+3. Open the site in a second browser, or on a phone, sign in and join
+   in there too, and see yourself; say something. Until that second
+   browser has joined in it is only watching, and a watcher is shown
+   everyone with a number for a name and a colour picked at random:
+   your own colour will look wrong from there, and is meant to.
 4. Walk into the portal, and press Back to return.
 5. On a phone: walk, look, and open the chat.
 
