@@ -24,6 +24,6 @@ module.exports = {
     door('the street', 'amagasa', 'Amagasa Street', 'the-street', 'amagasa-door', [5.2, -16.4], [5.2, -17.6, 0]),
     door('the moor', 'hainmoor', 'Hainmoor', 'the-moor', 'hainmoor-door', [16.4, -5.2], [17.6, -5.2, 270]),
     door('the drowned city', 'nerathis', 'Nerathis', 'the-round', 'nerathis-door', [16.4, 5.2], [17.6, 5.2, 270]),
-    door('the town', 'tallowwick', 'Tallowwick', 'market-lane', 'tallowwick-door', [5.2, 16.4], [5.2, 17.6, 180]),
+    door('the town', 'tallowwick', 'Tallowwick', 'interstice-door', 'tallowwick-door', [5.2, 16.4], [5.2, 17.6, 180]),
   ],
 };

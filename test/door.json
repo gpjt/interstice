@@ -1,5 +1,5 @@
 {"w":900,"h":600,"eval":[
-{"js":"window.__dbg.loaded().then((came) => came.length === 5 && came.every(Boolean))","expect":true},
+{"js":"window.__dbg.loaded().then((came) => came.length === 6 && came.every(Boolean))","expect":true},
 {"js":"window.__dbg.portalPictures()","expect":["palazzo","amagasa","hainmoor","nerathis","tallowwick"]}
 ],"shots":[
 {"out":"shots/door.jpg","walk":[5.2,-14.5],"yaw":0,"under":0.4},

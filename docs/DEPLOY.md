@@ -90,7 +90,7 @@ be the same.
 | Settings | `/etc/wwwad/interstice.env` |
 | Who may join in | `/etc/wwwad/allowed.txt` |
 | nginx | `/etc/nginx/wwwad/interstice.conf`, from `deploy/nginx.conf` |
-| Files beside the page | `/opt/interstice/static/pictures`, at `/static/pictures/`, served by nginx |
+| Files beside the page | `/opt/interstice/static/pictures` and `/opt/interstice/static/sounds`, at `/static/pictures/` and `/static/sounds/`, served by nginx |
 
 One process serves the page, the WebSocket and sign-in. It is
 wwwad-core's server, which `npm ci` fetches at the commit
@@ -460,8 +460,9 @@ owner's choice for this machine (December 2026), where nginx is in
 front of every site and can read the site's folder. It takes two
 things, which go together:
 
-- the `location /static/pictures/` block in `deploy/nginx.conf`, which
-  has nginx read the files from `/opt/interstice/static/pictures`;
+- a `location` block for each folder in `deploy/nginx.conf`
+  (`/static/pictures/` and `/static/sounds/`), which has nginx read
+  the files from the folder under `/opt/interstice/static`;
 - `WWWAD_SERVE_STATIC=no` in the site's settings (step 3), which tells
   the site's server to leave them alone. Asked for one on its own
   port, it says 404.
@@ -478,11 +479,25 @@ this prints the blocks for every folder listed, with the right paths:
 sudo -u wwwad -H bash -c "cd /opt/interstice && node node_modules/wwwad-core/scripts/static.cjs nginx"
 ```
 
+`deploy/nginx.conf` in the repository is kept with a block for every
+folder, so after a pull that added one (as `static/sounds` was added,
+18 December 2026) it is the site's file again and a reload. The
+site's server is restarted too, since it reads `place.json` as it
+starts:
+
+```
+sudo cp /opt/interstice/deploy/nginx.conf /etc/nginx/wwwad/interstice.conf
+sudo nginx -t && sudo systemctl reload nginx
+sudo systemctl restart interstice
+```
+
+(Not yet run for a second folder on the owner's machine.)
+
 Everything in a listed folder is sent to anyone who asks.
 
 **The other way** is for the site's own server to send them, which
 needs nothing set up: leave the `WWWAD_SERVE_STATIC` line out of the
-settings and the `location /static/pictures/` block out of the nginx
+settings and the `location /static/...` blocks out of the nginx
 file. It is the only way where no web server in front can read the
 site's folder. The server sends a file whole and gives it ten seconds
 to go, which suits pictures and small models and not big files.

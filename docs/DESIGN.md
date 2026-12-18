@@ -138,8 +138,14 @@ far off, where nobody is; a pen on paper; a page turned; the building
 settling; and close to a portal a little of what is on its other
 side: rain at Amagasa Street's, the sea coming in at the Palazzo's,
 wind at Hainmoor's, and at Nerathis's deep water and bubbles rising.
-Tallowwick's is silent for now: the owner means it to have music,
-which he will bring from that site when it has some.
+At Tallowwick's it is music: a lute, fifteen seconds of it, which
+that site's owner gave (18 December 2026), played over and over while
+a visitor is near and from its beginning when they come near again.
+It is the one sound here that is a file (`static/sounds/`, 124 kB);
+the portal is silent until it has come. Its level was set by
+measurement to be as loud at its loudest as the sea at the Palazzo's,
+which the owner had found right. It was made to go round, and its end
+runs straight into its beginning with nothing laid over the join.
 
 And a chant, far away, which comes for half a minute or a minute and
 is gone for a minute or more. It is John Dowland's "Flow, my tears"
@@ -188,12 +194,17 @@ does). They go together with commas, and need a reload.
 | Amagasa Street | `https://amagasa.gpjt.dev/` | `the-street` | lowest storey, north wall, right of the axis |
 | Hainmoor | `https://hainmoor.gpjt.dev/` | `the-moor` | lowest storey, east wall, left |
 | Nerathis | `https://nerathis.gpjt.dev/` | `the-round` | lowest storey, east wall, right |
-| Tallowwick | `https://tallowwick.gpjt.dev/` | `market-lane` | lowest storey, south wall, left |
+| Tallowwick | `https://tallowwick.gpjt.dev/` | `interstice-door` | lowest storey, south wall, left |
 
-Each asks for the other site's own default arrival point, by name.
-**None of those five sites has a portal back to here yet.** When one
-is added there, it should ask this site for the matching "door" place
-above (`palazzo-door` and so on).
+Four ask for the other site's own default arrival point, by name.
+Tallowwick has a portal back to here (the owner said so on 18 December
+2026; it has not been walked through from this end), so the portal to
+it asks for the place beside that one, `interstice-door`, and a
+visitor steps out of the door they would come back through. **The
+other four sites have no portal back yet.** When one is added there,
+it should ask this site for the matching "door" place above
+(`palazzo-door` and so on), and the portal here should then ask for
+the place beside it.
 
 There are forty-eight bays that can hold a portal (four to a side on
 each of three storeys; the fifth, on the axis, is a balcony, a bridge

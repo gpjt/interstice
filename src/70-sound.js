@@ -64,6 +64,17 @@ function soundButton() {
   for (const type of ['pointerdown', 'keydown']) addEventListener(type, first, { passive: true });
 }
 
+// Music that is a file beside the page (static/sounds; AGENTS.md, "Pictures, models and sounds"): what a portal lets
+// through when its world has music of its own. It is asked for as the page starts, like the pictures, and is not needed:
+// until it has come, and if it never does, that portal is silent. Tallowwick's is a lute, from that site's owner, made
+// to be played round and round: its end runs straight into its beginning, with nothing laid over the join (the owner,
+// 18 December 2026: it did not click when that site's builder looped it).
+const MUSIC = { tallowwick: { file: 'tallowwick.mp3', loud: 1.1 } };       // loud: as for the portals' other sounds, below
+for (const music of Object.values(MUSIC)) {
+  const got = fetch(wwwadStatic('sounds', music.file)).then((reply) => { if (!reply.ok) throw new Error('no ' + music.file); return reply.arrayBuffer(); });
+  arriving.push(got.then(() => true, () => false));
+  music.bytes = got.catch(() => null);
+}
 function startSound() {
   if (TEST && !TEST.sound) return;
   const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -90,10 +101,20 @@ function startSound() {
   // sea over Nerathis was at 140 Hz, which few speakers give and no ear hears well, and is now at 240.
   // He then found the Palazzo's "just right", wanted Hainmoor's and Nerathis's a little more (as loud as the rain at
   // their fullest), and could still hear nothing of Nerathis's through speakers: so bubbles rise there as well (gloop).
-  // A portal with no line here is silent. Tallowwick's is, by his wish: it is to have music, which he will bring from
-  // that site when it has some.
+  // A portal with no line here has no noise. Tallowwick's has music instead (MUSIC, above), which he brought from that
+  // site: a lute, played over and over while a visitor is near, and from its beginning when they come near again.
   const voice = { palazzo: [520, 0.7, 0.22, 1.26], amagasa: [5200, 0.6, 0, 1], hainmoor: [320, 1.6, 0.11, 3.8], nerathis: [240, 2.2, 0.07, 3.67] };      // band, sharpness, how fast it swells and falls, how loud
   for (const view of portalViews) {
+    const music = MUSIC[view.portal.key];
+    if (music) {
+      const gain = ctx.createGain(); gain.gain.value = 0; gain.connect(sound.out); gain.connect(sound.hall);
+      const into = ctx.createGain(); into.connect(gain);
+      const portal = { view, gain, loud: music.loud, into, music: null, playing: null, quiet: 0 };
+      sound.portals.push(portal);
+      // The file may not have come yet, or may never; and a browser that cannot read it says so here. Either way: silence.
+      portal.ready = music.bytes.then((bytes) => bytes && ctx.decodeAudioData(bytes.slice(0))).then((buffer) => { portal.music = buffer || null; }, () => {});
+      continue;
+    }
     if (!voice[view.portal.key]) continue;
     const [freq, q, swell, loud] = voice[view.portal.key];
     const src = ctx.createBufferSource(); src.buffer = sound.noise; src.loop = true; src.playbackRate.value = 0.6 + 0.5 * r();
@@ -327,6 +348,10 @@ function soundFrame(evenIfSilent) {
   for (const p of sound.portals) {
     const d = Math.hypot(P.x - p.view.at.x, P.z - p.view.at.z), near = Math.abs(P.gy - p.view.at.y) < 1 ? clamp(1 - (d - 1) / 6.5, 0, 1) : 0;
     p.gain.gain.setTargetAtTime(0.05 * p.loud * near * near, now, 0.25);
+    if (p.music && near > 0.01) {                          // music: round and round while someone is near, from its beginning
+      if (!p.playing) { p.playing = ctx.createBufferSource(); p.playing.buffer = p.music; p.playing.loop = true; p.playing.connect(p.into); p.playing.start(now + 0.05); }
+      p.quiet = now + 2;
+    } else if (p.playing && now > p.quiet) { p.playing.stop(); p.playing.disconnect(); p.playing = null; }      // and stopped a moment after they have gone, when it is no longer heard
     if (p.bubbles && near > 0.03 && now > p.next) {        // one, two or three together, and then a while with none
       let t = now + 0.05;
       for (let i = 0, n = 1 + Math.floor(Math.random() * 3); i < n; i++) { gloop(t, p.into); t += 0.16 + 0.2 * Math.random(); }
@@ -371,6 +396,23 @@ function soundRead(an) {
   const [l, m, r] = [spec[top - 1], spec[top], spec[top + 1]], hz = (top + 0.5 * (l - r) / (l - 2 * m + r)) * bin;      // between the bins, by the curve through three of them
   const semi = Math.round(12 * Math.log2(hz / 110));
   return { db: +(10 * Math.log10(sum / wave.length + 1e-12)).toFixed(1), hz: +hz.toFixed(1), note: ['A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#'][((semi % 12) + 12) % 12] };
+}
+// Whether a portal's music is heard where it should be and not elsewhere: for a test. The visitor is stood at each
+// portal that has music and then far from it, and what comes through that portal is measured both times.
+async function musicHeard() {
+  startSound();
+  if (!sound.ctx) return 'no sound here';
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms)), was = [P.x, P.z, P.gy], said = [];
+  const tick = setInterval(() => soundFrame(true), 30);
+  for (const p of sound.portals.filter((portal) => portal.ready)) {
+    await p.ready;
+    if (!p.music) { said.push(p.view.portal.key + ': no music came'); continue; }
+    P.x = p.view.at.x; P.z = p.view.at.z; P.gy = p.view.at.y; await wait(1500); const near = (await soundListen(p.gain, 900)).db;
+    P.x = 0; P.z = 0; P.gy = p.view.at.y + 7; await wait(2500); const far = (await soundListen(p.gain, 600)).db;
+    said.push(p.view.portal.key + ': ' + Math.round(p.music.duration) + ' seconds of music, ' + (near > -70 ? 'heard' : 'not heard') + ' at its portal and ' + (far > -90 ? 'heard' : 'not heard') + ' away from it');
+  }
+  clearInterval(tick); [P.x, P.z, P.gy] = was;
+  return said.join('; ') || 'no portal has music';
 }
 // The notes of every phrase of the tune, as they are heard and not as they were written down: for a test. Each phrase
 // is given a voice of its own and all are sung at once, so that it takes as long as the longest and no longer. Nothing

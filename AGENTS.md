@@ -235,8 +235,9 @@ A line at the top gives `x, y, z yaw degrees`.
 
 The page is one file, and what would make it heavy is kept out of it:
 a picture, a model or a sound is an ordinary file beside the page,
-which the page asks for once it has started. This site has five, one
-for each portal: a picture of the place it leads to. The whole account
+which the page asks for once it has started. This site has six: a
+picture for each of its five portals, of the place it leads to, and
+the music that comes through one of them. The whole account
 is
 `node_modules/wwwad-core/docs/STATIC.md`. In short:
 
@@ -285,7 +286,19 @@ is
   for each portal, named for its site (`palazzo.jpg` and so on). Each
   was made from that site's own scene; `docs/DESIGN.md` says how
   ("The portal pictures"). A picture of someone else's place is
-  theirs: ask before using one.
+  theirs: ask before using one. And one sound, in `static/sounds/`:
+  `tallowwick.mp3`, fifteen seconds of a lute, which that site's owner
+  gave for its portal (`MUSIC` in `src/70-sound.js`, which is the
+  pattern for another: the file is fetched as the page starts, read
+  when the sound starts, and the portal is silent without it).
+- **A new folder needs a block in the web server's file too**, where
+  a web server and not the site's own serves the files, as on this
+  site's machine: `deploy/nginx.conf` has one for each folder, and
+  the owner must copy that file to the machine and reload nginx
+  (`docs/DEPLOY.md`, "The pictures, and other files beside the page").
+  Until then the page gets a 404 for the new folder's files and goes
+  without them. A new file in a folder that is already there needs
+  nothing but the pull.
 
 ## How the code is laid out
 
