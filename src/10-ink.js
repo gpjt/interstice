@@ -15,6 +15,13 @@
 //             so that near and far are hatched at about the same closeness on
 //             the screen, as on a print; between one spacing and the next,
 //             every other line thins away to nothing.
+//   Strokes.  A line is not ruled. It is a row of separate strokes of a pen,
+//             each with its own beginning and end, its own bend and weight.
+//             Strokes are laid in patches, a dozen side by side, and each
+//             patch leans its own way. Light shadow is fewer and shorter
+//             strokes, not fainter ones. The owner asked for hatching by a
+//             hand and not by a machine (December 2026): the numbers that
+//             say how loose it is are uStroke, uPatch, uLean and uSwerve.
 //   Outline.  Each corner of a face carries how far it is from each of the
 //             face's inked edges (aEdge: the builder in 20-build.js works it
 //             out). Near an edge, ink. A round thing (a column) has no edges
@@ -48,6 +55,10 @@ const inkUniforms = {
   uFog: { value: Q.fog },
   uSpacing: { value: 5.2 },                            // pixels between hatching lines
   uLine: { value: 0.95 },                              // pixels: half the width of an outline
+  uStroke: { value: 12 },                              // how long a stroke of the pen is, and so a patch of hatching, in spacings (and up to twice that)
+  uPatch: { value: 8 },                                // how many strokes side by side make a patch (and up to twice that)
+  uLean: { value: 0.42 },                              // how far the strokes of one patch may lean from those of the next: about this many radians, either way from the middle
+  uSwerve: { value: 0.12 },                            // metres: how far the hatching wanders from true over a metre or so
   uTime: { value: 0 },
 };
 
@@ -78,28 +89,75 @@ const INK_FRAGMENT = /* glsl */`
 precision highp float;
 uniform vec3 uPaper, uInk, uLight;
 uniform sampler2D uNoise;
-uniform float uFog, uSpacing, uLine;
+uniform float uFog, uSpacing, uLine, uStroke, uPatch, uLean, uSwerve;
 varying vec3 vPos; varying vec3 vN; varying vec2 vUv; varying vec4 vEdge; varying vec4 vParam;
 varying vec3 vTint;
 
-// One set of parallel lines. c: the coordinate across them, in metres. w: how much of the paper they should cover, 0 to 1.
-// wob: two random numbers about nothing, for the wander of the line and the weight of the hand.
-float lines(float c, float w, vec2 wob) {
-  float pc = max(length(vec2(dFdx(c), dFdy(c))), 1e-6);      // metres of c to a pixel
+// Numbers about nothing, got from where a thing is: the same thing has the same numbers every time it is drawn.
+vec3 hash3(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+  q += dot(q, q.yxz + 33.33);
+  return fract((q.xxy + q.yzz) * q.zyx);
+}
+// The picture of random numbers, read so that it changes smoothly from place to place, and always at its full size: read at a
+// size that depended on how far off the surface is, what is made from it would slide about as the visitor walked.
+vec4 drift(vec2 p) {
+  p *= 256.0;
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return textureLod(uNoise, (i + f + 0.5) / 256.0, 0.0);
+}
+
+// The ink of one line at this pixel, within one patch of hatching. A line is not ruled: it is a stroke of a pen, which begins
+// and ends where it happens to, is pressed at its start and lifts toward its end, and bends a little; and in light shadow it
+// is short, and as likely as not to be left out.
+// at: a number for the line. d: how far this pixel is from it, in metres. fu: how far along the patch, 0 to 1. L: the patch's
+// length. wid: the width wanted. sp, pc, pt: the spacing of the lines, and the size of a pixel across them and along.
+// dark: 0 for light shadow, 1 for the deepest.
+float stroke(float at, float d, float fu, float L, float wid, float sp, float pc, float pt, float dark) {
+  vec3 h = hash3(vec2(at * 37.0 + 0.19, L * 57.0)), k = hash3(vec2(at * 37.0 + 0.53, L * 31.0));
+  float gap = mix(0.34, 0.1, smoothstep(0.4, 1.8, wid / pc)) * (1.0 - 0.75 * dark);      // deep shadow is worked right up to the edge of the patch
+  float a = h.x * gap, b = 1.0 - h.y * gap;
+  float soft = max(0.03, 1.5 * pt / L);
+  float along = smoothstep(a, a + soft, fu) * (1.0 - smoothstep(b - 3.0 * soft, b, fu));
+  float m = fu - 0.5;
+  d += sp * ((k.x - 0.5) * 0.4 + (h.z - 0.5) * 0.7 * m + (k.y - 0.5) * 1.6 * (m * m - 0.08));
+  // A pen makes no line thinner than its point. Where less ink is wanted than that, there are fewer strokes, not fainter ones.
+  float least = 0.85 * pc;
+  float there = clamp((wid / least * 1.2 - k.z) / 0.2, 0.0, 1.0);
+  wid = max(wid, least) * (0.7 + 0.6 * fract(h.z * 13.7)) * mix(1.12, 0.72, smoothstep(a, b, fu));
+  return there * along * min(wid / pc, 1.0) * clamp((0.5 * max(wid, pc) - abs(d)) / pc + 0.5, 0.0, 1.0);
+}
+
+// One set of lines. c: the coordinate across them, in metres; t: along them. w: how much of the paper they should cover, 0 to 1.
+// press: the weight of the hand here, 0 to 1.
+//
+// The lines are laid in patches, as a hand lays them: a dozen strokes side by side, all begun near one edge of the patch and
+// ended near the other, all leaning the same way, which is not quite the way of the patch beside it.
+float lines(float c, float t, float w, float press) {
+  float pc = max(length(vec2(dFdx(c), dFdy(c))), 1e-6), pt = max(length(vec2(dFdx(t), dFdy(t))), 1e-6);      // metres to a pixel, across and along
   float sp = pc * uSpacing;                                  // the spacing wanted here, in metres
   float lv = log2(sp / 0.01), n = floor(lv), f = lv - n, S = 0.01 * exp2(n);
-  float x = (c + wob.x * sp * 0.3) / (2.0 * S);
-  // The nearest line of each kind, and a number of its own for each, got from where it lies: no two lines are quite alike,
-  // and a line keeps its number when the spacing changes round it.
-  float iEven = floor(x + 0.5), iOdd = floor(x) + 0.5;
-  vec2 own = fract(sin(vec2(iEven, iOdd) * S * 912.7 + 1.3) * 43758.5453);
-  float dEven = abs(x - iEven) * 2.0 * S + (own.x - 0.5) * sp * 0.2, dOdd = abs(x - iOdd) * 2.0 * S + (own.y - 0.5) * sp * 0.2;
-  dEven = abs(dEven); dOdd = abs(dOdd);
-  float press = 0.72 + 0.56 * wob.y;
-  float wOdd = S * w * (1.0 - f) * press * (0.6 + 0.8 * own.y), wEven = (2.0 * S * w * press - S * w * (1.0 - f) * press) * (0.6 + 0.8 * own.x);      // every other line thins away as the next spacing takes over
-  float a = min(wEven / pc, 1.0) * clamp((0.5 * max(wEven, pc) - dEven) / pc + 0.5, 0.0, 1.0);
-  float b = min(wOdd / pc, 1.0) * clamp((0.5 * max(wOdd, pc) - dOdd) / pc + 0.5, 0.0, 1.0);
-  return max(a, b);
+  // A patch is so many spacings wide and long, and the patches stand in columns, each column begun in a place of its own, so
+  // that their ends do not line up across the wall. As the spacing doubles so must the patches: the small give way to the
+  // large here and there first and everywhere in the end, and never all at once.
+  vec2 size = vec2(uPatch, uStroke) * S * 2.0, cell;
+  cell.x = floor(c / size.x); float along = t / size.y + hash3(vec2(cell.x, size.x * 91.0)).x; cell.y = floor(along);
+  if (hash3(cell + S * 113.0).y >= f) {
+    size *= 0.5;
+    cell.x = floor(c / size.x); along = t / size.y + hash3(vec2(cell.x, size.x * 91.0)).x; cell.y = floor(along);
+  }
+  vec3 lay = hash3(cell * vec2(1.0, 1.7) + size.y * 57.0);
+  float fu = along - cell.y;
+  float dark = smoothstep(0.22, 0.5, w), lean = lay.x - 0.5;
+  lean *= (0.35 + 2.6 * abs(lean)) * (1.0 - 0.45 * dark);                    // most patches lean a little and a few a good deal; in deep shadow the hand is steadier, or the paper would show between them
+  c += lean * uLean * size.y * (fu - 0.5) + (lay.y - 0.5) * sp;               // the lean of this patch, and where its lines happen to fall
+  // The nearest line of each of two kinds: every other line thins away, and then is left out, as the next spacing takes over.
+  float x = c / (2.0 * S), even = floor(x + 0.5) * 2.0 * S, odd = (floor(x) + 0.5) * 2.0 * S;
+  float heavy = (0.82 + 0.6 * press) * (0.8 + 0.4 * lay.z);
+  float wOdd = S * w * (1.0 - f) * heavy, wEven = 2.0 * S * w * heavy - wOdd;
+  float id = cell.y * 0.37 + cell.x * 0.11;
+  return max(stroke(even + id, c - even, fu, size.y, wEven, sp, pc, pt, dark), stroke(odd + id, c - odd, fu, size.y, wOdd, sp, pc, pt, dark));
 }
 
 void main() {
@@ -138,10 +196,12 @@ void main() {
   // The hatching: three sets of lines, each beginning where the one before has done what it can.
   float turn = vParam.z;
   vec2 d1 = vec2(cos(turn + 0.82), sin(turn + 0.82)), d2 = vec2(cos(turn + 2.05), sin(turn + 2.05)), d3 = vec2(cos(turn + 0.08), sin(turn + 0.08));
-  vec2 wob = vec2(slow.x - 0.5, quick.y);
-  float h1 = lines(dot(uv, d1), smoothstep(0.1, 0.5, tone) * 0.36, wob);
-  float h2 = lines(dot(uv, d2), smoothstep(0.4, 0.74, tone) * 0.38, vec2(slow.y - 0.5, quick.x));
-  float h3 = lines(dot(uv, d3), smoothstep(0.66, 0.96, tone) * 0.55, vec2(slow.z - 0.5, quick.z));
+  // The hand does not keep its angle: over a metre or so the lines of each set swing one way and then the other, each set by itself.
+  vec4 sway = drift(uv * 0.0035) - 0.5;
+  tone *= 0.86 + 0.5 * (sway.w + 0.5) * (1.0 - tone);        // nor its patience: some patches are worked over more than others
+  float h1 = lines(dot(uv, d1) + sway.x * uSwerve, dot(uv, vec2(-d1.y, d1.x)), smoothstep(0.1, 0.5, tone) * 0.36, quick.y);
+  float h2 = lines(dot(uv, d2) + sway.y * uSwerve, dot(uv, vec2(-d2.y, d2.x)), smoothstep(0.4, 0.74, tone) * 0.44, quick.x);
+  float h3 = lines(dot(uv, d3) + sway.z * uSwerve, dot(uv, vec2(-d3.y, d3.x)), smoothstep(0.66, 0.96, tone) * 0.68, quick.z);
   float hatch = 1.0 - (1.0 - h1) * (1.0 - h2) * (1.0 - h3);
 
   // The outline: ink within a line's width of an inked edge, in pixels, heavier close to.

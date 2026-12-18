@@ -6,3 +6,9 @@ shots/
 # keys and lists of people never belong in the repo
 .env
 *.env
+
+# the owner's mood board: other people's pictures, kept at the top for reference and not for committing
+/*.jpg
+/*.jpeg
+/*.png
+/*.webp

@@ -107,6 +107,8 @@ here.
 - Say what a claim rests on: read in the code, shown by a test, seen in
   a picture, or only likely.
 - Commit or push only when the owner asks.
+- **Everything is kept on `main`.** Commit there and push there. Do
+  not make a branch unless the owner asks for one.
 
 ## Commands
 

@@ -33,6 +33,7 @@ const PORTALS = [
   { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'the-round', back: 'Nerathis door', bay: [0, 1, 1], number: 709, motto: 'sub aquis', picture: 'nerathis.jpg', glow: [0x19b9a5, 0x1c5fae] },
   { key: 'tallowwick', label: 'Tallowwick', href: PORTAL_HREF.tallowwick || 'https://tallowwick.gpjt.dev/', arrive: 'market-lane', back: 'Tallowwick door', bay: [0, 2, -1], number: 91, motto: 'forum et fumus', picture: 'tallowwick.jpg', glow: [0xd9682f, 0xe6c65a] },
 ];
+const PORTAL_FADED = 0.17;                                 // how faded what is seen through a portal is: 0 as the picture is, 1 bare paper. The owner found them too bright as they were
 const PORTAL_DEPTH = 4;                                    // how far behind the arch the picture seems to hang, in metres
 const PORTAL_VIEW = [10, 7.5];                             // and how wide and how high it is there. The pictures are made to fit: 4 by 3, looking level from eye height
 const portalViews = [];                                    // one a portal: { portal, material, came }
@@ -48,7 +49,7 @@ void main() {
 }`;
 const PORTAL_FRAGMENT = /* glsl */`
 precision highp float;
-uniform sampler2D uMap; uniform float uCame, uTime, uFog, uDepth;
+uniform sampler2D uMap; uniform float uCame, uTime, uFog, uDepth, uFaded;
 uniform vec3 uA, uB, uPaper, uInto, uAcross; uniform vec2 uView;
 varying vec3 vPos; varying vec2 vAt;
 void main() {
@@ -60,6 +61,9 @@ void main() {
   vec3 seen = texture2D(uMap, uv).rgb;
   float wave = 0.5 + 0.5 * sin(uTime * 1.3 + vAt.y * 1.7 + sin(vAt.x * 2.3 + uTime * 0.7));
   vec3 colour = mix(mix(uA, uB, wave), seen, uCame);
+  // A little faded, like a coloured plate in an old book: some of the colour gone, and the paper showing through the darks.
+  colour = mix(colour, vec3(dot(colour, vec3(0.3, 0.59, 0.11))), uFaded * 0.8);
+  colour = mix(colour, uPaper, uFaded);
   float fade = 1.0 - smoothstep(0.3, 1.0, dist / uFog);            // colour carries further than ink, but the paper has it in the end
   gl_FragColor = vec4(mix(uPaper, colour, fade), 1.0);
   #include <colorspace_fragment>
@@ -80,7 +84,7 @@ function buildPortals() {
     geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geometry.setIndex(flat.getIndex());
     geometry.setAttribute('aOffset', new THREE.InstancedBufferAttribute(new Float32Array(cells), 3));
     const material = new THREE.ShaderMaterial({ vertexShader: PORTAL_VERTEX, fragmentShader: PORTAL_FRAGMENT, side: THREE.DoubleSide, uniforms: {
-      uMap: { value: null }, uCame: { value: 0 }, uTime: inkUniforms.uTime, uFog: { value: Q.fog * 1.3 }, uDepth: { value: PORTAL_DEPTH }, uView: { value: new THREE.Vector2(...PORTAL_VIEW) },
+      uMap: { value: null }, uCame: { value: 0 }, uTime: inkUniforms.uTime, uFog: { value: Q.fog * 1.3 }, uDepth: { value: PORTAL_DEPTH }, uFaded: { value: PORTAL_FADED }, uView: { value: new THREE.Vector2(...PORTAL_VIEW) },
       uA: { value: new THREE.Color(portal.glow[0]) }, uB: { value: new THREE.Color(portal.glow[1]) }, uPaper: { value: new THREE.Color(PAPER) },
       uCentre: { value: new THREE.Vector3(at.x + at.nx * back, at.y, at.z + at.nz * back) }, uInto: { value: new THREE.Vector3(at.nx, 0, at.nz) }, uAcross: { value: new THREE.Vector3(ax, 0, az) },
     } });

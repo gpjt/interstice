@@ -64,10 +64,14 @@ from a balcony, sees a figure standing exactly where they stand: it is
 themselves. Other visitors are drawn in the copies too.
 
 **The look.** Ink on yellowed paper, and nothing else. Tone is laid
-down as hatching, never as grey; outlines wander a little and vary in
-weight; distance thins and bleaches the ink. The only colour is what is
-seen through a portal, the wash it spills on the floor in front of it,
-and the visitors, who come from outside.
+down as hatching, never as grey, and the hatching is a hand's and not
+a machine's: separate strokes of a pen, laid in patches of a dozen
+side by side, each patch leaning its own way, deep shadow worked over
+two and three times. Outlines wander a little and vary in weight;
+distance thins and bleaches the ink. The only colour is what is seen
+through a portal, the wash it spills on the floor in front of it, and
+the visitors, who come from outside. What is seen through a portal is
+a little faded, like a coloured plate in an old book.
 
 **What else is in it.** Plaques over every arch in an old printer's
 typeface: a destination's name and a catalogue number that follows no
@@ -126,7 +130,12 @@ files, and a picture.
   and does not slide as the visitor moves; its spacing is chosen from
   how big a metre looks at that spot, so near and far are hatched about
   equally closely on the screen, and between one spacing and the next
-  every other line thins to nothing. Outlines come from numbers each
+  every other line thins to nothing. A line is drawn as strokes: the
+  surface is divided into patches, so many lines wide and one stroke
+  long, and each patch has a lean, and each stroke in it a beginning,
+  an end, a bend and a weight of its own, all got from where it is, so
+  that they are the same every time. Patches grow with the spacing, a
+  few at a time. Outlines come from numbers each
   corner of a face carries: how far it is from each edge that should be
   inked.
 - **One mesh is the tower** (`src/20-build.js`, `src/40-scene.js`).
@@ -261,6 +270,15 @@ writing desk for him to stand at has not been built.
 
 Choices that someone might otherwise undo by accident.
 
+- **The hatching is loose, on purpose.** The first cut ruled its
+  lines, straight and even, as an engraver does. The owner found that
+  mechanical and asked for something more organic, with a ballpoint
+  drawing of a hand as the example (18 December 2026): short strokes
+  in bundles, overlapping, at angles that drift. `uStroke`, `uPatch`,
+  `uLean` and `uSwerve` in `src/10-ink.js` are how loose it is.
+- **The portals are a little faded** (`PORTAL_FADED` in
+  `src/60-portal.js`), and the colour they spill on the floor is
+  light. At full strength the owner found they stood out too much.
 - **The sky is paper.** Fog is the paper's own colour, and the page
   behind the view is the same colour, so the place has no edge.
 - **Portals on the flanks, infinity on the axes.** From the Concourse,

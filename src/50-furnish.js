@@ -203,7 +203,7 @@ void main() {
   // vAt: across the arch, -1 to 1, and out from the wall, 0 to 1. Strongest at the threshold, gone at the edges.
   float reach = max(0.0, 1.0 - length(vec2(vAt.x * (0.55 + 0.45 * vAt.y), vAt.y)));
   float amount = pow(reach, 1.5) * (0.92 + 0.08 * sin(uTime * 0.9 + vAt.y * 5.0)) * (1.0 - smoothstep(0.2, 0.8, length(vPos - cameraPosition) / uFog));
-  gl_FragColor = vec4(mix(vec3(1.0), vTint, 0.6 * amount), 1.0);      // multiplied into what is already drawn: a wash over the print
+  gl_FragColor = vec4(mix(vec3(1.0), vTint, 0.42 * amount), 1.0);      // multiplied into what is already drawn: a wash over the print
 }`;
 
 let armillary = null;
