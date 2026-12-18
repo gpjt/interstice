@@ -77,7 +77,7 @@ function tower(b) {
       const ns = side % 2 === 0, g0 = ns ? -WALL0 : -ARC0, g1 = -g0;       // north and south floors run the whole width; east and west lie between them
 
       // The gallery's floor, which is the ceiling of the gallery below.
-      b.box(g0, g1, y - SLAB, y, -WALL0, -ARC0, { floor: 2, under: 0.28, no: ns ? 'z' : 'zxX' });
+      b.box(g0, g1, y - SLAB, y, -WALL1 + 0.03, -ARC0, { floor: 2, under: 0.28, no: ns ? 'z' : 'zxX' });      // right through the outer wall, all but a finger's width: its arches need a floor in their thickness too
       b.floor(g0, g1, -WALL1, -ARC0, y);                 // as far as the wall's outer face: the wall itself keeps people out of all of that but its arches
 
       // The arcade: an arch to each bay, on piers, with a balustrade across each arch that nothing leads out of.
