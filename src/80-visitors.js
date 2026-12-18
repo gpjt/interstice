@@ -4,45 +4,82 @@
 // This file draws them, and tells the shared code about this place. With no
 // server answering, none of this shows and the place is walked alone.
 //
-// How people look is each site's own choice. Here a visitor is a plain
-// figure in their own colour: a body, a head, and a dark visor to show which
-// way they face. All the figures are drawn as three instanced meshes, so
-// thirty people cost no more draw calls than one. Visitors are not colliders:
-// people walk through each other.
+// A visitor is a robed figure drawn in ink like everything else, with a wash
+// of their own colour over the robe: they come from the worlds outside, and
+// are not of the print. All the figures are one instanced mesh.
+//
+// A bot is drawn as the Cartographer: taller, bearded, hatted, spectacled,
+// with an atlas open in his hands, and with no colour at all, since he belongs
+// to the place. Any bot the site's owner lets in looks like this; the bot
+// itself is a separate program in a repository of its own (docs/DESIGN.md).
+// If several are let in at once, they are all the Cartographer, which is as
+// he would have it.
+//
+// Because the tower repeats, so does everyone in it. Each figure is drawn in
+// the copies of the tower above and below and in the four beside, and so is
+// the visitor themselves, who can therefore be seen, by looking up the well
+// or across the chasm, standing exactly where they stand. Someone who has not
+// joined in has no colour yet, and sees themselves as bare paper.
+// Visitors are not colliders: people walk through each other.
 // ===========================================================================
 
 const VISITOR_MAX = 32;                                    // how many visitors are drawn at once
-let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
+// Where else each figure is drawn: [east, up, south] in towers. The first is the tower the visitor is in.
+const FIGURE_COPIES = [[0, 0, 0], [0, 1, 0], [0, -1, 0], [0, 2, 0], [0, -2, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]];
+let others = [];                                           // the people here, as the shared code last gave them
+let paintFigures = () => 0;                                // set by buildVisitors; draws them all and says how many people
 
 function buildVisitors() {
   // A figure stands on y = 0 and faces +Z. A visitor's heading is the way their camera looks, which is -Z: hence the half turn below.
-  const bodies = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.3, 1.4, 16).translate(0, 0.7, 0), new THREE.MeshLambertMaterial(), VISITOR_MAX);
-  const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 16, 12).translate(0, 1.6, 0), new THREE.MeshLambertMaterial({ color: 0xf0e6d8 }), VISITOR_MAX);
-  const visors = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.07, 0.1).translate(0, 1.63, 0.13), new THREE.MeshLambertMaterial({ color: 0x1c2530 }), VISITOR_MAX);
-  const meshes = [bodies, heads, visors];
+  const b = makeBuilder(2);
+  lathe(b, 0, 0, [[0.31, 0], [0.27, 0.5], [0.2, 1.12], [0.23, 1.3], [0.12, 1.42]], 9);                       // the robe, and the shoulders
+  lathe(b, 0, 0, [[0.09, 1.4], [0.155, 1.5], [0.17, 1.62], [0.13, 1.74], [0.0, 1.79]], 8, { rings: false });      // the head
+  b.quad([-0.075, 1.52, 0.166], [0.075, 1.52, 0.166], [0.06, 1.68, 0.16], [-0.06, 1.68, 0.16], { face: [0, 0, 1], shade: 0.9 });      // a face in shadow, to show which way they look
+  const figures = new THREE.InstancedMesh(b.geometry(true), inkMaterial, (VISITOR_MAX + 1) * FIGURE_COPIES.length);
+  // The Cartographer.
+  const c = makeBuilder(2);
+  lathe(c, 0, 0, [[0.4, 0], [0.33, 0.6], [0.23, 1.22], [0.27, 1.4], [0.13, 1.53]], 10);                          // a long robe
+  lathe(c, 0, 0, [[0.09, 1.5], [0.155, 1.6], [0.17, 1.72], [0.14, 1.83]], 8, { rings: false });                 // the head
+  lathe(c, 0, 0, [[0.34, 1.83], [0.16, 1.86], [0.15, 1.98], [0.05, 2.08], [0, 2.09]], 10, { rings: true });      // a broad hat
+  lathe(c, 0, 0.12, [[0, 1.16], [0.07, 1.34], [0.11, 1.56], [0.1, 1.6]], 6, { rings: false, shade: -0.2 });      // a beard, white
+  for (const x of [-0.065, 0.065]) c.quad([x - 0.04, 1.685, 0.175], [x + 0.04, 1.685, 0.175], [x + 0.04, 1.745, 0.172], [x - 0.04, 1.745, 0.172], { face: [0, 0, 1], shade: -0.3 });      // spectacles
+  c.hexa([[-0.36, 1.06, 0.26], [0, 1.0, 0.3], [0, 1.04, 0.3], [-0.36, 1.1, 0.26], [-0.36, 1.2, 0.62], [0, 1.14, 0.66], [0, 1.18, 0.66], [-0.36, 1.24, 0.62]]);      // the atlas, open: its two leaves
+  c.hexa([[0, 1.0, 0.3], [0.36, 1.06, 0.26], [0.36, 1.1, 0.26], [0, 1.04, 0.3], [0, 1.14, 0.66], [0.36, 1.2, 0.62], [0.36, 1.24, 0.62], [0, 1.18, 0.66]]);
+  for (const x of [-0.24, 0.24]) c.hexa([[x - 0.05, 1.3, 0.08], [x + 0.05, 1.3, 0.08], [x + 0.05, 1.38, 0.1], [x - 0.05, 1.38, 0.1], [x - 0.05, 1.06, 0.36], [x + 0.05, 1.06, 0.36], [x + 0.05, 1.14, 0.38], [x - 0.05, 1.14, 0.38]]);      // and the arms that hold it
+  const scholars = new THREE.InstancedMesh(c.geometry(true), inkMaterial, 8 * FIGURE_COPIES.length);
+  scholars.count = 0; scholars.frustumCulled = false; scholars.renderOrder = 4; scene.add(scholars);
   const M4 = new THREE.Matrix4(), turn = new THREE.Quaternion(), size = new THREE.Vector3(), at = new THREE.Vector3(), colour = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0);
-  bodies.setColorAt(0, colour.set(0xffffff));              // so that the mesh has a colour for each figure from the start
-  for (const mesh of meshes) { mesh.count = 0; mesh.frustumCulled = false; scene.add(mesh); }
-  drawVisitors = (list) => {
-    const n = Math.min(list.length, VISITOR_MAX);
-    for (let i = 0; i < n; i++) {
-      const v = list[i];                                   // v.colour has been through wwwadCleanColour: it is a plain #rrggbb and nothing else
-      M4.compose(at.set(v.x, v.y + v.bob, v.z), turn.setFromAxisAngle(UP, v.yaw + PI), size.set(v.s, v.s * v.tall, v.s));
-      for (const mesh of meshes) mesh.setMatrixAt(i, M4);
-      bodies.setColorAt(i, colour.set(v.colour));
+  const blank = new THREE.Color().setRGB((PAPER >> 16 & 255) / 255, (PAPER >> 8 & 255) / 255, (PAPER & 255) / 255);      // the paper's own colour, as a screen shows it: no wash at all
+  figures.setColorAt(0, blank);                            // so that the mesh has a colour for each figure from the start
+  figures.count = 0; figures.frustumCulled = false; figures.renderOrder = 4; scene.add(figures);
+  paintFigures = () => {
+    let n = 0, m = 0;
+    const put = (x, y, z, yaw, s, tall, tint, from) => {
+      for (let c = from; c < FIGURE_COPIES.length; c++) {
+        const [i, k, j] = FIGURE_COPIES[c];
+        M4.compose(at.set(x + i * PITCH, y + k * TOWER_H, z + j * PITCH), turn.setFromAxisAngle(UP, yaw + PI), size.set(s, s * tall, s));
+        if (tint) { figures.setMatrixAt(n, M4); figures.setColorAt(n, tint); n++; } else if (m < scholars.instanceMatrix.count) scholars.setMatrixAt(m++, M4);
+      }
+    };
+    const count = Math.min(others.length, VISITOR_MAX);
+    for (let i = 0; i < count; i++) {
+      const v = others[i];                                 // v.colour has been through wwwadCleanColour: it is a plain #rrggbb and nothing else
+      if (v.bot) put(v.x, v.y, v.z, v.yaw, 1.06, 1, null, 0);       // the Cartographer does not bob, and is the same size wherever he is
+      else put(v.x, v.y + v.bob, v.z, v.yaw, v.s, v.tall, colour.set(v.colour).convertLinearToSRGB(), 0);      // the shader wants the colour as a screen shows it
     }
-    for (const mesh of meshes) { mesh.count = n; mesh.instanceMatrix.needsUpdate = true; }
-    if (n) bodies.instanceColor.needsUpdate = true;
-    return n;
+    if (walker.mode === 'walk') put(P.x, P.gy, P.z, P.yaw, 1, 1, net.present && net.colour ? colour.set(net.colour).convertLinearToSRGB() : blank, 1);      // the visitor themselves, everywhere but where they are
+    figures.count = n; figures.instanceMatrix.needsUpdate = true; if (n) figures.instanceColor.needsUpdate = true;
+    scholars.count = m; scholars.instanceMatrix.needsUpdate = true;
+    return count;
   };
 }
 
 // Who is here, their names and what they say, the panel that asks for a name, and the chat: the shared code.
 const net = wwwadVisitors({
   url: TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
-  camera, view: canvas, headHeight: 1.9,                   // names go this far above a figure's feet
+  camera, view: canvas, headHeight: 1.98,                  // names go this far above a figure's feet
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face
-  draw: (list) => drawVisitors(list),
+  draw: (list) => { others = list; return Math.min(list.length, VISITOR_MAX); },       // kept, and drawn with everything else (90-walk.js)
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); if (document.pointerLockElement) document.exitPointerLock(); },      // stop walking and free the mouse while typing

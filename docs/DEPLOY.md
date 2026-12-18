@@ -7,10 +7,12 @@ The general account is wwwad-core's `docs/DEPLOY.md`
 (`node_modules/wwwad-core/docs/DEPLOY.md` after `npm install`, or
 [on GitHub](https://github.com/gpjt/wwwad-core/blob/main/docs/DEPLOY.md)):
 what a deployed site is and what the web server in front of it must do.
-This note is its steps with this site's names. It is written for the
-template as it comes, called `courtyard`, at `courtyard.example.org`,
-on port 8780. **Change those three to your own throughout**, here and
-in the two files in `deploy/`.
+This note is its steps with this site's names: it is called
+`interstice`, is written here as being at `interstice.example.org`,
+and listens on port 8780. **Change the address to your own
+throughout**, here and in `deploy/nginx.conf`, and the port if the
+machine already uses it. (The steps were tried on the template this
+site began as, not on this site: see the status below.)
 
 Status, as of 17 December 2026.
 
@@ -22,9 +24,11 @@ Status, as of 17 December 2026.
 - **Not tried:** "Setting up the machine" on a new machine; its Debian
   and Ubuntu lines; and the certificate in step 5. If one of them
   fails, the tool's own documentation is the authority. Nor the
-  picture in the portal's doorway, which is a file served beside the
-  page and was added to the template after that trial: see "The
-  picture, and other files beside the page".
+  pictures in the portals, which are files served beside the page and
+  were added to the template after that trial: see "The picture, and
+  other files beside the page". Nor has the Interstice itself been
+  deployed by these steps: what was tried was the template it began
+  as.
 
 **Is the machine already set up?** If it already runs a World-wide WAD
 site, skip "Setting up the machine, once" and start at "Installing":
@@ -42,21 +46,21 @@ nginx in "Setting up the machine" before running anything there.
 - A Linux machine that the internet can reach on ports 80 and 443, on
   which you can use `sudo`. A small virtual server is plenty.
 - A name for the site whose DNS you control, pointed at that machine:
-  `courtyard.example.org`.
+  `interstice.example.org`.
 - A Google account, to make the sign-in client.
 
 ## What it is
 
 | | |
 |---|---|
-| Address | `https://courtyard.example.org` |
-| Folder | `/opt/courtyard` |
-| Service | `courtyard`, from `deploy/courtyard.service` |
+| Address | `https://interstice.example.org` |
+| Folder | `/opt/interstice` |
+| Service | `interstice`, from `deploy/interstice.service` |
 | Port | 8780, on `127.0.0.1` (need not be the one `npm run serve` uses on your own machine) |
-| Settings | `/etc/wwwad/courtyard.env` |
+| Settings | `/etc/wwwad/interstice.env` |
 | Who may join in | `/etc/wwwad/allowed.txt` |
-| nginx | `/etc/nginx/wwwad/courtyard.conf`, from `deploy/nginx.conf` |
-| Files beside the page | `/opt/courtyard/static/pictures`, at `/static/pictures/` |
+| nginx | `/etc/nginx/wwwad/interstice.conf`, from `deploy/nginx.conf` |
+| Files beside the page | `/opt/interstice/static/pictures`, at `/static/pictures/` |
 
 One process serves everything: the page, the WebSocket, sign-in, and
 the files in `static/` that `place.json` lists. It is wwwad-core's
@@ -130,9 +134,9 @@ and in `deploy/nginx.conf`.
    address:
 
    ```
-   sudo git clone https://github.com/<you>/<your-site>.git /opt/courtyard
-   sudo chown -R wwwad:wwwad /opt/courtyard
-   sudo -u wwwad -H bash -c "cd /opt/courtyard && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+   sudo git clone https://github.com/<you>/<your-site>.git /opt/interstice
+   sudo chown -R wwwad:wwwad /opt/interstice
+   sudo -u wwwad -H bash -c "cd /opt/interstice && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
    ```
 
 2. **Google sign-in.** Follow wwwad-core's `docs/SIGN-IN-SETUP.md`,
@@ -143,7 +147,7 @@ and in `deploy/nginx.conf`.
    client secret. The redirect address to give Google is:
 
    ```
-   https://courtyard.example.org/auth/google/callback
+   https://interstice.example.org/auth/google/callback
    ```
 
 3. **Settings.** The secrets are typed or pasted at prompts that do
@@ -167,29 +171,29 @@ and in `deploy/nginx.conf`.
    Then write the file, in the same terminal:
 
    ```
-   F=/etc/wwwad/courtyard.env
+   F=/etc/wwwad/interstice.env
    echo "PORT=8780" | sudo tee $F > /dev/null
-   echo "WWWAD_PUBLIC_URL=https://courtyard.example.org" | sudo tee -a $F > /dev/null
+   echo "WWWAD_PUBLIC_URL=https://interstice.example.org" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_ID=$CID" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
    echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
    unset CID CSECRET
-   sudo chown root:wwwad /etc/wwwad/courtyard.env
-   sudo chmod 640 /etc/wwwad/courtyard.env
+   sudo chown root:wwwad /etc/wwwad/interstice.env
+   sudo chmod 640 /etc/wwwad/interstice.env
    ```
 
    To see that the client ID went in whole, without showing anything:
 
    ```
-   sudo grep -c 'apps.googleusercontent.com$' /etc/wwwad/courtyard.env
+   sudo grep -c 'apps.googleusercontent.com$' /etc/wwwad/interstice.env
    ```
 
    It should print `1`. If it prints `0`, a prompt took the wrong
    thing. Remove the file and do this step again:
 
    ```
-   sudo rm /etc/wwwad/courtyard.env
+   sudo rm /etc/wwwad/interstice.env
    ```
 
    Then the people who may join in, one Google account's address to a
@@ -205,9 +209,9 @@ and in `deploy/nginx.conf`.
 4. **The service.**
 
    ```
-   sudo cp /opt/courtyard/deploy/courtyard.service /etc/systemd/system/
+   sudo cp /opt/interstice/deploy/interstice.service /etc/systemd/system/
    sudo systemctl daemon-reload
-   sudo systemctl enable --now courtyard
+   sudo systemctl enable --now interstice
    ```
 
    Give the server a few seconds, then read its log. `systemctl` comes
@@ -215,17 +219,17 @@ and in `deploy/nginx.conf`.
    anything: read in the same breath, the log stops at "Started".
 
    ```
-   sudo journalctl -u courtyard -n 20 --no-pager
+   sudo journalctl -u interstice -n 20 --no-pager
    ```
 
    The log should say `listening on http://127.0.0.1:8780/` and should
    not carry a warning that no sign-in is set up. It should also say
-   `serving /static/pictures/ from /opt/courtyard/static/pictures`.
+   `serving /static/pictures/ from /opt/interstice/static/pictures`.
 
 5. **nginx, and `https`.** First the site's file:
 
    ```
-   sudo cp /opt/courtyard/deploy/nginx.conf /etc/nginx/wwwad/courtyard.conf
+   sudo cp /opt/interstice/deploy/nginx.conf /etc/nginx/wwwad/interstice.conf
    sudo nginx -t && sudo systemctl reload nginx
    ```
 
@@ -251,7 +255,7 @@ and in `deploy/nginx.conf`.
    Then, on either:
 
    ```
-   sudo certbot --nginx -d courtyard.example.org
+   sudo certbot --nginx -d interstice.example.org
    ```
 
 ## Checking it
@@ -266,7 +270,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8780/
 Then nginx, asked for the site by name:
 
 ```
-curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: courtyard.example.org' http://127.0.0.1/
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: interstice.example.org' http://127.0.0.1/
 ```
 
 Each should print `200`. If the first does not, look at the service
@@ -278,7 +282,7 @@ tried.)
 The picture, from the site's own server:
 
 ```
-curl -s -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:8780/static/pictures/amagasa-street.jpg
+curl -s -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:8780/static/pictures/amagasa.jpg
 ```
 
 It should print `200 image/jpeg`. If it prints `404`, look in the
@@ -288,8 +292,8 @@ the server is looking, or that it has been told not to serve them.
 Then from anywhere, the site as the world sees it:
 
 ```
-curl -s -o /dev/null -D - https://courtyard.example.org/ | head -5
-curl -s -o /dev/null -D - https://courtyard.example.org/auth/google/login | grep -i '^location' | grep -o 'redirect_uri=[^&]*'
+curl -s -o /dev/null -D - https://interstice.example.org/ | head -5
+curl -s -o /dev/null -D - https://interstice.example.org/auth/google/login | grep -i '^location' | grep -o 'redirect_uri=[^&]*'
 ```
 
 The first should answer `200` with `text/html`. The second should
@@ -297,7 +301,7 @@ print this, which is the address you gave Google in step 2 with `%3A`
 for its colon and `%2F` for each slash:
 
 ```
-redirect_uri=https%3A%2F%2Fcourtyard.example.org%2Fauth%2Fgoogle%2Fcallback
+redirect_uri=https%3A%2F%2Finterstice.example.org%2Fauth%2Fgoogle%2Fcallback
 ```
 
 If it starts `http%3A`, `WWWAD_PUBLIC_URL` is not reaching the server:
@@ -311,7 +315,7 @@ And the files beside the page, as the world gets them. On the machine,
 where the files are to compare with:
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/courtyard && node node_modules/wwwad-core/scripts/static.cjs check https://courtyard.example.org"
+sudo -u wwwad -H bash -c "cd /opt/interstice && node node_modules/wwwad-core/scripts/static.cjs check https://interstice.example.org"
 ```
 
 It asks the site for a file from each folder and should say `ok` for
@@ -319,10 +323,14 @@ each, with its type and size, and who sent it.
 
 Then in a browser:
 
-1. The page loads and you are walking in the courtyard. The doorway
-   in the east wall has a picture of a street in the rain in it. If
-   it is a plain sheet of moving colour, the picture is not arriving:
-   the check above says what the site answers for it.
+1. The page loads and you are standing on a bridge in a tower drawn
+   in ink, facing an armillary sphere. Across the bridge beyond it,
+   two arches hold pictures in colour: a lake in sunshine on the
+   left, a street in the rain on the right. If they are plain sheets
+   of moving colour, the pictures are not arriving: the check above
+   says what the site answers for one. The lettering on the plaques
+   over the arches is in an old printer's typeface if Google Fonts
+   can be reached from where you are, and in a plain serif if not.
 2. "Sign in with Google", then "Join in": choose a name and a colour.
 3. Open the site in a second browser, or on a phone, and see yourself;
    say something.
@@ -333,14 +341,14 @@ If signing in fails, `docs/SIGN-IN-SETUP.md` has a section on what goes
 wrong. The server's own account of it is in:
 
 ```
-sudo journalctl -u courtyard -n 50
+sudo journalctl -u interstice -n 50
 ```
 
 ## Updating
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/courtyard && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
-sudo systemctl restart courtyard
+sudo -u wwwad -H bash -c "cd /opt/interstice && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+sudo systemctl restart interstice
 ```
 
 `npm ci` empties `node_modules`, which takes the server's Python
@@ -353,7 +361,7 @@ When only the page or the files in `static/` have changed
 restart:
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/courtyard && git pull && npm run build"
+sudo -u wwwad -H bash -c "cd /opt/interstice && git pull && npm run build"
 ```
 
 ## The picture, and other files beside the page
@@ -388,11 +396,11 @@ repository. Your part, as the site's owner, is a list of the bots you
 let in, one `Name: key` line each, and a setting that names it:
 
 ```
-sudo touch /etc/wwwad/courtyard-bots.txt
-sudo chown root:wwwad /etc/wwwad/courtyard-bots.txt
-sudo chmod 640 /etc/wwwad/courtyard-bots.txt
-echo "WWWAD_ALLOWED_BOTS=/etc/wwwad/courtyard-bots.txt" | sudo tee -a /etc/wwwad/courtyard.env > /dev/null
-sudo systemctl restart courtyard
+sudo touch /etc/wwwad/interstice-bots.txt
+sudo chown root:wwwad /etc/wwwad/interstice-bots.txt
+sudo chmod 640 /etc/wwwad/interstice-bots.txt
+echo "WWWAD_ALLOWED_BOTS=/etc/wwwad/interstice-bots.txt" | sudo tee -a /etc/wwwad/interstice.env > /dev/null
+sudo systemctl restart interstice
 ```
 
 A bot's own instructions say how to add its line.
@@ -400,11 +408,11 @@ A bot's own instructions say how to add its line.
 ## Taking it down
 
 ```
-sudo systemctl disable --now courtyard
-sudo rm /etc/systemd/system/courtyard.service /etc/nginx/wwwad/courtyard.conf
+sudo systemctl disable --now interstice
+sudo rm /etc/systemd/system/interstice.service /etc/nginx/wwwad/interstice.conf
 sudo systemctl daemon-reload
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-The folder `/opt/courtyard` and the settings in `/etc/wwwad/` are left
+The folder `/opt/interstice` and the settings in `/etc/wwwad/` are left
 for you to remove.

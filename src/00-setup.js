@@ -1,10 +1,16 @@
 import * as THREE from 'three';
 
 // ---------------------------------------------------------------------------
-// The Courtyard: a World-wide WAD site to start your own from. A walled yard
-// with steps up to a terrace, a wall and a pillar to walk round, and one
-// portal. Everything is in flat colours and is made by this page when it
-// opens. Units are metres. +Y is up; north is -Z, east is +X.
+// The Interstice: the space between worlds, drawn as an old engraving that can
+// be walked in. Ink on yellowed paper, and nothing in colour but the worlds
+// seen through its portals. Everything is made by this page when it opens.
+// Units are metres. +Y is up; north is -Z, east is +X.
+//
+// The place is a tower of galleries round a well, and it repeats: the same
+// tower stands above itself and below itself for ever (every TOWER_H metres),
+// and beside itself in every direction (every PITCH metres). Up and down the
+// repeat is real: a visitor who climbs one whole turn of the stairs is where
+// they began. docs/DESIGN.md says how and why.
 //
 // This file: the things every other file uses. The files are joined end to
 // end by build.mjs, in the order of their names, so they share one scope.
@@ -16,24 +22,30 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
 const PI = Math.PI, TAU = Math.PI * 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// --- how much to draw ----------------------------------------------------------
+// The tower is drawn many times over: a few whole copies above and below the visitor, and plainer ones further off and
+// to every side, out to where the paper swallows them. A phone draws fewer. A test can ask for fewer still (TEST.q).
+//   whole   copies of the tower, above and below, drawn with everything in them (each way)
+//   up      how many storeys of the home tower are drawn above and below in all (each way)
+//   out     how many towers are drawn to each side
+//   fog     the distance at which ink has faded quite into the paper
+const PHONE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
+const Q = Object.assign(PHONE ? { whole: 1, up: 6, out: 1, fog: 120, dpr: 1.5 } : { whole: 2, up: 9, out: 2, fog: 150, dpr: 2 }, (TEST && TEST.q) || {});
 
 // --- renderer, scene, camera ----------------------------------------------------
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.setPixelRatio(TEST ? 1 : Math.min(window.devicePixelRatio || 1, 2));       // sharp on a phone, but no more pixels than twice the screen's own
+renderer.setPixelRatio(TEST ? 1 : Math.min(window.devicePixelRatio || 1, Q.dpr));       // sharp on a phone, but no more pixels than it can fill with hatching
 
-const SKY = 0x9fc4e8;                                // the sky is one colour; src/page.html uses the same for the page behind the view
+const PAPER = 0xece0c2;                              // aged ivory. src/page.html uses the same for the page behind the view
+const INK = 0x1d1812;                                // nearly black, and warm
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(SKY);
+scene.background = new THREE.Color(PAPER);
 
-const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 400);
 camera.rotation.order = 'YXZ';                       // turn, then tilt: what a head does. The walking library expects it.
-
-// Two lights and no shadows: the sky from above and the ground from below, and a sun to make the sides of things differ.
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 1.9));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-sun.position.set(6, 12, 4);
-scene.add(sun);
 
 const animated = [];                                 // functions run every frame: (seconds since the page opened, seconds since the last frame)
 
@@ -42,13 +54,14 @@ const animated = [];                                 // functions run every fram
 // wwwad-core, docs/STATIC.md, say how files like it are served). It is asked for after the page has started and arrives
 // when it arrives, or never: on a poor connection, or if whoever set the site up left the files out. So whatever uses one
 // must be drawn first without it, and must be all right left like that.
-//   picture('amagasa-street.jpg').then((texture) => { ...use it... }, () => { ...it never came: nothing to do... });
+//   picture('amagasa.jpg').then((texture) => { ...use it... }, () => { ...it never came: nothing to do... });
 const arriving = [];                                 // one promise a file, settled when it has come or been given up: the tests wait for these
+const settling = [];                                 // other things a picture should wait for, that are not this site's files: the lettering's typeface
 function picture(file) {
   // The file's address, from the name place.json gives its folder. A name that is not listed there stops the page here, with
   // a message that says so: that is a mistake in the code, to be seen at once, and not a file that failed to arrive.
   const address = wwwadStatic('pictures', file);
   const loading = new Promise((came, lost) => new THREE.TextureLoader().load(address, came, undefined, lost));
   arriving.push(loading.then(() => true, () => false));
-  return loading.then((texture) => { texture.colorSpace = THREE.SRGBColorSpace; return texture; });       // its colours are as a screen shows them, like the colours in 40-scene.js
+  return loading.then((texture) => { texture.colorSpace = THREE.SRGBColorSpace; return texture; });       // its colours are as a screen shows them
 }

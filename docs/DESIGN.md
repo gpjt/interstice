@@ -1,90 +1,296 @@
-# The place
+# The Interstice
 
 What this site is, and why it is built as it is. Keep it up to date as
 the place changes: it is what the next person, or the next agent, reads
 to learn what was meant.
 
-## What it is
+## What it is for
 
-A walled courtyard, twenty metres square, open to a plain sky. At the
-north end a terrace a metre and a half up, reached by a flight of
-steps. A yellow wall and a blue pillar to walk round. In the east wall,
-a doorway of moving colour with a picture of a street in the rain in
-it: a portal to Amagasa Street.
+The Interstice is the hub of a collection of World-wide WAD sites: the
+space between worlds, from which every other place can be reached. It
+is to those sites what a great railway terminus is to a country, but it
+is meant to be somewhere worth coming back to, and not a menu of
+destinations drawn in three dimensions.
 
-Everything is a flat colour but that one picture. That is by decision:
-this is a template, and anything with a look of its own would have to
-be torn out before the place could become something else. Each of the
-four walls is a different colour so that a visitor always knows which
-way they are facing.
+The owner's brief (Giles Thomas, December 2026) asked for five things,
+in this order:
 
-The picture is there as the example of a file served beside the page
-(a "static file"). To be rid of it, remove the `picture(...)` call in
-`src/60-portal.js`, the file, and the two specs `test/door*.json` with
-their line in `package.json`; the doorway is then the sheet of light it
-is whenever the picture has not arrived.
+1. The illusion of walking through a hand-drawn, crosshatched
+   architectural print on aged paper.
+2. The contrast between that monochrome place and the colour of the
+   worlds seen through its portals.
+3. Impossible, apparently endless architecture: Escher and Piranesi,
+   the Wood between the Worlds, an ancient and infinite library.
+4. Practical use as a hub that more destinations can be added to
+   without redesigning it.
+5. The quiet absurdity of its one inhabitant, the Cartographer.
+
+The mood is timeless, peaceful, mysterious, intellectually playful and
+now and then absurd. It is never sinister. There are no puzzles and
+nothing to win.
+
+The brief has two parts. **This repository is the first: the place.**
+The second, the Cartographer, is a bot: a separate program in a
+repository of its own, not yet written (see "The Cartographer" below).
+The full text of the brief is not in this repository; the owner has it.
+
+## What is there
+
+**One tower, drawn for ever.** The tower is square, forty metres on a
+side. In its middle is the Concourse, a platform round an open eye in
+which an armillary sphere turns on nothing. Four bridges cross a well
+to a gallery that runs right round behind an arcade. The gallery's
+outer wall is a row of arches, five to a side, and each arch is a
+portal or is waiting to be one. Seven metres up is a second gallery
+like the first.
+
+Seven metres above that is the first gallery again. It is not another
+like it: it is the same one. The tower repeats every fourteen metres,
+upward and downward, for as far as can be seen, and other towers, the
+same tower, stand fifty-six metres away in every direction across a
+chasm. There is no sky and no ceiling: distance fades into bare paper.
+
+**The repeat is real, going up and down.** Two long flights of steps
+cross the east and the west bridges. A visitor who climbs from a bridge
+to the upper gallery, walks round it and climbs again, arrives at the
+bridge they left, from the other side. "Go upstairs until you find
+yourself downstairs" is a true direction here. Sideways the repeat is
+only seen: the bridges that set out across the chasm from the upper
+gallery stop half way, and so do the ones that come to meet them.
+
+**Everyone is in every tower.** Because the tower repeats, so does
+whoever is in it. A visitor who looks up the well, or across the chasm
+from a balcony, sees a figure standing exactly where they stand: it is
+themselves. Other visitors are drawn in the copies too.
+
+**The look.** Ink on yellowed paper, and nothing else. Tone is laid
+down as hatching, never as grey; outlines wander a little and vary in
+weight; distance thins and bleaches the ink. The only colour is what is
+seen through a portal, the wash it spills on the floor in front of it,
+and the visitors, who come from outside.
+
+**What else is in it.** Plaques over every arch in an old printer's
+typeface: a destination's name and a catalogue number that follows no
+order, or, over an arch that leads nowhere yet, "Reserved", "Not yet",
+"Here, formerly", "Ask the Cartographer", "Do not ask the Cartographer".
+Bearings over the arcade ("North, provisionally"; "South, formerly
+North"). Shelves of books and rolled maps. Maps of places that cannot
+exist, one of whose islands is the map. Doors and windows in the outer
+walls and in the piers where there is nothing to stand on, some of them
+on their sides or upside down. Flights of steps whose undersides are
+also flights of steps.
+
+**Sound.** No music. The visitor's own footsteps, given back by a very
+large building; now and then someone else's, far off, where nobody is;
+a pen on paper; a page turned; the building settling; and close to a
+portal a little of what is on its other side. All of it is made by the
+page from noise and a few tones: nothing is downloaded. It starts at
+the visitor's first key or touch, and the Sound button turns it off.
 
 ## Places
 
 | Name | Where | In the menu |
 |---|---|---|
-| Courtyard | the middle of the yard, facing the steps | yes; where visitors start |
-| Terrace | on the terrace, looking back down | yes |
-| Far corner | the south-west corner, looking across | yes |
-| Amagasa door | just inside the portal | no: it is where a portal from the street would put people |
+| Concourse | the mouth of the south bridge, looking north across the Concourse | yes; where visitors start |
+| Upper gallery | the west side of the upper gallery, looking across the well | yes |
+| Belvedere | the balcony outside the north wall, over the chasm | yes |
+| Broken bridge | on the bridge that sets out north from the upper gallery | yes |
+| Palazzo door, Amagasa door, Hainmoor door, Nerathis door, Tallowwick door | just inside each portal, back to it | no: each is where that site's portal to here should put people |
+
+## Destinations
+
+| Portal | Leads to | Asks that site for | Bay |
+|---|---|---|---|
+| Palazzo Lariano | `https://palazzo.gpjt.dev/` | `terrace` | lower storey, north wall, left of the axis |
+| Amagasa Street | `https://amagasa.gpjt.dev/` | `the-street` | lower storey, north wall, right of the axis |
+| Hainmoor | `https://hainmoor.gpjt.dev/` | `the-moor` | lower storey, east wall, left |
+| Nerathis | `https://nerathis.gpjt.dev/` | `the-round` | lower storey, east wall, right |
+| Tallowwick | `https://tallowwick.gpjt.dev/` | `market-lane` | lower storey, south wall, left |
+
+Each asks for the other site's own default arrival point, by name.
+**None of those five sites has a portal back to here yet.** When one
+is added there, it should ask this site for the matching "door" place
+above (`palazzo-door` and so on).
+
+There are thirty-two bays that can hold a portal (four to a side on
+each of two storeys; the fifth, on the axis, is the way out to a
+balcony or a bridge). Five are used. **To add a destination**, see the
+top of `src/60-portal.js`: one line there, a place by it in three
+files, and a picture.
 
 ## How it is built
 
-- The page draws the scene with three.js, from boxes and one cylinder
-  (`src/20-build.js`, `src/40-scene.js`).
-- Walking is the shared library `wwwad-walk`. It is given a list of
-  colliders and a list of floors and knows nothing else about the
-  scene.
-- Seeing other people, their names, sign-in and chat are the shared
-  code in `wwwad-core`, and so is the server. This site supplies how a
-  visitor is drawn: a plain figure in their own colour.
-- The steps are drawn as ten steps and walked as one slope.
-- The picture in the doorway is `static/pictures/amagasa-street.jpg`,
-  320 by 440, the shape of the doorway less a rim of 0.1 m. It is not
-  in the page: the page asks for it once the place is up, and the
-  doorway is drawn without it until it comes. It was made on 17
-  December 2026 from Amagasa Street's own scene, in that site's
-  repository (`gpjt/amagasa`), with:
+- **One shader draws everything** (`src/10-ink.js`). It has paper and
+  ink and decides how much ink. Hatching is worked out from each
+  surface's own coordinates in metres, so it is fixed to the surface
+  and does not slide as the visitor moves; its spacing is chosen from
+  how big a metre looks at that spot, so near and far are hatched about
+  equally closely on the screen, and between one spacing and the next
+  every other line thins to nothing. Outlines come from numbers each
+  corner of a face carries: how far it is from each edge that should be
+  inked.
+- **One mesh is the tower** (`src/20-build.js`, `src/40-scene.js`).
+  Nothing is a three.js box: every face is written out corner by
+  corner. The tower is described once and built three times, at three
+  levels of detail, and each is drawn many times over at different
+  offsets. Which copies are drawn is chosen every frame from where the
+  visitor looks.
+- **The repeat for walking** (`src/90-walk.js`). The floors and solids
+  of one period are listed three times (a period down, here, a period
+  up), and a visitor's height is kept within one period: whoever climbs
+  out of the top is put at the bottom. What is drawn a period up is
+  identical, so nothing is seen to happen. The server sees no jump
+  either: it measures how far a visitor moves along the ground only
+  (`node_modules/wwwad-core/docs/PROTOCOL.md`, "Positions"), and this
+  is straight down. That is also why the sideways repeat is not
+  walkable: the server would refuse the jump.
+- **Plaques, maps, shelves, doors and windows are drawings**
+  (`src/50-furnish.js`), made with canvas strokes when the page opens,
+  on one sheet 2048 pixels square, and pasted about the tower on flat
+  panels. Nothing is downloaded for them but the typeface, IM Fell
+  English, from Google Fonts; they are drawn first in the device's own
+  serif and again when it arrives.
+- **A portal's view** is a picture, a file in `static/pictures`, shown
+  as if it hung four metres behind the arch, ten metres wide and seven
+  and a half high: the part seen shifts as the visitor moves, as a view
+  through a doorway does. Until the picture comes, and if it never
+  does, the arch holds a sheet of slowly moving colour.
+- **Walking** is the shared library `wwwad-walk`, unchanged. Seeing
+  other people, names, sign-in, chat and the server are `wwwad-core`.
+- **Visitors** are robed figures in ink with a wash of their own
+  colour. A bot is drawn as the Cartographer (below).
 
-  ```
-  npm run build
-  npm run shot -- '{"w":320,"h":440,"shots":[{"out":"shots/portal_view_for_template.jpg","ui":0,"walk":[0.8,30],"yaw":0,"pitch":14,"t":4}]}'
-  ```
+### The portal pictures
 
-  and copied here. Nothing remakes it when the street changes.
-- Under the steps and the terrace there is no floor, which is what
-  keeps people out from under them.
+Each is 896 by 672, taken on 17 December 2026 from that site's own
+scene with its own picture tool, looking level from eye height with a
+field of view of 86 degrees top to bottom, which is what the numbers in
+`src/60-portal.js` (`PORTAL_DEPTH`, `PORTAL_VIEW`) assume. A picture
+taken otherwise will look wrong as the visitor moves past it. They were
+taken from copies of the sites' repositories, so that nothing in those
+repositories was touched, with (in each copy, after `node build.mjs`):
+
+```
+node node_modules/wwwad-core/test/tools/shot.cjs '{"w":896,"h":672,"shots":[{"out":"shots/portal.jpg","ui":0,"fov":86,"place":0,"pitch":0}]}'
+```
+
+and for two of them something other than `"place":0`:
+
+| Picture | View |
+|---|---|
+| `palazzo.jpg`, `amagasa.jpg`, `tallowwick.jpg` | `"place":0,"pitch":0`: where a visitor arrives |
+| `hainmoor.jpg` | `"walk":[0,24],"yaw":0,"pitch":0`, nearer the stones than the arrival point, and with the log on the black screen hidden first (`"eval":["document.getElementById(\"boot\").style.display=\"none\""]`) |
+| `nerathis.jpg` | `"at":[0,6,30],"yaw":0` |
+
+Amagasa Street's and Nerathis's picture hooks take no `fov`. In the
+copies, one line was added to each to take it
+(`if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); }`
+before the frame is drawn). Nothing remakes a picture when its site
+changes. Together they are 550 kB.
+
+## The Cartographer
+
+The Cartographer is the Interstice's one inhabitant: a scholar who maps
+the place and the worlds joined to it, which cannot be done, and who is
+in several places at once and thinks nothing of it. He is the second
+part of the brief and **is not built yet**. He will be a bot, which is
+a separate program with a repository of its own
+(`node_modules/wwwad-core/docs/BOTS.md`; `gpjt/wwwad-bot-template` is
+the one to copy); no bot's code belongs here.
+
+What this site already does for him:
+
+- **Any bot is drawn as the Cartographer**: taller than a visitor,
+  bearded, in a broad hat and spectacles, an atlas open in his hands,
+  and with no colour (`src/80-visitors.js`). If the owner lets in
+  several bots, or one program connects several times, each is the
+  Cartographer, which is how the brief has it.
+- Bots are drawn in the copies of the tower like everyone else, so he
+  can be seen in several places from one spot even when he is in one.
+
+What it does not do: a bot has a position and a heading and nothing
+else, so he cannot sit, or stand on the underside of a staircase. A
+writing desk for him to stand at has not been built.
 
 ## What has and has not been checked
 
-Fill this in as you go: what the tests cover, what you looked at in
-pictures, what has been tried on a real phone, and what nobody has
-checked.
+- **The tests** (18 December 2026, headless Chromium, drawing in
+  software): `npm run check`, `test:page`, `test:walk`, `test:pictures`,
+  `test:presence` and `test:portal` all passed, each run by itself,
+  after the last change to what is solid. All five portals are in
+  `test:portal`. The twenty-seven walking routes were recorded once, and
+  each result was compared with a figure worked out beforehand from the
+  plan (the figure is in each route's name).
+- **Looked at in pictures**: the arrival view at a desktop size and at
+  a phone's; each kind of bay close to; a portal from in front, from
+  one side and from across the well, with its picture and without; the
+  balcony and the broken bridge; visitors and the Cartographer on a
+  bridge; the plaques in their typeface.
+- **Not checked by anyone**:
+  - **How it sounds.** The sound code runs without error in the tests'
+    browser and reports that it is playing; nobody has listened to it.
+    Loudness, and whether the footsteps are convincing, are untried.
+  - **How fast it is.** The tests' browser draws in software. At a
+    desktop's settings the arrival view is about 440,000 triangles in
+    12 draws; at a phone's, about 215,000. Whether a real phone keeps
+    up is not known. `Q` in `src/00-setup.js` is where to turn it down.
+  - **Whether the climb is seamless to the eye** on a real machine:
+    it rests on the copies being identical, which the code makes them,
+    and has been seen only in still pictures.
+  - A real phone, a real graphics card, any browser but Chromium, and
+    a deployed copy of this site.
+  - Whether a watcher's or a visitor's name sits over the right copy
+    of a figure across the seam (below).
 
-- The template's tests passed when it was made (December 2026), in
-  headless Chromium at a desktop and a phone size.
-- The picture in the doorway (17 December 2026): looked at in pictures
-  from in front, close to and from one side, with the file and without
-  it; the tests assert both states. Opened straight from disk, with no
-  web server, the page starts and the doorway has no picture (seen in
-  headless Chromium). It has not been seen on a deployed site, on a
-  real phone or on a real graphics card.
-- Nothing here has been tried on a real phone or a real graphics card
-  by the template's authors beyond one test deployment.
+## Known shortcomings
+
+- **A name is over one copy of a figure only**: the one in the
+  visitor's own period. Someone standing just above the seam, seen from
+  just below it, is drawn close by (as their copy) with their name
+  fourteen metres away.
+- **Far copies are plainer**, and a visitor who has just climbed
+  through the seam can, in principle, see a copy three periods off
+  change detail. It is far enough to be faint; it has not been seen.
+- The five portals are on the north, east and south walls of the
+  lower storey. The west wall and the whole upper gallery have none
+  yet. Nothing depends on which arch a portal is in.
+- The outer faces of the far towers have no doors or windows (the
+  nearer ones do): they are too small to see at that distance.
 
 ## Decisions
 
-Write down choices that someone might otherwise undo by accident: why a
-wall is where it is, why a place is left out of the menu.
+Choices that someone might otherwise undo by accident.
 
-- The portal's place is left out of the Places menu so that portals are
-  found by walking.
-- The doorway's light shows as a rim round its picture, and is all
-  there is until the picture has come: a visitor on a slow connection
-  is in the courtyard at once, and the doorway reads as a way out
-  either way.
+- **The sky is paper.** Fog is the paper's own colour, and the page
+  behind the view is the same colour, so the place has no edge.
+- **Portals on the flanks, infinity on the axes.** From the Concourse,
+  each bridge points at an arch that opens on a balcony and, beyond it,
+  on the same arch in the next tower and the next. The portals are the
+  arches either side. So the four axes show that the place goes on for
+  ever, and the colour is beside them.
+- **The first place is at the mouth of the south bridge**, not on the
+  Concourse itself, so that the first sight has the armillary sphere,
+  two portals, both flights of steps and the arch on the axis in it.
+- **The door places are left out of the Places menu**, so that portals
+  are found by walking. The four in the menu are the views.
+- **Visitors are in colour.** The brief says the portals are the one
+  exception to the monochrome. Visitors are a second, on purpose: they
+  have chosen a colour, other sites show it, and it is how people tell
+  each other apart. They are from outside, like the views. The
+  Cartographer has none. **The owner has not yet been asked about
+  this**; if it is wrong, the wash is one line in `src/10-ink.js`
+  (`vTint`).
+- **A visitor who has not joined in sees themselves as bare paper** in
+  the other towers. They have no colour yet.
+- **Sound is on unless turned off**, and the choice is kept in the
+  browser. A browser plays nothing before the first key or touch in
+  any case.
+- **The sideways repeat is not walkable**, because the server would
+  refuse the jump. If `wwwad-core` ever lets a place declare itself
+  periodic, the broken bridges could be finished.
+- **No shadows are cast.** Shade is which way a face looks, plus what
+  the builder says is indoors. Real shadows would need a second pass
+  over a great many copies.
+- **wwwad-walk was kept.** The brief allowed replacing it. Everything
+  wanted so far could be done by giving it more floors and adjusting
+  the visitor's height afterwards.

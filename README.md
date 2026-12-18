@@ -1,4 +1,4 @@
-# A World-wide WAD site to start from
+# The Interstice
 
 [World-wide WAD](https://github.com/gpjt/world-wide-wad) is a
 cheap-and-cheerful metaverse: you do not need to be a big company to
@@ -6,10 +6,16 @@ build a world of your own. Each world is an ordinary web page that draws its
 own 3D place. A shared protocol lets visitors see each other and chat,
 and a portal from one world to another is a plain link.
 
-This repository is a working site to make your own from: a courtyard in
-flat colours with steps, a terrace, a wall and a pillar to walk round,
-and one portal, to [Amagasa Street](https://amagasa.gpjt.dev/). It is
-deliberately plain, so that there is nothing to tear out.
+This repository is the Interstice: the place between those worlds, and
+the hub from which the others are reached. It is a tower of galleries,
+bridges and staircases drawn as an old engraving, in ink on yellowed
+paper, which goes on for ever upward, downward and to every side. The
+only colour in it is what is seen through its portals. Climb far
+enough and you are back where you began. `docs/DESIGN.md` says what it
+is and why it is built as it is.
+
+It began as a copy of
+[gpjt/wwwad-site-template](https://github.com/gpjt/wwwad-site-template).
 
 You will almost certainly build with a coding agent. `AGENTS.md` is
 written for it, whichever one you use: the rules of the project, the
@@ -31,9 +37,11 @@ npm run serve
 (npm 11 and older warn about a setting they do not know, `allow-git`.
 That is expected and harmless: `.npmrc` says why it is there.)
 
-Then open `http://localhost:8780/`. You are standing in the courtyard:
-W A S D or the arrow keys walk, dragging looks around. On a phone, the
-left thumb walks and the right looks.
+Then open `http://localhost:8780/`. You are standing at the mouth of
+a bridge, facing the Concourse: W A S D or the arrow keys walk,
+dragging looks around. On a phone, the left thumb walks and the right
+looks. Sound begins at your first key or touch; the Sound button turns
+it off.
 
 **There is no sign-in button yet, and that is as it should be.**
 Without sign-in set up, everyone is a watcher: you can walk, but nobody
@@ -71,54 +79,58 @@ It takes several minutes: it opens the page in a headless browser as a
 desktop and as a phone, walks the routes in `test/walk.json`, and runs
 two browsers against the real server.
 
-## Making it yours
+## Changing it
 
-1. **Change the place.** `src/40-scene.js` is the courtyard. Move a
-   wall or change a colour, then build the page again and reload it in
-   the browser. The server can be left running: it reads the page
-   afresh each time it is asked for.
+`AGENTS.md` has the rules and the layout. The short of it:
 
-   ```
-   npm run build
-   ```
-2. **Name it.** The template calls itself "The Courtyard" and
-   `courtyard`. The names are in:
-   - `src/page.html`: the title, the mark in the corner, the first
-     line of the log
-   - `place.json`: `name`
-   - `package.json`: `name`, `description`, and the port in `serve`
-   - `test/site.cjs`: `name` and `called`
-   - `deploy/courtyard.service` (and its file name) and
-     `deploy/nginx.conf`
-   - `docs/DEPLOY.md` and `docs/DESIGN.md`
-3. **Keep the three lists of places in step**: `PLACES` in
-   `src/90-walk.js`, `arrivals` in `place.json`, and the spots in
-   `test/site.cjs`.
-4. **Add pictures, models or sounds as files beside the page.** The
-   picture in the portal's doorway is the example:
-   `static/pictures/amagasa-street.jpg`, asked for by
-   `src/60-portal.js`. `AGENTS.md` says how ("Pictures, models and
-   sounds"). Everything in `static/` is sent to anyone who asks for it.
-5. **Write down what the place is** in `docs/DESIGN.md`, and keep
-   `AGENTS.md` true as the project grows.
+- **The tower** is `src/40-scene.js`, made of the shapes in
+  `src/20-build.js`. One side is described and turned for the other
+  three; the whole is described once and drawn many times over.
+- **How it is drawn** (the hatching, the outlines, the paper) is one
+  shader, `src/10-ink.js`.
+- **Plaques, maps, shelves, doors and windows** are drawings made by
+  the page as it opens: `src/50-furnish.js`. The wording of every sign
+  is there.
+- **Sound** is `src/70-sound.js`.
+
+After a change, build the page again and reload it in the browser. The
+server can be left running: it reads the page afresh each time it is
+asked for.
+
+```
+npm run build
+```
 
 To find the coordinates of a spot, stand on it with `#position=on`
 after the address: `http://localhost:8780/#position=on`.
 
 ## Portals
 
-The portal here leads to Amagasa Street. A portal is only a link, so
-you can point it, or more of them, at any World-wide WAD site
-(`src/60-portal.js`). The picture in its doorway is of the street, and
-was made in that site's repository; for a portal to somewhere else,
-ask that site's owner for one, or leave the doorway as a sheet of
-light, which is what it is without a picture.
+There are five: to the Palazzo Lariano, Amagasa Street, Hainmoor,
+Nerathis and Tallowwick. A portal is only a link. Thirty-two arches in
+the tower can hold one, and the rest wear plaques saying "Reserved" or
+"Not yet".
 
-A portal back to your site has to be added to the other site by its
-owner. For Amagasa Street, open an issue on
-[gpjt/amagasa](https://github.com/gpjt/amagasa) giving the address of
-your site and the name of the place people should arrive at (here,
-"Amagasa door").
+**To add a destination**: one line in `PORTALS` in
+`src/60-portal.js`, naming an empty arch; a place beside it in
+`PLACES` (`src/90-walk.js`), `place.json` and `test/site.cjs`, which is
+where people coming from there arrive; and a picture of the place in
+`static/pictures/`. The top of `src/60-portal.js` and
+`docs/DESIGN.md` ("The portal pictures") say how. Without a picture
+the arch holds a sheet of moving colour, which also works.
+
+A portal back to here has to be added to the other site by its owner.
+It should lead to this site's address and ask for the place made for
+it: `palazzo-door`, `amagasa-door`, `hainmoor-door`, `nerathis-door`,
+`tallowwick-door`. None of the five has one yet.
+
+## The Cartographer
+
+The Interstice's one inhabitant is a bot, which is a separate program
+with a repository of its own, and is not written yet. This site's part
+is to draw any bot that is let in as him (`docs/DESIGN.md`, "The
+Cartographer") and one line in a file on the machine
+(`docs/DEPLOY.md`, "Bots").
 
 ## Putting it on the internet
 
@@ -135,7 +147,8 @@ Two ways, both with Google sign-in so that you choose who may join in:
   `build.mjs` joins into one page, `dist/index.html`.
 - `place.json` what the server is told about the place, and which
   folders of files it serves beside the page.
-- `static/` those files: one picture, for the portal's doorway.
+- `static/` those files: a picture for each portal, of the place it
+  leads to.
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
 - `deploy/`, `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` running it for

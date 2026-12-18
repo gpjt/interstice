@@ -1,9 +1,9 @@
 {"w":900,"h":600,"eval":[
-{"js":"window.__dbg.loaded().then((came) => came.length > 0 && came.every(Boolean))","expect":true},
-{"js":"window.__dbg.portalHasPicture()","expect":true}
+{"js":"window.__dbg.loaded().then((came) => came.length === 5 && came.every(Boolean))","expect":true},
+{"js":"window.__dbg.portalPictures()","expect":["palazzo","amagasa","hainmoor","nerathis","tallowwick"]}
 ],"shots":[
-{"out":"shots/door.jpg","walk":[4.5,0],"yaw":270},
-{"out":"shots/door_close.jpg","walk":[8.2,0.3],"yaw":270},
-{"out":"shots/door_aslant.jpg","walk":[7,5],"yaw":300},
-{"out":"shots/door_far.jpg","walk":[-8,-6],"yaw":250}
+{"out":"shots/door.jpg","walk":[5.2,-14.5],"yaw":0,"under":0.4},
+{"out":"shots/door_close.jpg","walk":[5.5,-17.8],"yaw":0,"under":0.4},
+{"out":"shots/door_aslant.jpg","walk":[1,-15],"yaw":300,"under":0.4},
+{"out":"shots/door_far.jpg","place":0}
 ]}

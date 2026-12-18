@@ -1,7 +1,7 @@
 {
-  "name": "wwwad-site-template",
+  "name": "interstice",
   "private": true,
-  "description": "A small World-wide WAD site to start your own from: a courtyard in flat colours, with steps, a terrace and one portal.",
+  "description": "The Interstice: the space between the worlds of the World-wide WAD, drawn as an engraving that can be walked in. A hub of portals.",
   "license": "Apache-2.0",
   "scripts": {
     "build": "node build.mjs",

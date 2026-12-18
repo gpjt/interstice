@@ -22,10 +22,11 @@ Status, as of 17 December 2026.
   agent that was new to the project; that site was signed in to from a
   desktop and from an Android phone.
 - **Not tried:** updating, bots, a private repository, and how a free
-  account's limits bear on a site like this. Nor the picture in the
-  portal's doorway, which is a file served beside the page and was
-  added to the template after those trials: step 7 has the check for
-  it.
+  account's limits bear on a site like this. Nor the pictures in the
+  portals, which are files served beside the page and were added to
+  the template after those trials: step 7 has the check for them. Nor
+  has the Interstice itself been put on PythonAnywhere: what was
+  tried was the template it began as.
 
 Each step says what to expect, so that you can tell where it went
 wrong.
@@ -55,15 +56,15 @@ test -n "$API_TOKEN" && echo "token is set" || echo "no token in this console"
 If it says there is no token, the console is an old one: close it and
 open another.
 
-Then give the site a short name of your own, in place of `courtyard`
-below: letters, digits and hyphens only. It names a folder and three
+Then give the site a short name: `interstice` below, or one of your
+own: letters, digits and hyphens only. It names a folder and three
 files in your account and nothing else; visitors never see it. It may
 be the same as your username: the folder is then
 `/home/<name>/<name>`, which is fine. Every command in this guide uses
 it as `$WWWAD_SITE`.
 
 ```
-echo 'export WWWAD_SITE=courtyard' >> ~/.bashrc
+echo 'export WWWAD_SITE=interstice' >> ~/.bashrc
 source ~/.bashrc
 echo "the site is $WWWAD_SITE"
 ```
@@ -176,8 +177,8 @@ Then open `https://<your username>.pythonanywhere.com/` in a browser:
 you should be standing in your site.
 
 The site's own server also serves the files beside the page: the
-folders that `place.json` lists under `static`, of which the template
-has one, holding the picture in the portal's doorway. PythonAnywhere
+folders that `place.json` lists under `static`, of which this site
+has one, holding the pictures seen through its portals. PythonAnywhere
 needs no setting for them. To check them, this asks the site for a
 file from each folder and compares it with the one in your clone:
 
@@ -196,16 +197,17 @@ first command used:
 
 ```
 cd ~/$WWWAD_SITE
-curl -s -o /tmp/arrived -w '%{http_code} %{content_type}\n' https://$USER.pythonanywhere.com/static/pictures/amagasa-street.jpg
-cmp /tmp/arrived static/pictures/amagasa-street.jpg && echo "the same as the file here"
+curl -s -o /tmp/arrived -w '%{http_code} %{content_type}\n' https://$USER.pythonanywhere.com/static/pictures/amagasa.jpg
+cmp /tmp/arrived static/pictures/amagasa.jpg && echo "the same as the file here"
 ```
 
 That should print `200 image/jpeg` and then `the same as the file
 here`. Neither check has been tried on PythonAnywhere yet.
 
-In the browser, the doorway in the east wall should have a picture of
-a street in the rain in it. A plain sheet of moving colour there means
-the picture is not arriving.
+In the browser, the two arches ahead of you across the far bridge
+should hold pictures in colour: a lake in sunshine on the left, a
+street in the rain on the right. Plain sheets of moving colour there
+mean the pictures are not arriving.
 
 The server's own account of itself is in two logs. Its first line can
 take a minute to appear after the site has started:

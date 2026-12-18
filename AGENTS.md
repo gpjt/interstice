@@ -1,8 +1,11 @@
 # Working on this site
 
-This is a World-wide WAD site: one web page that draws a small 3D place
-people can walk round, see each other in, and chat. Portals to other
-sites are plain links. It began as a copy of `gpjt/wwwad-site-template`.
+This is the Interstice, a World-wide WAD site: one web page that draws
+a 3D place people can walk round, see each other in, and chat. Portals
+to other sites are plain links, and this site is the hub that links
+the others: a tower of galleries drawn as an engraving, in ink on old
+paper, that repeats for ever in every direction. It began as a copy of
+`gpjt/wwwad-site-template`.
 
 Read `README.md` first for what is here and how to run it, and
 `docs/DESIGN.md` for what the place is. The project this belongs to is
@@ -120,7 +123,7 @@ One part at a time:
 npm run check            # build, and check the script parses
 npm run test:page        # the page as published, by keyboard, mouse and touch, alone
 npm run test:walk        # the walking routes in test/walk.json
-npm run test:pictures    # the picture in the doorway: there when its file comes, and the place all right when it does not
+npm run test:pictures    # the pictures in the portals: there when their files come, and the place all right when they do not
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 ```
@@ -136,7 +139,7 @@ in the browser show the change; the server need not be restarted.
 Pictures, written to `shots/` (which is not committed):
 
 ```
-npm run shot -- '{"w":1000,"h":640,"shots":[{"out":"shots/a.jpg","place":0},{"out":"shots/b.jpg","walk":[5,0],"yaw":270},{"out":"shots/above.jpg","ui":0,"pos":[0,26,16],"look":[0,0,-1]}]}'
+npm run shot -- '{"w":1000,"h":640,"shots":[{"out":"shots/a.jpg","place":0},{"out":"shots/b.jpg","walk":[5.2,-15],"yaw":0,"under":0.4},{"out":"shots/c.jpg","walk":[-16,3],"yaw":270,"pitch":-20},{"out":"shots/out.jpg","ui":0,"pos":[0,9,-34],"look":[0,-0.1,1]}]}'
 ```
 
 `place` is an index into `PLACES`; `walk` puts the visitor at `[x, z]`
@@ -144,6 +147,17 @@ facing `yaw` degrees (0 north, 90 west, 180 south, 270 east); `pos` and
 `look` put a free camera anywhere. `"ui":0` leaves the buttons out. The
 same tool runs expressions in the page: see the top of
 `node_modules/wwwad-core/test/tools/shot.cjs`.
+
+**`walk` puts the visitor on the upper gallery unless told otherwise**,
+since that is the highest floor at most spots. For the lower storey
+(the Concourse, the bridges, the portals) give `"under":0.4`; the same
+goes for `__dbg.walk` in a route (its fourth argument) and for a place
+in `PLACES` (its sixth value).
+
+The pictures above are drawn with as many copies of the tower as a
+desktop draws. `"cfg":{"q":{"whole":1,"up":6,"out":1,"fog":120}}` in
+the spec draws what a phone draws (`Q` in `src/00-setup.js` says what
+the numbers are); the tests ask for fewer still, to be quick.
 
 Each picture's line of output ends with what that frame cost to draw:
 `"calls"` is draw calls and `"tris"` triangles. Note them for one fixed
@@ -166,7 +180,8 @@ npm run shot -- '{"cfg":{"manual":true,"server":null},"eval":["__dbg.drawVisitor
 ```
 
 An entry is what `src/80-visitors.js` draws from: where the figure
-stands, the way it faces in radians, its size, and its colour.
+stands, the way it faces in radians, its size, and its colour. Add
+`bot:true` to one and it is drawn as the Cartographer.
 
 To find the numbers for a spot, walk there in `npm run serve` with
 `#position=on` after the address (`http://localhost:8780/#position=on`).
@@ -176,9 +191,9 @@ A line at the top gives `x, y, z yaw degrees`.
 
 The page is one file, and what would make it heavy is kept out of it:
 a picture, a model or a sound is an ordinary file beside the page,
-which the page asks for once it has started. The template has one, as
-the example to copy: the picture of Amagasa Street in the portal's
-doorway. The whole account is
+which the page asks for once it has started. This site has five, one
+for each portal: a picture of the place it leads to. The whole account
+is
 `node_modules/wwwad-core/docs/STATIC.md`. In short:
 
 - **Where the files go.** `static/pictures/`, which `place.json` lists
@@ -193,14 +208,14 @@ doorway. The whole account is
   out by hand: the build puts the addresses from `place.json` into the
   page, and they are relative to the page on purpose.
 - **A file arrives after the page, or never.** Draw what uses it
-  without it first, and leave it all right like that: the doorway is a
-  sheet of light until its picture comes. Whatever loads a file must
+  without it first, and leave it all right like that: a portal is a
+  sheet of moving colour until its picture comes. Whatever loads a file must
   add a promise to `arriving` (as `picture` does) that settles when the
   file has come or been given up, and must not let a failure go
   uncaught.
 - **Opened straight from disk, the page gets none of them.**
   `dist/index.html` opened as a file, with no web server, starts and
-  can be walked, and the doorway stays a sheet of light: a browser will
+  can be walked, and the portals stay sheets of colour: a browser will
   not let a page opened from disk read other files into its scene
   (seen in Chromium). To see a file in its place, serve the site:
   `npm run serve`.
@@ -233,19 +248,33 @@ doorway. The whole account is
 file. There is no bundler. The files share one scope, so a later file
 uses what an earlier one defines.
 
-- `src/page.html` the page: its elements, its styles, the log shown on
-  a black screen while the place is made.
-- `src/00-setup.js` the renderer, the camera, the lights, and
-  `picture()`, which fetches a picture from `static/pictures/`.
-- `src/20-build.js` the shapes: `block`, `post`, `stepsNorth`,
-  `standOn`. Read its top: it says what makes a thing solid and what
+- `src/page.html` the page: its elements, its styles, the log shown
+  while the place is made.
+- `src/00-setup.js` the renderer, the camera, `Q` (how many copies of
+  the tower a desktop and a phone draw), and `picture()`, which fetches
+  a picture from `static/pictures/`. There are no lights: see the next.
+- `src/10-ink.js` **how everything is drawn**: one shader that lays
+  down hatching and outlines in ink on paper. Its top says how.
+- `src/20-build.js` the shapes: `makeBuilder` and its `quad`, `box`,
+  `hexa`, `solid`, `floor`, and `archedWall`, `rail`, `flight`,
+  `lathe`. Read its top: it says what makes a thing solid and what
   makes it a floor.
-- `src/40-scene.js` **the place itself. Start here.**
-- `src/60-portal.js` the portal: where it leads and when a visitor is
-  in it.
-- `src/80-visitors.js` how other people are drawn, and the join to the
-  shared visitors code.
-- `src/90-walk.js` the places, the join to the walking library, the
+- `src/40-scene.js` **the place itself. Start here.** One period of
+  the tower, described for its north side and turned for the others;
+  and `raiseTowers`, which builds it at three levels of detail and
+  draws it many times over.
+- `src/50-furnish.js` the plaques, maps, shelves, doors and windows
+  (drawings made on a canvas as the page opens, and every word that is
+  written on them), the colour spilt in front of each portal, and the
+  armillary sphere.
+- `src/60-portal.js` the portals: where each leads, which arch it is
+  in, what is seen through it, and when a visitor is in one. Its top
+  says how to add a destination.
+- `src/70-sound.js` the sound, all of it made in the page.
+- `src/80-visitors.js` how other people, the visitor's own copies and
+  the Cartographer are drawn, and the join to the shared visitors code.
+- `src/90-walk.js` the places, the join to the walking library,
+  `keepWithinTower` (which is what makes the climb come round), the
   frame loop, and the hooks the tests use.
 - `static/` files served beside the page, each folder listed in
   `place.json`. They are not built into `dist/index.html`.
@@ -297,16 +326,36 @@ their own). Read the whole of the one they choose before starting.
   about the deployed site. Each guide has the check: a command that
   asks the site for a file from each folder and compares it with the
   one in the repository, and then a look at the place in a browser, on
-  a phone too. The portal's doorway shows a street in the rain when its
+  a phone too. Each portal shows the place it leads to when its
   picture has come, and a plain sheet of moving colour when it has not.
 
 ## Things that are easy to get wrong
 
 - Drawing a thing does not make it solid, and does not make it a floor.
-  `block` adds a collider unless told `{ solid: false }`; only
-  `standOn` and `stepsNorth` add floors.
-- A visitor cannot go where there is no floor under them. Leaving the
-  floor out is how the template keeps people from under the steps.
+  `b.box` is neither unless told `{ solid: true }`; `archedWall` and
+  `rail` are solid unless told `{ solid: false }`; only `b.floor` and
+  `flight` add floors.
+- **The tower is built three times** (`raiseTowers` in
+  `src/40-scene.js`), at three levels of detail, from the one
+  description. Only the fullest fills the lists of solids and floors.
+  A thing given `{ d: 2 }` is in the fullest only, `{ d: 1 }` in the
+  two fuller. Leave small things out of the plainer ones: a triangle
+  in the plainest is drawn in a hundred towers.
+- **One side is described and turned** (`b.turn(q)`), so a change to
+  the north side is a change to all four. To make one side differ,
+  ask which side it is (`side`, in `tower`), as `bayKind` does.
+- **What is solid or a floor must be the same in every period.** The
+  page keeps the visitor's height within one period of the tower
+  (`keepWithinTower`) and lists the solids and floors a period above
+  and below as well. Something solid that is in the tower once, and
+  not in every copy, would be met by visitors who cannot see it. The
+  place's `bounds` in `place.json` cover one period and a little.
+- A sign's words are drawn on a canvas, not put in the page as text,
+  and they are this site's own. If a visitor's name or anything from
+  the server is ever written on one, clean it first as for any other
+  use (the rule above).
+- A visitor cannot go where there is no floor under them. That is what
+  ends the broken bridges: the floor stops, and so does the visitor.
 - Where one floor is above another (a bridge over a path, an upstairs
   room), putting a visitor at a spot puts them on the highest floor
   there. To mean a lower one, give its height: a sixth value in a
@@ -324,9 +373,9 @@ their own). Read the whole of the one they choose before starting.
   middle 0.84 m of room. Give a route that comes at it from an angle
   and one that hits the jamb, not only one down the middle.
 - A portal's test for "walked in" must end on the far side of the
-  doorway as well as the near (`src/60-portal.js`). In the courtyard
-  nothing is behind the wall. Once something is, a test with no far
-  side takes whoever walks past behind it.
+  doorway as well as the near (`src/60-portal.js`). Behind the north
+  wall here is the belvedere and behind the upper one a bridge: a test
+  with no far side would take whoever stands on them.
 - A watcher (someone who has not signed in) is not shown people as
   they are. The server gives each person a number for a name and a
   colour picked at random, and picks again whenever that person joins
@@ -351,7 +400,11 @@ their own). Read the whole of the one they choose before starting.
 - A picture's colours come out wrong unless the texture is marked as
   holding screen colours (`texture.colorSpace = THREE.SRGBColorSpace`,
   which `picture()` does). A picture that is not lit, like the one in
-  the doorway, goes on a `MeshBasicMaterial`.
+  the doorway, goes on a `MeshBasicMaterial`. The ink shader is the
+  other way about: it has no lights and writes screen colours as they
+  are, so a colour handed to it (a visitor's, a portal's spill) must
+  be a screen colour already (`rgb()` in `src/10-ink.js`;
+  `convertLinearToSRGB()` on a `THREE.Color`).
 - three.js is loaded from a CDN at the version in `src/page.html`'s
   import map. Keep it the same as `three` in `package.json`: the tests
   serve it from `node_modules`.

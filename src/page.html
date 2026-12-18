@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>The Courtyard</title>
+<title>The Interstice</title>
 <!-- Where this site's presence and chat server listens, relative to this page. Remove it and the place is walked alone. -->
 <meta name="wwwad-server" content="ws">
 <style>
 :root {
   /* The page's few colours. The 3D scene's colours are in src/40-scene.js. */
-  --ink: #1c2530;
-  --glass: rgba(28, 37, 48, 0.66);
-  --paper: #f4f4f0;
-  --dim: rgba(244, 244, 240, 0.76);
-  --line: rgba(244, 244, 240, 0.26);
-  --accent: #ffc247;
+  --ink: #1d1812;
+  --glass: rgba(29, 24, 18, 0.72);
+  --paper: #ece0c2;
+  --dim: rgba(236, 224, 194, 0.78);
+  --line: rgba(236, 224, 194, 0.3);
+  --accent: #e9b44c;
   color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }      /* the page never scrolls, and a drag past its edge is not a gesture for the browser */
-body { background: #9fc4e8; color: var(--paper); font: 400 15px/1.45 system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+body { background: #ece0c2; color: var(--paper); font: 400 15px/1.45 system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [data-ui="0"] .ui { display: none !important; }      /* a test can ask for a picture with nothing over the view */
 </style>
+<!-- The typeface of the plaques, the maps and the mark in the corner: an old English printer's. It is asked for without holding the page
+     up (it is listed as if for print, and turned on when it has come), and everything is drawn in the device's own serif until it does. -->
+<link id="fell" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" media="print" onload="this.media='all'">
 <!-- three.js comes from a CDN, at a fixed version. The tests answer these requests from node_modules, so keep the version the same as in package.json. -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="Walkable 3D view of a courtyard"></canvas>
+<canvas id="view" tabindex="0" aria-label="Walkable 3D view of the Interstice, a tower of galleries drawn in ink"></canvas>
 
 <style>
 #who { display: grid; gap: 8px; justify-items: start; }
@@ -51,18 +54,20 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <style>
 /* The colours of everything the shared code draws (chat box, names, Places menu, hint, joystick). */
 body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var(--dim); --wwwad-edge: var(--line); --wwwad-accent: var(--accent);
-  --wwwad-hover: rgba(244, 244, 240, 0.12); --wwwad-fade: var(--ink); --wwwad-joy: rgba(28, 37, 48, 0.28); --wwwad-knob: rgba(244, 244, 240, 0.7); }
+  --wwwad-hover: rgba(236, 224, 194, 0.12); --wwwad-fade: var(--paper); --wwwad-joy: rgba(29, 24, 18, 0.28); --wwwad-knob: rgba(236, 224, 194, 0.75); }
 .hud { position: fixed; display: none; }
 body[data-mode="walk"] .hud { display: flex; }
-#mark { top: 14px; left: 16px; font-weight: 700; font-size: 1.15rem; line-height: 1; text-shadow: 0 1px 8px rgba(28, 37, 48, 0.5); pointer-events: none; }
+#mark { top: 14px; left: 16px; font-weight: 700; font-size: 1.15rem; line-height: 1; color: var(--ink); font-family: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.35rem; pointer-events: none; }
 #tools { top: 10px; right: 12px; gap: 8px; align-items: flex-start; }
 @media (max-width: 460px) { #mark { top: 56px; } }      /* on a narrow screen the title drops below the buttons */
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); font-weight: 600; font-size: 14px; }
 #fsBtn[aria-pressed="true"] { border-color: var(--accent); }
+#soundBtn[aria-pressed="false"] { color: var(--dim); }
+@media (max-width: 460px) { .chip { padding: 8px 11px; font-size: 13px; } }
 /* The Places menu, the hint, the fade and the joystick are laid out by wwwad-walk.js. The hint moves up to clear the chat box. */
 body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
 /* Names over heads and the chat box come from wwwad-core with their own layout. Here: the colours of what is said, and only while walking. */
-#labels { display: none; --wwwad-bubble: rgba(244, 244, 240, 0.94); --wwwad-bubble-text: var(--ink); }
+#labels { display: none; --wwwad-bubble: rgba(236, 224, 194, 0.95); --wwwad-bubble-text: var(--ink); }
 body[data-mode="walk"] #labels { display: block; }
 body:not([data-mode="walk"]) #chat { display: none; }
 /* Where a portal leads, shown as the visitor comes up to it. */
@@ -73,9 +78,10 @@ body:not([data-mode="walk"]) #door { display: none; }
 /* The readout of where you stand (wwwad-core; ask for it with #position=on) goes below the portal's sign, so the two never overlap. */
 .wwwad-where { top: 104px; }
 </style>
-<div id="mark" class="hud ui">The Courtyard</div>
+<div id="mark" class="hud ui">The Interstice</div>
 <div id="tools" class="hud ui">
   <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>
+  <button id="soundBtn" class="chip" type="button" aria-pressed="true">Sound on</button>
   <button id="fsBtn" class="chip" type="button">Full screen</button>
 </div>
 <nav id="places" class="ui" aria-label="Jump to a place" hidden></nav>
@@ -87,8 +93,8 @@ body:not([data-mode="walk"]) #door { display: none; }
 <div id="fade"></div>
 
 <style>
-/* While the scene is being made: a black screen with a log of the steps. It goes when the scene is ready. If the 3D view cannot start, it stays and says why. */
-#boot { position: fixed; inset: 0; z-index: 10; margin: 0; padding: 18px 20px; box-sizing: border-box; overflow: hidden; background: #000; color: #3dff6e;
+/* While the scene is being made: a sheet of the same paper, with a log of the steps in ink. It goes when the scene is ready. If the 3D view cannot start, it stays and says why. */
+#boot { position: fixed; inset: 0; z-index: 10; margin: 0; padding: 18px 20px; box-sizing: border-box; overflow: hidden; background: #ece0c2; color: #1d1812;
   font: 14px/1.55 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
   -webkit-user-select: text; user-select: text; transition: opacity 0.45s ease, visibility 0s linear 0.45s; }
 #boot::after { content: "\2588"; animation: boot-cursor 1s steps(1) infinite; }
@@ -109,7 +115,7 @@ body[data-ready] #boot { opacity: 0; visibility: hidden; pointer-events: none; }
     window.__boot('ERROR: this device could not start the 3D view (' + String(why).replace(/^Uncaught (Error: )?/, '') + ').'); el.dataset.failed = '1';
   };
   addEventListener('error', function (e) { window.__fail(e && e.message ? e.message : 'script error'); });
-  window.__boot('the courtyard'); window.__boot('fetching three.js 0.185.1 ...');
+  window.__boot('the interstice'); window.__boot('fetching three.js 0.185.1 ...');
 })();
 </script>
 <script type="module" onerror="window.__fail('the 3D library did not load')">

@@ -1,26 +1,26 @@
-# This site as a systemd service. Install as /etc/systemd/system/courtyard.service, then:
+# This site as a systemd service. Install as /etc/systemd/system/interstice.service, then:
 #
 #   systemctl daemon-reload
-#   systemctl enable --now courtyard
+#   systemctl enable --now interstice
 #
-# It reads its settings from /etc/wwwad/courtyard.env. See docs/DEPLOY.md.
-# "courtyard" is the template's name for itself: change it here when you name your site.
+# It reads its settings from /etc/wwwad/interstice.env. See docs/DEPLOY.md.
+# "interstice" is this site's name for itself, here and in docs/DEPLOY.md.
 
 [Unit]
-Description=World-wide WAD site: courtyard
+Description=World-wide WAD site: interstice
 After=network.target
 
 [Service]
 User=wwwad
 Group=wwwad
-WorkingDirectory=/opt/courtyard
+WorkingDirectory=/opt/interstice
 # PORT and the WWWAD_ settings (the Google keys, the session secret, the list of allowed
 # emails, the site's public address). Without the WWWAD_ ones the site still runs, and
 # every visitor is a watcher.
-EnvironmentFile=/etc/wwwad/courtyard.env
+EnvironmentFile=/etc/wwwad/interstice.env
 # The server is wwwad-core's, which `npm ci` puts in node_modules and `uv sync` installs there.
 # It listens on 127.0.0.1 only, which is the default: a web server on this machine is the way in.
-ExecStart=/opt/courtyard/node_modules/wwwad-core/server/.venv/bin/wwwad-server --place place.json --page dist/index.html --port ${PORT}
+ExecStart=/opt/interstice/node_modules/wwwad-core/server/.venv/bin/wwwad-server --place place.json --page dist/index.html --port ${PORT}
 Restart=on-failure
 RestartSec=2
 

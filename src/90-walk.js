@@ -1,23 +1,30 @@
 // ===========================================================================
 // Walking, and the frame loop. The body, the keys, mouse and touch, and the
 // controls round the view (Places, Full screen, the hint, the joystick) are
-// the shared library wwwad-walk. This file tells it about the courtyard,
+// the shared library wwwad-walk. This file tells it about the Interstice,
+// brings a visitor who has climbed a whole tower back to where they began,
 // draws each frame, and starts everything.
 // ===========================================================================
 
 // --- places -------------------------------------------------------------------------
 // Where a visitor can be put: by the Places menu, by a link from another site, and when they first arrive (the first one).
-// Each is: name, x, z, heading in degrees (0 = north, 90 = west, 180 = south, 270 = east), and how far they look up.
+// Each is: name, x, z, heading in degrees (0 = north, 90 = west, 180 = south, 270 = east), how far they look up, and, for a
+// place on the upper storey, a height just above its floor (without it they would be put on whatever is highest there).
 // place.json must list the same spots under the same names: the server lets a visitor jump only to those.
 const PLACES = [
-  ['Courtyard', 0, 6, 0, 0],
-  ['Terrace', 0, -7.5, 180, -8],
-  ['Far corner', -7, 7, 315, 0],
-  ['Amagasa door', 8, 0, 90, 0],                           // just inside the portal, with their back to it, as if having stepped out of it
+  ['Concourse', 0, 7.5, 0, 0],                             // at the mouth of the south bridge, looking across the Concourse to the north gallery
+  ['Upper gallery', -15.4, 0, 270, -8, STOREY + 0.4],
+  ['Belvedere', 0, -21.6, 0, 0, 0.4],                       // the lower of two floors here: the broken bridge is overhead
+  ['Broken bridge', 0, -24.3, 0, -4, STOREY + 0.4],
+  ['Palazzo door', -5.2, -16.4, 180, 0, 0.4],              // each of these is just inside a portal, with their back to it, as if having stepped out of it.
+  ['Amagasa door', 5.2, -16.4, 180, 0, 0.4],               // The height matters: without it they would arrive in the gallery overhead, beside an arch that leads nowhere.
+  ['Hainmoor door', 16.4, -5.2, 90, 0, 0.4],
+  ['Nerathis door', 16.4, 5.2, 90, 0, 0.4],
+  ['Tallowwick door', 5.2, 16.4, 0, 0, 0.4],
 ];
 // A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at
 // the other end asks for it by name.
-const OFF_MENU = ['Amagasa door'];
+const OFF_MENU = PLACES.filter((p) => / door$/.test(p[0])).map((p) => p[0]);
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
@@ -26,10 +33,20 @@ const walker = wwwadWalk({
   ground: (x, z, y) => groundAt(x, z, y),
   places: PLACES, offMenu: OFF_MENU,
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
+  alsoButtons: [$('soundBtn')],
   canChat: () => net.present, openChat: () => net.chat.open(),
   onPlace() { standAside(); net.enter(); },                 // step aside from anyone already there, and tell the server
 });
 const { P, keys, placeAt, resolve, goTo, closePlaces } = walker;
+
+// The tower repeats every TOWER_H metres, and so a visitor's height is kept within one period: whoever climbs out of the top of
+// it is put at the bottom, and the other way about. Nothing is seen to happen, because what is drawn a period up is the same as
+// what is drawn here. Nor does the server see a jump: it measures how far a visitor moves along the ground, and this is straight down.
+function keepWithinTower() {
+  const shift = P.gy >= TOWER_H - 1e-4 ? -TOWER_H : P.gy < -1e-4 ? TOWER_H : 0;
+  if (shift) { P.gy += shift; P.y += shift; camera.position.y += shift; }
+}
+const withinTower = (y) => { const w = ((y % TOWER_H) + TOWER_H) % TOWER_H; return w > TOWER_H - 0.005 ? 0 : w; };
 
 // --- frame loop ------------------------------------------------------------------------
 let lastT = 0, clock = 0;
@@ -42,16 +59,24 @@ function resize() {
 }
 function update(dt) {
   clock += dt;
+  inkUniforms.uTime.value = REDUCED ? 0 : clock;
   for (const fn of animated) fn(clock, dt);
   if (walker.mode !== 'walk') return;
   walker.step(dt);                                         // move the body, and put the camera in its head
+  keepWithinTower();
   net.frame(dt);                                           // tell the server where we are; ease the others to where they are; place their names
   portalFrame();
+  soundFrame();
+}
+function draw() {
+  chooseTowers();                                          // which copies of the tower can be seen from here
+  paintFigures();
+  renderer.render(scene, camera);
 }
 function frame(t) {
   const dt = Math.min(0.1, (t - lastT) / 1000 || 0.016); lastT = t;
   update(dt);
-  renderer.render(scene, camera);
+  draw();
   requestAnimationFrame(frame);
 }
 
@@ -62,11 +87,12 @@ async function main() {
   const pause = () => new Promise((r) => (TEST ? r() : requestAnimationFrame(() => setTimeout(r, 0))));       // let the log on the black screen be seen between steps
   const stage = async (label, fn) => { window.__boot(label + ' ...'); await pause(); fn(); };
   resize();
-  await stage('laying the floors and raising the walls', () => buildScene());
-  await stage('lighting the portal', () => buildPortal());
+  await stage('ruling the galleries, and ruling them again', () => raiseTowers());
+  await stage('lettering the plaques and hanging the maps', () => furnish());
+  await stage('opening the portals', () => buildPortals());
   await stage('making room for visitors', () => buildVisitors());
   scene.updateMatrixWorld(true);
-  walker.bind(); net.bind();
+  walker.bind(); net.bind(); soundButton();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
@@ -88,22 +114,27 @@ function installDebug() {
     // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
-      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4]); walker.setMode('walk'); update(0.016); }
+      if (s.t !== undefined) clock = s.t;
+      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]); walker.setMode('walk'); update(0.016); }
       else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
-      else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); if (s.t !== undefined) clock = s.t; for (const fn of animated) fn(clock, 0); }
+      else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); inkUniforms.uTime.value = clock; for (const fn of animated) fn(clock, 0); }
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else resize();
-      renderer.render(scene, camera);
-      const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
+      draw();
+      const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, copies: drawnCopies, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
     },
-    walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
+    // Drive the real body in a straight line and report where it ends up. The height is given within the tower's one period, as it is everywhere else.
+    walk: (from, to, speed, under) => { const r = walker.walkLine(from, to, speed, under); r.y = +withinTower(r.y).toFixed(2); keepWithinTower(); return r; },
     P, PLACES, THREE, scene, camera, renderer, net, keys, floorAt: groundAt, portalLeaving: () => portalWays.leaving,
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
-    drawVisitors: (list) => drawVisitors(list),              // for a picture with figures in it and no server
+    drawVisitors: (list) => { others = list; return paintFigures(); },      // for a picture with figures in it and no server
     // The files that arrive after the page (00-setup.js): settled when every one has come or been given up. The tools that
     // take pictures wait for this, so that a picture shows the same thing each time. It gives which came, in the order they
-    // were asked for: [true] here, [false] if the one picture did not come.
-    loaded: () => Promise.all(arriving),
-    portalHasPicture: () => !!portalView,
+    // were asked for (the order of PORTALS).
+    loaded: () => Promise.all(settling).then(() => Promise.all(arriving)),
+    portalPictures: () => portalViews.filter((v) => v.came).map((v) => v.portal.key),
+    // Make every sound once, whether or not the browser will play it, and say what state the sound is in: a test that nothing in it falls over.
+    soundCheck() { startSound(); if (!sound.ctx) return 'no sound here'; for (const k of Object.keys(sound.next)) sound.next[k] = 0; sound.lastStep = -1; P.vx = 2; soundFrame(true); P.vx = 0; return sound.ctx.state + ', ' + sound.portals.length + ' portals'; },
+    towers: () => lattice.map((part) => ({ tris: part.tris, copies: part.mesh.geometry.instanceCount })),
   };
 }
 
