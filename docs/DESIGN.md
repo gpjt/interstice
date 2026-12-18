@@ -346,13 +346,16 @@ writing desk for him to stand at has not been built.
     and a phone, each through its speaker and through headphones.
     That was with the chant as it first was: the song's opening,
     twice over, above a held A and E. The whole song, a phrase at a
-    time, came after, and he has not heard it in the place yet. What
-    he has heard is its tune, on a page made for the purpose that
-    played the voice part plainly, in his twelve phrases: "notes and
-    lengths are correct as far as I can tell". Nobody has checked the
-    part under the tune, which the agent read from the same score
-    and thinned to the notes the harmony turns on, nor the note each
-    phrase comes to rest on, which the agent chose. Measured, the
+    time, came after. He first heard its tune on a page made for the
+    purpose that played the voice part plainly, in his twelve
+    phrases: "notes and lengths are correct as far as I can tell".
+    He has since heard the whole of it in the place, from the
+    beginning (`#chant=start`), and found it good (18 December
+    2026): that is the tune, the part under it, which the agent read
+    from the same score and thinned to the notes the harmony turns
+    on, and the note each phrase comes to rest on, which the agent
+    chose. Nobody has compared the part under the tune with the
+    score note by note; it has been judged by ear only. Measured, the
     chant is no louder than it was (about -45 dB over the well at a
     desktop's mix).
     At the portals he could hear the rain at Amagasa Street's, the
@@ -365,9 +368,7 @@ writing desk for him to stand at has not been built.
     So Hainmoor's is up 2.5 dB and Nerathis's 3, bubbles rise at
     Nerathis's in a pitch a small speaker can give (250 to 800 Hz),
     and Tallowwick's sound is taken out at his wish. Having heard
-    those: "all sounds are now good" (18 December 2026). That was
-    said of the portals; he has not said whether he has heard the
-    whole song through. Measured in the doorway over a whole swell, at
+    those: "all sounds are now good" (18 December 2026). Measured in the doorway over a whole swell, at
     their fullest: the rain -42 dB and steady, the Palazzo's -43,
     Hainmoor's -40.5, Nerathis's -42, and two bubbles together
     about -42. (A swell takes up to fourteen seconds. The agent
