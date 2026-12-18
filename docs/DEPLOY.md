@@ -8,11 +8,9 @@ The general account is wwwad-core's `docs/DEPLOY.md`
 [on GitHub](https://github.com/gpjt/wwwad-core/blob/main/docs/DEPLOY.md)):
 what a deployed site is and what the web server in front of it must do.
 This note is its steps with this site's names: it is called
-`interstice`, is written here as being at `interstice.example.org`,
-and listens on port 8780. **Change the address to your own
-throughout**, here and in `deploy/nginx.conf`, and the port if the
-machine already uses it. (The steps were tried on the template this
-site began as, not on this site: see the status below.)
+`interstice`, is at `interstice.gpjt.dev`, and listens on port 8780.
+To put it somewhere else, change the address throughout, here and in
+`deploy/nginx.conf`, and the port if the machine already uses it.
 
 Status, as of 17 December 2026.
 
@@ -41,19 +39,39 @@ use another file name wherever step 3 has that one. If the machine
 runs nginx for other things and no site of this kind, read the note on
 nginx in "Setting up the machine" before running anything there.
 
+To see what such a machine has, before changing anything. These only
+read, and print no secret: ports, public addresses and the names of
+files.
+
+```
+id wwwad
+node --version; npm --version; uv --version; git --version; nginx -v
+ls -l /opt/ /etc/nginx/wwwad/
+grep -H -E 'listen|server_name|proxy_pass' /etc/nginx/wwwad/*.conf
+sudo sh -c 'ls -l /etc/wwwad/; grep -H -E "^(PORT|WWWAD_PUBLIC_URL|WWWAD_ALLOWED_EMAILS|WWWAD_ALLOWED_BOTS)=" /etc/wwwad/*.env'
+systemctl list-units --type=service --state=running | grep -i 'wad'
+sudo nginx -T 2>/dev/null | grep -E '^\s*(include|listen)' | sort | uniq -c
+```
+
+The `sudo sh -c` matters: `/etc/wwwad/` is closed to ordinary users,
+so `sudo grep ... /etc/wwwad/*.env` finds nothing (the shell looks for
+the files before `sudo` runs). If nginx listens on port 80 only,
+something in front of it provides `https`, and step 5 ends after the
+site's file.
+
 ## What you need
 
 - A Linux machine that the internet can reach on ports 80 and 443, on
   which you can use `sudo`. A small virtual server is plenty.
 - A name for the site whose DNS you control, pointed at that machine:
-  `interstice.example.org`.
+  `interstice.gpjt.dev`.
 - A Google account, to make the sign-in client.
 
 ## What it is
 
 | | |
 |---|---|
-| Address | `https://interstice.example.org` |
+| Address | `https://interstice.gpjt.dev` |
 | Folder | `/opt/interstice` |
 | Service | `interstice`, from `deploy/interstice.service` |
 | Port | 8780, on `127.0.0.1` (need not be the one `npm run serve` uses on your own machine) |
@@ -130,11 +148,10 @@ ss -ltn | grep -w 8780 || echo "port 8780 is free"
 If something does, choose another, and use it for `PORT=` in step 3
 and in `deploy/nginx.conf`.
 
-1. **The code, the page and the server.** Use your own repository's
-   address:
+1. **The code, the page and the server.**
 
    ```
-   sudo git clone https://github.com/<you>/<your-site>.git /opt/interstice
+   sudo git clone https://github.com/gpjt/interstice.git /opt/interstice
    sudo chown -R wwwad:wwwad /opt/interstice
    sudo -u wwwad -H bash -c "cd /opt/interstice && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
    ```
@@ -147,7 +164,7 @@ and in `deploy/nginx.conf`.
    client secret. The redirect address to give Google is:
 
    ```
-   https://interstice.example.org/auth/google/callback
+   https://interstice.gpjt.dev/auth/google/callback
    ```
 
 3. **Settings.** The secrets are typed or pasted at prompts that do
@@ -173,7 +190,7 @@ and in `deploy/nginx.conf`.
    ```
    F=/etc/wwwad/interstice.env
    echo "PORT=8780" | sudo tee $F > /dev/null
-   echo "WWWAD_PUBLIC_URL=https://interstice.example.org" | sudo tee -a $F > /dev/null
+   echo "WWWAD_PUBLIC_URL=https://interstice.gpjt.dev" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_ID=$CID" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
@@ -255,7 +272,7 @@ and in `deploy/nginx.conf`.
    Then, on either:
 
    ```
-   sudo certbot --nginx -d interstice.example.org
+   sudo certbot --nginx -d interstice.gpjt.dev
    ```
 
 ## Checking it
@@ -270,7 +287,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8780/
 Then nginx, asked for the site by name:
 
 ```
-curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: interstice.example.org' http://127.0.0.1/
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: interstice.gpjt.dev' http://127.0.0.1/
 ```
 
 Each should print `200`. If the first does not, look at the service
@@ -292,8 +309,8 @@ the server is looking, or that it has been told not to serve them.
 Then from anywhere, the site as the world sees it:
 
 ```
-curl -s -o /dev/null -D - https://interstice.example.org/ | head -5
-curl -s -o /dev/null -D - https://interstice.example.org/auth/google/login | grep -i '^location' | grep -o 'redirect_uri=[^&]*'
+curl -s -o /dev/null -D - https://interstice.gpjt.dev/ | head -5
+curl -s -o /dev/null -D - https://interstice.gpjt.dev/auth/google/login | grep -i '^location' | grep -o 'redirect_uri=[^&]*'
 ```
 
 The first should answer `200` with `text/html`. The second should
@@ -301,7 +318,7 @@ print this, which is the address you gave Google in step 2 with `%3A`
 for its colon and `%2F` for each slash:
 
 ```
-redirect_uri=https%3A%2F%2Finterstice.example.org%2Fauth%2Fgoogle%2Fcallback
+redirect_uri=https%3A%2F%2Finterstice.gpjt.dev%2Fauth%2Fgoogle%2Fcallback
 ```
 
 If it starts `http%3A`, `WWWAD_PUBLIC_URL` is not reaching the server:
@@ -315,7 +332,7 @@ And the files beside the page, as the world gets them. On the machine,
 where the files are to compare with:
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/interstice && node node_modules/wwwad-core/scripts/static.cjs check https://interstice.example.org"
+sudo -u wwwad -H bash -c "cd /opt/interstice && node node_modules/wwwad-core/scripts/static.cjs check https://interstice.gpjt.dev"
 ```
 
 It asks the site for a file from each folder and should say `ok` for
