@@ -64,6 +64,12 @@ const STAIR0 = 9, STAIR1 = 11.5;     // the flights from the bridges lie between
 const LONG0 = 3.95, LONG1 = 6.45;    // and the long flights across the well between these, north (and, turned, south) of it: in line with the arches next to the middle ones
 const PORTAL_HALF = 1.4, PORTAL_SPRING = 3.3;      // a bay's arch: half its width, and where its curve begins above the floor
 
+// The Cartographer's writing desk: in the stacks (the top storey), against the north wall, east of the window. He stands
+// at it. x0 to x1 along the wall, from the wall (back) out to front; its top slopes up from `low` at the front to `high`,
+// and the last of it, by the wall, is a level ledge for the ink. Heights are from the gallery's floor (y). What lies on
+// it and is pinned about it is in 50-furnish.js, which places things by these numbers.
+const DESK = { x0: 1.8, x1: 3.1, back: -WALL0, front: -WALL0 + 0.74, ledge: -WALL0 + 0.14, y: 2 * STOREY, low: 1.04, high: 1.24 };
+
 // What is in each bay of the outer wall, where it is not a portal (60-portal.js says which are those).
 //   'open'    an arch right through the wall, onto a balcony over the chasm between this tower and the next
 //   'bridge'  the same, onto a bridge that sets out across the chasm and stops half way: the next tower's does the same
@@ -197,6 +203,42 @@ function tower(b) {
     flight(b, -LONG1, -LONG0, ARC0, STOREY, -ARC0, 2 * STOREY);
   }
   b.turn(0);
+  desk(b);
+}
+
+// The desk, and what stands on and beside it. It is in every copy of the tower, like everything else: he is in several
+// places at once and thinks nothing of it. The desk and the basket are solid; the books are low enough to step over.
+function desk(b) {
+  const { x0, x1, back, front, ledge, y, low, high } = DESK, wood = { shade: 0.16, d: 1 }, small = { shade: 0.1, d: 2 };
+  for (const x of [x0 + 0.03, x1 - 0.1]) for (const z of [back + 0.02, front - 0.1]) b.box(x, x + 0.07, y, y + 0.88, z, z + 0.07, { ...wood, no: 'yY' });      // four legs
+  b.box(x0 + 0.05, x1 - 0.05, y + 0.2, y + 0.24, back, front - 0.06, { ...wood, no: 'z' });                  // a shelf between them
+  b.box(x0, x1, y + 0.88, y + 1, back, front, { ...wood, no: 'zY' });                                        // the drawer
+  b.box((x0 + x1) / 2 - 0.03, (x0 + x1) / 2 + 0.03, y + 0.92, y + 0.96, front, front + 0.03, { ...small, no: 'z' });      // and its knob
+  // The top: a slope to write on, a ledge behind it, and a lip at the front so that nothing slides off.
+  const o0 = x0 - 0.03, o1 = x1 + 0.03, f = front + 0.04;
+  b.hexa([[o0, y + 1, ledge], [o0, y + 1, f], [o0, y + low, f], [o0, y + high, ledge], [o1, y + 1, ledge], [o1, y + 1, f], [o1, y + low, f], [o1, y + high, ledge]], { shade: 0.05, d: 1 });
+  b.box(o0, o1, y + 1, y + high, back, ledge, { shade: 0.05, d: 1, no: 'zZy' });
+  b.box(o0, o1, y + low, y + low + 0.03, f, f + 0.015, { ...small, no: 'z' });
+  b.solid(o0, o1, y, y + high, back, f);
+  // On the ledge: an inkwell with a quill in it, and a candle that has burnt down.
+  const top = y + high, ix = x1 - 0.2, iz = (back + ledge) / 2, cx = x0 + 0.16;
+  lathe(b, ix, iz, [[0.04, top], [0.05, top + 0.025], [0.05, top + 0.06], [0.028, top + 0.075], [0.034, top + 0.09], [0, top + 0.09]], 8, { ...small, shade: 0.3 });
+  if (b.want(2)) for (const face of [[0, 0, 1], [0, 0, -1]]) b.quad([ix, top + 0.08, iz], [ix + 0.012, top + 0.08, iz], [ix + 0.15, top + 0.4, iz + 0.02], [ix + 0.075, top + 0.43, iz + 0.02], { face, d: 2, ink: [0, 1, 1, 1] });
+  lathe(b, cx, iz, [[0.06, top], [0.07, top + 0.012], [0.045, top + 0.018], [0.02, top + 0.02], [0.02, top + 0.055], [0.026, top + 0.06], [0.012, top + 0.07], [0, top + 0.072]], 8, small);
+  // On the shelf and on the floor by the window, books; and east of the desk a basket of rolled maps.
+  let at = y + 0.24;
+  for (const [x, w, d, h] of [[x0 + 0.16, 0.3, 0.22, 0.06], [x0 + 0.19, 0.26, 0.2, 0.045], [x0 + 0.6, 0.22, 0.3, 0.07], [x0 + 0.86, 0.34, 0.24, 0.05], [x0 + 0.84, 0.3, 0.21, 0.06], [x0 + 0.9, 0.24, 0.18, 0.04]]) {
+    if (x > x0 + 0.5 && x < x0 + 0.8) at = y + 0.24; else if (x > x0 + 0.8 && w === 0.34) at = y + 0.24;
+    b.box(x, x + w, at, at + h, back + 0.08, back + 0.08 + d, { d: 2, shade: h > 0.05 ? 0.22 : 0.04, no: 'y' }); at += h;
+  }
+  at = y;
+  for (const [x, w, d, h] of [[x0 - 0.42, 0.33, 0.24, 0.07], [x0 - 0.4, 0.3, 0.22, 0.05], [x0 - 0.37, 0.26, 0.19, 0.06], [x0 - 0.39, 0.29, 0.2, 0.045]]) {
+    b.box(x, x + w, at, at + h, back + 0.03, back + 0.03 + d, { d: 2, shade: h > 0.055 ? 0.22 : 0.04, no: 'y' }); at += h;
+  }
+  const bx = x1 + 0.36, bz = back + 0.27;
+  lathe(b, bx, bz, [[0.15, y], [0.2, y + 0.42], [0.215, y + 0.46], [0, y + 0.44]], b.detail === 2 ? 10 : 6, { shade: 0.2, d: 1, rings: true });
+  for (const [dx, dz, h] of [[-0.07, -0.03, 0.92], [0.06, -0.06, 0.78], [0.02, 0.08, 1.02], [-0.04, 0.07, 0.7], [0.1, 0.05, 0.86]]) lathe(b, bx + dx, bz + dz, [[0.032, y + 0.4], [0.032, y + h], [0, y + h]], 6, { d: 2 });
+  b.solid(bx - 0.21, bx + 0.21, y, y + 0.9, back, bz + 0.21);
 }
 
 // The height of what a visitor stands on at (x, z), for someone whose feet are at height y: the highest floor a step

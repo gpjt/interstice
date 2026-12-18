@@ -1,8 +1,9 @@
 // ===========================================================================
 // What the tower is furnished with: the lettered plaques over its arches, the
 // maps, the shelves of books, the doors that nothing leads to, the armillary
-// sphere that turns in the eye of the Concourse, and the wash of colour that
-// each portal spills on the floor in front of it.
+// sphere that turns in the eye of the Concourse, the wash of colour that each
+// portal spills on the floor in front of it, and what the Cartographer has
+// left about the place: the notes he pins up and the map he is drawing.
 //
 // The plaques, maps, shelves and doors are drawings, not shapes: each is drawn
 // with ordinary canvas strokes, once, when the page opens, onto one big sheet
@@ -13,9 +14,9 @@
 // whatever serif the device has, and drawn again when the typeface arrives.
 // ===========================================================================
 
-const SHEET = 2048;
+const SHEET = 2048, SHEET_H = 2560;      // wide and high: the lowest fifth of it is the Cartographer's papers
 const sheet = (() => {
-  const canvas = document.createElement('canvas'); canvas.width = canvas.height = SHEET;
+  const canvas = document.createElement('canvas'); canvas.width = SHEET; canvas.height = SHEET_H;
   const texture = new THREE.CanvasTexture(canvas);
   texture.format = THREE.RedFormat;                        // one number a point is enough: how much paper shows
   texture.anisotropy = 4; texture.generateMipmaps = true; texture.minFilter = THREE.LinearMipmapLinearFilter;
@@ -26,7 +27,7 @@ const FELL = '"IM Fell English", "Iowan Old Style", "Palatino Linotype", Palatin
 // A place on the sheet, and what to draw there. draw(g, w, h, r): r is a stream of random numbers that is the same each time.
 function sheetSlot(name, x, y, w, h, draw) { sheet.slots[name] = { x, y, w, h, draw }; }
 function paintSheet() {
-  const g = sheet.g; g.fillStyle = '#fff'; g.fillRect(0, 0, SHEET, SHEET);
+  const g = sheet.g; g.fillStyle = '#fff'; g.fillRect(0, 0, SHEET, SHEET_H);
   let n = 0;
   for (const s of Object.values(sheet.slots)) {
     g.save(); g.translate(s.x, s.y); g.beginPath(); g.rect(0, 0, s.w, s.h); g.clip();
@@ -117,6 +118,117 @@ function drawMap(g, W, H, r, which) {
   lettering(g, which ? 'Scale: variable' : 'Scale 1 : 1 (in places)', which ? W - 130 : 130, which ? 44 : H - 44, 15);
 }
 
+// --- the Cartographer's papers --------------------------------------------------------------------------
+// He is not here. What is here is what he has left: slips of paper pinned about the tower, and on his desk in the stacks
+// (40-scene.js) a map that he is drawing. Three of them are different every day, by the date at Greenwich, so that
+// everybody who comes on one day finds the same: the map has one thing more on it each day for eleven days and on the
+// twelfth is a clean sheet again; the erratum on the desk has a number one more than yesterday's; and what he surveyed
+// today is on the wall above. To see another day, put #day= and a number after the address (the number of days since
+// the first of January 1970; #day=0, 1, 2 ... go through the map from a clean sheet) and reload.
+//
+// Every word here is the site's own. The owner is to go over the wording (December 2026).
+const DAY = (() => {
+  const asked = new URLSearchParams(location.hash.replace(/^#/, '')).get('day');
+  return TEST && typeof TEST.day === 'number' ? TEST.day : asked !== null && /^\d+$/.test(asked) ? +asked : Math.floor(Date.now() / 864e5);
+})();
+// The slips that stay. Where each is pinned is in furnish, below, by the same names.
+const NOTES = {
+  gone: 'Gone to the stacks. Do not wait.',
+  ago: 'Back five minutes ago.',
+  up: 'You have come up. Kindly go down the same way, which is also up.',
+  view: 'The view is correct as of this morning.',
+  borrowed: 'Borrowed: one staircase. Will return.',
+  back: 'Back in five minutes.',
+};
+// The erratum of the day: what follows its number.
+const ERRATA = ['for ‘up’ read ‘up’.', 'for ‘North’ read ‘North, for now’.', 'for ‘five portals’ read ‘five portals, so far’.', 'for ‘the top floor’ read ‘a floor’.',
+  'for ‘here’ read ‘there’, and the other way about.', 'for ‘infinite’ read ‘large’. (Reverted.)', 'for ‘the end of the bridge’ read ‘the bridge, so far’.', 'for ‘a tower’ read ‘the tower’.',
+  'for ‘Thursday’ read ‘today’.', 'for ‘the last step’ read ‘the first step’.', 'the plate facing p. 12 is the right way up. Turn the reader.', 'for ‘downstairs’ read ‘upstairs, eventually’.',
+  'for ‘one inch to the mile’ read ‘no scale’.', 'for ‘unexplored’ read ‘unexplored by me’.', 'for ‘the window’ read ‘a window’. There are several, all of them this one.', 'for ‘ceiling’ read ‘floor, from below’.',
+  'yesterday’s erratum was itself in error. Disregard it, and this.', 'for ‘exit’ read ‘entrance to somewhere else’.', 'for ‘silence’ read ‘singing, faintly’.', 'for ‘lost’ read ‘not yet catalogued’.'];
+// And the survey of the day: what was surveyed, and what was found.
+const SURVEYS = [['the north gallery', 'where it was.'], ['the stairs', 'one more than yesterday, or one fewer.'], ['the well', 'deep. Further soundings tomorrow.'], ['the broken bridge', 'still broken, to the same length.'],
+  ['the tower opposite', 'occupied. He waved when I did.'], ['the ceiling', 'none. Looked twice.'], ['the east gallery', 'west of where it should be.'], ['the armillary', 'turning. Round what, not established.'],
+  ['this desk', 'here, and also there.'], ['the shelves', 'one volume missing. It is this one.'], ['the way to the next tower', 'the same length from both ends.'], ['the top storey', 'underneath the bottom one.'],
+  ['the window', 'a view of this window.'], ['the portals', 'five. Counted again: five. Suspicious.'], ['the Concourse', 'level, to within a pen’s width.'], ['the singing', 'coming from below. Also from above.'],
+  ['the paper', 'yellower.'], ['the south stairs', 'they go up. Came down them to check.'], ['nothing', 'plenty of it.']];
+const ERRATUM_0 = 16488;       // so that the erratum of 18 December 2026, the day the desk was built, is number 4,317
+// What the papers say on a given day: how far the map has got (0 a clean sheet, 11 all of it), the erratum and the survey.
+function papersFor(day) {
+  const [what, found] = SURVEYS[day % SURVEYS.length];
+  return { map: day % 12, number: 'Nº ' + Math.abs(day - ERRATUM_0).toLocaleString('en-GB'), erratum: ERRATA[day % ERRATA.length], survey: what + '. Found: ' + found };
+}
+
+// Words set in lines no wider than `wide`, from `top` down, as large as `size` if that fits in `high`, and smaller if not.
+function written(g, text, x, top, wide, high, size, gap = 1.2) {
+  for (;; size -= 2) {
+    g.font = 'italic ' + size + 'px ' + FELL;
+    const rows = ['']; for (const word of text.split(' ')) { const tried = rows[rows.length - 1] ? rows[rows.length - 1] + ' ' + word : word; if (g.measureText(tried).width > wide && rows[rows.length - 1]) rows.push(word); else rows[rows.length - 1] = tried; }
+    if ((rows.length * size * gap > high || rows.some((row) => g.measureText(row).width > wide)) && size > 14) continue;
+    g.textAlign = 'left'; g.textBaseline = 'top'; rows.forEach((row, n) => g.fillText(row, x, top + n * size * gap));
+    return;
+  }
+}
+// A slip of paper with a pin through the top of it: its edge, a corner turned up, what is written, and (unless told not) his initial.
+function slip(g, W, H, r, heading, text, signed = true) {
+  box(g, r, 2, 2, W - 4, H - 4, 2.2, 0.9); stroke(g, r, 5, H - 2, W - 2, H - 2, 3.2, 0.5); stroke(g, r, W - 2, 5, W - 2, H - 2, 3.2, 0.5);      // heavier below and to the right: it stands off the wall
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(W - 34, H); g.lineTo(W, H); g.lineTo(W, H - 30); g.closePath(); g.fill(); g.fillStyle = '#000';
+  stroke(g, r, W - 34, H - 3, W - 3, H - 30, 1.6, 0.6); stroke(g, r, W - 34, H - 3, W - 30, H - 27, 1.2, 0.5); stroke(g, r, W - 30, H - 27, W - 3, H - 30, 1.2, 0.5); hatch(g, r, W - 30, H - 26, 22, 20, 4, 0.9, 0.6);
+  g.beginPath(); g.arc(W / 2, 17, 6.5, 0, TAU); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(W / 2 - 2, 15, 2, 0, TAU); g.fill(); g.fillStyle = '#000'; stroke(g, r, W / 2 + 5, 22, W / 2 + 13, 31, 1.1, 0.3);
+  let y = 38;
+  if (heading) {                                           // a heading, and perhaps a number at the other end of its line
+    const [name, number] = [].concat(heading);
+    lettering(g, name, 24, y + 13, 24, { upright: true, align: 'left', spaced: 2, fit: W - 48 }); if (number) lettering(g, number, W - 24, y + 11, 30, { align: 'right' });
+    stroke(g, r, 24, y + 30, W - 24, y + 30, 0.9, 0.6); y += 42;
+  }
+  written(g, text, 24, y, W - 48, H - y - (signed ? 50 : 22), 44);
+  if (signed) lettering(g, 'C.', W - 44, H - 32, 30, { align: 'right' });
+}
+
+// The map on the desk: a plan of the tower, as far as he has got with it today, with his pen lying where the line stops
+// and his spectacles left on the corner of the sheet.
+function drawDeskMap(g, W, H, r) {
+  const step = papersFor(DAY).map, m = H / 2, s = 92, px = 150;      // the plan: a square of side 2s about (px, m)
+  let pen = [W * 0.42, H * 0.6];                             // where the pen stopped
+  box(g, r, 2, 2, W - 4, H - 4, 2.2, 0.9); stroke(g, r, 5, H - 2, W - 2, H - 2, 3, 0.5);
+  const done = (n) => step >= n;
+  if (!done(1)) lettering(g, 'Begun again.', W - 26, H - 26, 19, { align: 'right' });
+  if (done(1)) { box(g, r, 14, 14, W - 28, H - 28, 1.6, 0.7); box(g, r, 19, 19, W - 38, H - 38, 0.6, 0.5); pen = [W - 19, H * 0.3]; }      // the neat line
+  if (done(2)) { box(g, r, px - s, m - s, 2 * s, 2 * s, 2.4, 0.8); box(g, r, px - s + 6, m - s + 6, 2 * s - 12, 2 * s - 12, 0.9, 0.6); pen = [px - s, m - s + 30]; }      // the outer wall
+  if (done(3)) { for (let k = -2; k <= 3; k++) for (const [a, c] of [[1, 0], [0, 1]]) for (const e of [-1, 1]) { const u = (k - 0.5) * 22, x = px + (a ? u : e * 58), y = m + (c ? u : e * 58); g.fillRect(x - 3, y - 3, 6, 6); } pen = [px + 58, m + 55]; }      // the piers of the arcade
+  if (done(4)) { box(g, r, px - 28, m - 28, 56, 56, 1.6, 0.6); g.lineWidth = 1.4; g.beginPath(); g.arc(px, m, 10, 0, TAU); g.stroke(); pen = [px + 10, m]; }      // the Concourse and its eye
+  if (done(5)) { for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const e of [-6, 6]) stroke(g, r, px + a * 28 + c * e, m + c * 28 + a * e, px + a * 58 + c * e, m + c * 58 + a * e, 1.3, 0.5); pen = [px + 6, m - 58]; }      // the bridges
+  if (done(6)) { g.save(); g.beginPath(); g.rect(px - 55, m - 55, 110, 110); g.rect(px - 28, m - 28, 56, 56); g.clip('evenodd'); hatch(g, r, px - 55, m - 55, 110, 110, 5, 0.8, 0.55); g.restore(); pen = [px + 50, m - 30]; }      // the well, in shadow
+  if (done(7)) { for (const e of [-1, 1]) for (let k = 0; k < 9; k++) stroke(g, r, px + e * 40, m - 24 + k * 6, px + e * 48, m - 24 + k * 6, 1, 0.3); pen = [px + 48, m + 24]; }      // the stairs
+  if (done(8)) {                                             // which way is north
+    const cx = px + s + 114, cy = 84; g.lineWidth = 0.9; g.beginPath(); g.arc(cx, cy, 30, 0, TAU); g.stroke();
+    for (let k = 0; k < 8; k++) { const a = k * TAU / 8 - 0.3, len = k % 2 ? 14 : 26; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a - 0.22) * len * 0.35, cy + Math.sin(a - 0.22) * len * 0.35); g.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); g.closePath(); if (k % 2) g.stroke(); else g.fill(); }
+    lettering(g, 'N?', cx + 44, cy - 22, 20); pen = [cx + 30, cy + 4];
+  }
+  if (done(9)) {                                             // the next tower, as much of it as the sheet has room for, and the bridges that do not meet
+    g.save(); g.beginPath(); g.rect(20, 20, W - 40, H - 40); g.clip(); box(g, r, px + s + 228, m - s, 2 * s, 2 * s, 2.4, 0.8); box(g, r, px + s + 234, m - s + 6, 2 * s - 12, 2 * s - 12, 0.9, 0.6); g.restore();
+    stroke(g, r, px + s, m - 6, px + s + 70, m - 6, 1.3, 0.5); stroke(g, r, px + s, m + 6, px + s + 62, m + 6, 1.3, 0.5); stroke(g, r, px + s + 228, m - 6, px + s + 160, m - 6, 1.3, 0.5); stroke(g, r, px + s + 228, m + 6, px + s + 152, m + 6, 1.3, 0.5);
+    g.setLineDash([2, 6]); g.lineWidth = 1.2; g.beginPath(); g.moveTo(px + s + 74, m); g.lineTo(px + s + 148, m); g.stroke(); g.setLineDash([]); pen = [px + s + 152, m + 6];
+  }
+  if (done(10)) {                                            // what it is
+    const cw = 250, ch = 62, cx = W - cw - 34, cy = H - ch - 34; g.fillStyle = '#fff'; g.fillRect(cx, cy, cw, ch); g.fillStyle = '#000'; box(g, r, cx, cy, cw, ch, 1.8, 0.8);
+    lettering(g, 'A PLAN of the INTERSTICE', cx + cw / 2, cy + 22, 16, { upright: true, fit: cw - 70, spaced: 1.5 }); lettering(g, 'as far as it goes', cx + cw / 2, cy + 45, 17, { fit: cw - 22 }); pen = [cx + cw - 30, cy + 48];
+  }
+  if (done(11)) {                                            // and where he is in it
+    const dx = px + 24, dy = m - s + 13; stroke(g, r, dx - 5, dy - 5, dx + 5, dy + 5, 1.6, 0.2); stroke(g, r, dx - 5, dy + 5, dx + 5, dy - 5, 1.6, 0.2);
+    stroke(g, r, dx + 8, dy - 8, px + s + 24, m - s - 14, 0.7, 0.8); lettering(g, 'Self (one of)', px + s + 28, m - s - 16, 17, { align: 'left' }); pen = [px + s + 124, m - s - 12];
+  }
+  // The pen: a quill, its point where he stopped.
+  const [qx, qy] = pen, a = -0.62, ux = Math.cos(a), uy = Math.sin(a), len = 150;
+  g.lineWidth = 2; g.beginPath(); g.moveTo(qx, qy); g.lineTo(qx + ux * len, qy + uy * len); g.stroke();
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(qx + ux * 44, qy + uy * 44); g.quadraticCurveTo(qx + ux * 90 - uy * 26, qy + uy * 90 + ux * 26, qx + ux * (len + 8), qy + uy * (len + 8)); g.quadraticCurveTo(qx + ux * 96 + uy * 15, qy + uy * 96 - ux * 15, qx + ux * 44, qy + uy * 44); g.fill(); g.lineWidth = 1.3; g.stroke(); g.fillStyle = '#000';
+  for (let k = 0; k < 9; k++) { const t = 52 + k * 10; stroke(g, r, qx + ux * t, qy + uy * t, qx + ux * (t + 9) - uy * (12 - k * 0.6), qy + uy * (t + 9) + ux * (12 - k * 0.6), 0.6, 0.3); }
+  // The spectacles.
+  const gx = 262, gy = H - 50; g.lineWidth = 2;
+  for (const e of [0, 46]) { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(gx + e, gy, 17, 13, 0, 0, TAU); g.fill(); g.stroke(); g.fillStyle = '#000'; }
+  g.beginPath(); g.arc(gx + 23, gy + 3, 7, PI * 1.15, PI * 1.85); g.stroke(); stroke(g, r, gx - 17, gy - 2, gx - 40, gy - 20, 1.6, 0.4); stroke(g, r, gx + 63, gy - 2, gx + 92, gy - 16, 1.6, 0.4);
+}
+
 // --- shelves, doors and windows -------------------------------------------------------------------
 function drawShelves(g, W, H, r) {
   const rows = 4, rh = H / rows;
@@ -166,7 +278,7 @@ const decals = { pos: [], uv: [], shade: [], idx: [], n: 0 };
 // the drawing itself, for a door hung on its side. shade: how far in shadow it is.
 function decal(name, side, x, y, z, w, h, face = 'S', turn = 0, shade = 0) {
   const s = sheet.slots[name], dir = face === 'S' ? 1 : -1;
-  const u0 = s.x / SHEET, u1 = (s.x + s.w) / SHEET, v0 = 1 - (s.y + s.h) / SHEET, v1 = 1 - s.y / SHEET;
+  const u0 = s.x / SHEET, u1 = (s.x + s.w) / SHEET, v0 = 1 - (s.y + s.h) / SHEET_H, v1 = 1 - s.y / SHEET_H;
   let uv = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]; for (let t = 0; t < turn; t++) uv = [uv[3], uv[0], uv[1], uv[2]];
   [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, c], k) => {
     const [px, pz] = quarter(side, x + a * dir * w / 2, z);
@@ -174,6 +286,20 @@ function decal(name, side, x, y, z, w, h, face = 'S', turn = 0, shade = 0) {
   });
   decals.idx.push(decals.n, decals.n + 1, decals.n + 2, decals.n, decals.n + 2, decals.n + 3); decals.n += 4;
 }
+
+// A panel that is anywhere: its middle, the direction that is to the right for whoever reads it, the direction up its
+// page, its size, and how far it is turned in its own plane (radians, anticlockwise to the reader).
+function panel(name, [x, y, z], right, up, w, h, tilt = 0, shade = 0) {
+  const s = sheet.slots[name], cs = Math.cos(tilt), sn = Math.sin(tilt);
+  const u0 = s.x / SHEET, u1 = (s.x + s.w) / SHEET, v0 = 1 - (s.y + s.h) / SHEET_H, v1 = 1 - s.y / SHEET_H;
+  [[-1, -1, u0, v0], [1, -1, u1, v0], [1, 1, u1, v1], [-1, 1, u0, v1]].forEach(([a, c, u, v]) => {
+    const e = (a * w * cs - c * h * sn) / 2, f = (a * w * sn + c * h * cs) / 2;
+    decals.pos.push(x + right[0] * e + up[0] * f, y + right[1] * e + up[1] * f, z + right[2] * e + up[2] * f); decals.uv.push(u, v); decals.shade.push(shade);
+  });
+  decals.idx.push(decals.n, decals.n + 1, decals.n + 2, decals.n, decals.n + 2, decals.n + 3); decals.n += 4;
+}
+// One pinned to an upright wall that faces (nx, nz).
+function pinned(name, at, [nx, nz], w, tilt = 0, shade = 0) { const s = sheet.slots[name]; panel(name, at, [nz, 0, -nx], [0, 1, 0], w, w * s.h / s.w, tilt, shade); }
 
 const DECAL_VERTEX = /* glsl */`
 attribute vec3 aOffset; attribute float aShade;
@@ -219,6 +345,11 @@ function furnish() {
   sheetSlot('shelves-2', 648, 1576, 640, 376, drawShelves);
   sheetSlot('door', 1296, 1576, 224, 448, drawDoor);
   sheetSlot('window', 1528, 1576, 224, 448, drawWindow);
+  // The Cartographer's papers, in the lowest part of the sheet: six slips that stay, two that are the day's, and the map.
+  Object.entries(NOTES).forEach(([name, text], n) => sheetSlot('note-' + name, 8 + n * 336, 2040, 320, 224, (g, W, H, r) => slip(g, W, H, r, null, text)));
+  sheetSlot('note-erratum', 8, 2272, 320, 224, (g, W, H, r) => slip(g, W, H, r, ['ERRATUM', papersFor(DAY).number], papersFor(DAY).erratum, false));
+  sheetSlot('note-survey', 344, 2272, 320, 224, (g, W, H, r) => slip(g, W, H, r, 'SURVEYED TODAY', papersFor(DAY).survey, false));
+  sheetSlot('desk-map', 1016, 2272, 640, 280, drawDeskMap);
   paintSheet();
   // Drawn again when the lettering's typeface has come, if it comes. Nothing waits for it but the tests' pictures.
   const link = $('fell');
@@ -257,6 +388,24 @@ function furnish() {
     for (let n = 0; n < 2; n++) { decal(n ? 'shelves' : 'shelves-2', side, 14.7 + n * 2.8, y + 0.83, -WALL0 + 0.03, 2.8, 1.65, 'S', 0, 0.12); decal(n ? 'shelves-2' : 'shelves', side, 14.7 + n * 2.8, y + 2.48, -WALL0 + 0.03, 2.8, 1.65, 'S', 0, 0.14); }
     decal('door', side, 12.9, y + 4.3, -ARC0 + 0.13, 0.82, 1.64, 'S', 0, 0.05);       // a door in the corner pier, where there is nothing to stand on
   }
+  // What the Cartographer has left. Each is somewhere a visitor passes, and together they lead up to the desk.
+  const top = 2 * STOREY, wallN = -WALL0 + 0.03;
+  // On the post at the corner of the balustrade round the eye of the Concourse, to the right of whoever arrives, under its cap.
+  pinned('note-gone', [OCU + 0.13, 1.045, OCU + 0.13 + 0.15 + 0.012], [0, 1], 0.26, -0.03, 0.02);
+  pinned('note-ago', [2.05, STOREY + 1.52, wallN], [0, 1], 0.36, -0.05, 0.02);                    // beside the arch that the broken bridge leaves by
+  pinned('note-up', [ARC0 - 0.03, top + 1.6, -2.7], [-1, 0], 0.4, 0.04, 0.02);                   // on the pier beside the arch that a long flight comes up to, facing whoever climbs it
+  pinned('note-view', [-1.78, top + 1.6, wallN], [0, 1], 0.36, 0.06, 0.02);                      // beside the window in the stacks
+  pinned('note-borrowed', [5.85, top + 1.5, -WALL1 + 0.17], [0, 1], 0.36, -0.07, 0.02);          // on the shelves next to the desk
+  // About the desk: two on the wall above it, and on its slope the map and the erratum.
+  pinned('note-back', [DESK.x0 + 0.33, top + 1.74, wallN], [0, 1], 0.36, 0.05, 0.02);
+  pinned('note-survey', [DESK.x1 - 0.3, top + 1.7, wallN], [0, 1], 0.36, -0.04, 0.02);
+  {
+    const run = DESK.front + 0.04 - DESK.ledge, rise = DESK.high - DESK.low, long = Math.hypot(run, rise), up = [0, rise / long, -run / long];      // up the slope, away from whoever stands at the desk
+    const on = (x, along) => [x, top + DESK.low + rise * along + 0.006 * run / long, DESK.front + 0.04 - run * along + 0.006 * rise / long];      // a point on the slope, lifted a hair off it
+    panel('desk-map', on(DESK.x0 + 0.5, 0.52), [1, 0, 0], up, 0.92, 0.92 * 280 / 640, 0.02);
+    panel('note-erratum', on(DESK.x1 - 0.2, 0.5), [1, 0, 0], up, 0.3, 0.21, -0.09);
+  }
+
   // Every copy of the home tower near enough to be read, and the towers next to it, have them.
   const cells = [];
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -2; k <= 2; k++) if ((i === 0 && j === 0) || (Math.abs(k) <= 1 && Q.out > 0)) cells.push(i * PITCH, k * TOWER_H, j * PITCH);

@@ -147,6 +147,7 @@ npm run test:page        # the page as published, by keyboard, mouse and touch, 
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the pictures in the portals: there when their files come, and the place all right when they do not
 npm run test:sound       # every sound is made without falling over, and the chant sings the notes it should
+npm run test:papers      # what the Cartographer's papers say on a given day and the day after
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 ```
@@ -310,8 +311,10 @@ uses what an earlier one defines.
   draws it many times over.
 - `src/50-furnish.js` the plaques, maps, shelves, doors and windows
   (drawings made on a canvas as the page opens, and every word that is
-  written on them), the colour spilt in front of each portal, and the
-  armillary sphere.
+  written on them), the Cartographer's papers (the notes he has
+  pinned about the tower and the map on his desk, three of which are
+  different every day), the colour spilt in front of each portal, and
+  the armillary sphere. The desk itself is in `src/40-scene.js`.
 - `src/60-portal.js` the portals: where each leads, which arch it is
   in, what is seen through it, and when a visitor is in one. Its top
   says how to add a destination.
@@ -449,6 +452,24 @@ their own). Read the whole of the one they choose before starting.
   somebody else's drawing, there to be looked at. A PDF there is the
   same: the score the chant's notes were read from is one.
   `.gitignore` keeps them out; do not add one by name.
+- **Three of the Cartographer's papers are drawn from the date**
+  (`papersFor` in `src/50-furnish.js`): the map on his desk, the
+  erratum and the survey. A picture of the desk taken tomorrow is not
+  the picture taken today. For a picture or a test that must not
+  change, give the day: `"cfg":{"day":20805}` in the spec, as
+  `test/papers.json` does. To see another day in a browser, put
+  `#day=` and the number of days since 1 January 1970 after the
+  address and reload; `__dbg.papers()` says what today's are.
+- **The lists of what the papers say are counted on.** The erratum is
+  chosen by the day's number over the length of `ERRATA`, and the
+  survey likewise, so a line added or taken out changes what every
+  later day shows. That is harmless, but `test/papers.json` names two
+  days' lines and must be changed with them.
+- **The sheet of drawings is one picture, 2048 by 2560**, and every
+  drawing has its own rectangle of it (`sheetSlot`). Two that overlap
+  draw over each other and nothing says so: look at where the others
+  are before adding one. The lowest fifth is the Cartographer's
+  papers, and is nearly full.
 - The chant's phrase is chosen by the clock (`chantWhen` in
   `src/70-sound.js`), so a visitor may wait up to two minutes for
   it. To hear it at once, and in order, put `#chant=start` after the

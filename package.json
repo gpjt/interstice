@@ -12,9 +12,10 @@
     "test:walk": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs walk.json",
     "test:pictures": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs door.json && node node_modules/wwwad-core/test/tools/shot.cjs door-without.json",
     "test:sound": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs sound.json",
+    "test:papers": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs papers.json",
     "test:presence": "node build.mjs && node node_modules/wwwad-walk/test/tools/presence.cjs",
     "test:portal": "node build.mjs && node node_modules/wwwad-walk/test/tools/portal.cjs",
-    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:sound && npm run test:presence && npm run test:portal",
+    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:sound && npm run test:papers && npm run test:presence && npm run test:portal",
     "shot": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs"
   },
   "dependencies": {

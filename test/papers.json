@@ -1,0 +1,9 @@
+{"w":900,"h":600,"cfg":{"manual":true,"server":null,"day":20805},"eval":[
+{"js":"['the papers on a day that is given: how far the map has got, the erratum and its number, the survey', __dbg.papers()]","expect":["the papers on a day that is given: how far the map has got, the erratum and its number, the survey",{"day":20805,"map":9,"number":"Nº 4,317","erratum":"for ‘infinite’ read ‘large’. (Reverted.)","survey":"the north gallery. Found: where it was."}]},
+{"js":"['the day after: the map one thing further on, the next erratum with the next number, the next survey', __dbg.papers(20806)]","expect":["the day after: the map one thing further on, the next erratum with the next number, the next survey",{"day":20806,"map":10,"number":"Nº 4,318","erratum":"for ‘the end of the bridge’ read ‘the bridge, so far’.","survey":"the stairs. Found: one more than yesterday, or one fewer."}]},
+{"js":"['and two days after that the map is a clean sheet again', __dbg.papers(20808).map]","expect":["and two days after that the map is a clean sheet again",0]}
+],"shots":[
+{"out":"shots/desk.jpg","ui":0,"pos":[2.45,15.7,-17.55],"look":[2.45,15.2,-18.7]},
+{"out":"shots/desk_far.jpg","walk":[-1.5,-15.2],"yaw":-35},
+{"out":"shots/note_arriving.jpg","place":0}
+]}

@@ -95,6 +95,43 @@ walls and in the piers where there is nothing to stand on, some of them
 on their sides or upside down. Flights of steps whose undersides are
 also flights of steps.
 
+**What the Cartographer has left.** He is not here, and the place
+says so. In the stacks, against the north wall beside the window, is
+the desk he stands at: a sloping top, a drawer, a shelf of books
+under it, an inkwell with a quill in it and a candle burnt down on
+the ledge, a basket of rolled maps beside it. On the slope is a map
+he is drawing, with his pen lying where the line stops and his
+spectacles on the sheet. It is a plan of the tower. Being in the
+tower, the desk is in every copy of it.
+
+About the tower are slips of paper in his hand, signed "C.", each
+somewhere a visitor passes, and together they lead up to the desk: one
+pinned under the cap of the post at the corner of the balustrade round
+the eye of the Concourse, to the right of whoever arrives ("Gone to
+the stacks. Do not wait."); one beside the arch that the broken bridge leaves by ("Back
+five minutes ago."); one on the pier that faces whoever climbs the
+long flight to the east; one by the window in the stacks; one on the
+shelves next to the desk; and over the desk, "Back in five minutes."
+
+Three things there are different every day, and the same for
+everybody who comes that day (the day is Greenwich's, and turns at
+its midnight). The map has one thing more on it each day for eleven
+days, the last of them himself, marked "Self (one of)", and on the
+twelfth is a clean sheet with "Begun again." on it. An erratum on the
+desk has a number one higher than yesterday's, and one of twenty
+corrections. A slip over the desk says what was surveyed today and
+what was found, one of nineteen. A visitor who stays past midnight
+has yesterday's until they reload. `#day=` and a number after the
+address shows another day (`src/50-furnish.js` says how the days are
+numbered).
+
+The owner asked for this (December 2026) as a way of making the place
+worth coming back to and worth climbing, and of having the
+Cartographer's absurdity without the Cartographer. The first slip was
+at first a folded card stood on the rail; the owner found that it
+looked oddly balanced there and had it pinned to the post. The words
+are a first draft: he is to go over them when he has seen them in place.
+
 **Sound.** Mostly silence. The visitor makes no footsteps: a robe
 moves as they walk, and that is all. Now and then someone else walks,
 far off, where nobody is; a pen on paper; a page turned; the building
@@ -295,8 +332,13 @@ bring avatars of their own; that has to be made in the shared code
 first.
 
 What it does not do: a bot has a position and a heading and nothing
-else, so he cannot sit, or stand on the underside of a staircase. A
-writing desk for him to stand at has not been built.
+else, so he cannot sit, or stand on the underside of a staircase.
+
+His writing desk is built, in the stacks, with his notes about the
+tower ("What the Cartographer has left", above). None of that knows
+whether there is a bot: it is furniture and paper. A bot that wants
+to stand at the desk can be told where it is; the desk is not told
+about the bot.
 
 ## What has and has not been checked
 
@@ -431,6 +473,14 @@ writing desk for him to stand at has not been built.
 - **Seen steeply from one side, a portal's picture is met again in a
   mirror** at its edge, since the picture is flat and has no more to
   show. It replaced streaks, which were worse.
+- **The Cartographer's papers are flat.** The map, the erratum and
+  the spectacles on the desk are one drawing laid on the slope, and
+  the slips on the walls have no thickness. From very close and from
+  the side that shows.
+- **The desk and what is on it have been seen in pictures only**, on
+  a desktop's size and a phone's. Nobody has yet walked up to it on a
+  real phone to see whether the smallest writing (the erratum, and
+  the long slip by the stairs) can be read there.
 - The five portals are on the north, east and south walls of the
   lowest storey. The west wall and the two galleries above have none
   yet. Nothing depends on which arch a portal is in.
