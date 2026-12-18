@@ -417,8 +417,13 @@ their own). Read the whole of the one they choose before starting.
   meant (`under`) for anything put near the north or south edge of
   the Concourse.
 - A picture at the top of the repository is the owner's mood board:
-  somebody else's drawing, there to be looked at. `.gitignore` keeps
-  them out; do not add one by name.
+  somebody else's drawing, there to be looked at. A PDF there is the
+  same: the score the chant's notes were read from is one.
+  `.gitignore` keeps them out; do not add one by name.
+- The chant's phrase is chosen by the clock (`chantWhen` in
+  `src/70-sound.js`), so a visitor may wait up to two minutes for
+  it. To hear it at once, and in order, put `#chant=start` after the
+  address.
 - A sign's words are drawn on a canvas, not put in the page as text,
   and they are this site's own. If a visitor's name or anything from
   the server is ever written on one, clean it first as for any other

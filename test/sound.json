@@ -1,4 +1,48 @@
-{"timeout":60000,"cfg":{"manual":true,"server":null,"sound":{"u":0.8,"still":true}},"shots":[],"eval":[
-{"js":"['every sound is made once and nothing falls over', __dbg.soundCheck()]","expect":["every sound is made once and nothing falls over","running, 5 portals, 4 voices"]},
-{"js":"__dbg.chantHeard().then((notes) => ['the two sides of the choir sing the opening of Flow, my tears (measured from what sounds)', notes.join(' ')])","expect":["the two sides of the choir sing the opening of Flow, my tears (measured from what sounds)","A G F E C B A G#"]}
-]}
+{
+"timeout": 120000,
+"cfg": {
+"manual": true,
+"server": null,
+"sound": {
+"u": 0.8,
+"still": true
+}
+},
+"shots": [],
+"eval": [
+{
+"js": "['every sound is made once, a phrase of the chant with what is under it among them, and nothing falls over', __dbg.soundCheck()]",
+"expect": [
+"every sound is made once, a phrase of the chant with what is under it among them, and nothing falls over",
+"running, 5 portals, 4 voices"
+]
+},
+{
+"js": "['the clock says which phrase: twelve of them, two minutes each, so the thirteenth two minutes is the second phrase again', [0, 119, 120, 120 * 12 + 125.5, 1797552000].map((t) => { const w = __dbg.chantWhen(t); return w.phrase + ' at ' + w.into; }).join(', ')]",
+"expect": [
+"the clock says which phrase: twelve of them, two minutes each, so the thirteenth two minutes is the second phrase again",
+"0 at 0, 0 at 119, 1 at 0, 1 at 5.5, 0 at 0"
+]
+},
+{
+"js": "__dbg.chantHeard().then((lines) => ['every phrase of Flow, my tears, as sung (measured from what sounds)', lines])",
+"expect": [
+"every phrase of Flow, my tears, as sung (measured from what sounds)",
+[
+"1: A G F E C B A G#",
+"2: A E E G G F D E",
+"3: B C A B G# A C B A G#",
+"4: C B A A G# F# G# A",
+"5: C B A G C B A B C G",
+"6: A G# A F E",
+"7: D F F A A C",
+"8: G B C D D F G A C B C B A G# A G#",
+"9: G# A B C B A A G# A",
+"10: C B C A G#",
+"11: E B D A C B A G#",
+"12: C B A A G# F# G# A"
+]
+]
+}
+]
+}

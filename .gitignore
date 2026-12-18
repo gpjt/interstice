@@ -7,8 +7,9 @@ shots/
 .env
 *.env
 
-# the owner's mood board: other people's pictures, kept at the top for reference and not for committing
+# the owner's mood board and other reference: other people's pictures and scores, kept at the top for reference and not for committing
 /*.jpg
 /*.jpeg
 /*.png
 /*.webp
+/*.pdf

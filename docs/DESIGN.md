@@ -101,11 +101,21 @@ far off, where nobody is; a pen on paper; a page turned; the building
 settling; and close to a portal a little of what is on its other
 side.
 
-And a chant, far away, which comes for a minute and is gone for one
-or two. It is the opening of John Dowland's "Flow, my tears" (1600),
-very slowly: four notes falling by step, A G F E, answered a third
-higher, C B A G sharp, by the two sides of a choir over a held A and
-E. It is loudest out over the well and faint in the galleries, and is
+And a chant, far away, which comes for half a minute or a minute and
+is gone for a minute or more. It is John Dowland's "Flow, my tears"
+(1600), very slowly and one phrase at a time: a phrase, sung by one
+side of a choir with the song's lowest part under it; then everybody
+comes to rest on two notes a fifth apart; then silence. There are
+twelve phrases, split as the owner gave them, and each strain is
+sung once (the song has each twice, to different words).
+
+Which phrase is sung is told by the clock: every two minutes begins
+the next, so everybody in the place hears the same phrase at the same
+moment, and the song comes round every twenty-four minutes. Somebody
+who arrives while a phrase is being sung hears nothing of it and
+waits for the next, which is at most two minutes.
+
+It is loudest out over the well and faint in the galleries, and is
 meant to be hardly noticed. Its pitch follows the visitor's height,
 one octave to a turn of the tower, and every voice sounds in four
 octaves at once, fading out above and below: so climbing carries the
@@ -113,9 +123,12 @@ chant up and it is never any higher, as the stairs are.
 
 All of it is made by the page from noise and a few tones: nothing is
 downloaded. It starts at the visitor's first key or touch, and the
-Sound button turns it off. `#chant=loud`, `#chant=still` and
-`#chant=off` after the address are for trying the chant
-(`src/70-sound.js` says what each does).
+Sound button turns it off. Switches after the address are for trying
+the chant: `#chant=start` sings the song from its beginning, a phrase
+every ten seconds or so, whatever the clock says; `#chant=plain`
+leaves out the part under the tune; and `#chant=loud`,
+`#chant=still` and `#chant=off` (`src/70-sound.js` says what each
+does). They go together with commas, and need a reload.
 
 ## Places
 
@@ -322,7 +335,18 @@ writing desk for him to stand at has not been built.
     dB under a desktop's, as its chant is. With that he found
     every level good, on the deployed site (18 December 2026). So
     the sound as it stands has been heard and approved on a desktop
-    and a phone, each through its speaker and through headphones. The rest is measured in
+    and a phone, each through its speaker and through headphones.
+    That was with the chant as it first was: the song's opening,
+    twice over, above a held A and E. The whole song, a phrase at a
+    time, came after, and he has not heard it in the place yet. What
+    he has heard is its tune, on a page made for the purpose that
+    played the voice part plainly, in his twelve phrases: "notes and
+    lengths are correct as far as I can tell". Nobody has checked the
+    part under the tune, which the agent read from the same score
+    and thinned to the notes the harmony turns on, nor the note each
+    phrase comes to rest on, which the agent chose. Measured, the
+    chant is no louder than it was (about -45 dB over the well at a
+    desktop's mix). The rest is measured in
     the tests' browser: the choir sings the notes it should (a test), and the
     parts stand in this relation, as loudness at the output: close to
     the loudest portal about -44 dB; walking, the robe alone, about
@@ -412,7 +436,11 @@ Choices that someone might otherwise undo by accident.
   the robe alone (the distant walker's steps stay), and asked for a chant "very
   background", swelling up the well, with "Flow, my tears" as its
   tune and recognisable as that (18 December 2026). It comes and
-  goes, so there is still silence. Tying its pitch to height was the
+  goes, so there is still silence. He then found the opening alone
+  "too repetitive" and asked for the whole song, a phrase at a time
+  with the long silences between, and liked the agent's suggestion
+  that the clock choose the phrase so that everybody hears the same
+  one. The score it was read from is not in the repository. Tying its pitch to height was the
   agent's suggestion; `#chant=still` is how to hear it without.
 - **The sideways repeat is not walkable**, because the server would
   refuse the jump. If `wwwad-core` ever lets a place declare itself
