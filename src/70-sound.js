@@ -1,10 +1,12 @@
 // ===========================================================================
 // Sound. Most of the time there is nothing, which is the point.
 //
-// What the visitor makes: no footsteps. A robe moves as they walk, and the
-// building gives each tread back some time afterwards, low and from nowhere in
-// particular. (The first cut had footsteps, made of noise. They sounded like
-// taps, and came five to the second: the owner called them comical.)
+// What the visitor makes: no footsteps. A robe moves as they walk, and that is
+// all. (The first cut had footsteps, made of noise. They sounded like taps, and
+// came five to the second: the owner called them comical. The second had each
+// tread given back by the building, low and late, and nothing of it direct.
+// Nobody could tell what that was, and he had it out: "it's not clear what
+// they are, and I don't think they add anything".)
 //
 // What the building makes: now and then someone else walking, far off, where
 // nobody is; a pen on paper; a page turned; the building settling; and, close
@@ -117,7 +119,8 @@ function rustle(at, from, to, len, loud, into, q = 1.2) {
   src.start(at, Math.random() * 1.5, len + 0.05);
 }
 // A tread: the weight of a foot coming down, with no tap to it. It goes only to what is far off (sound.far), so that
-// nothing of it is heard but what the building gives back.
+// nothing of it is heard but what the building gives back. It is somebody else's, a long way away: the visitor's own
+// feet make no sound.
 function tread(at, loud) {
   const ctx = sound.ctx, pitch = 0.85 + 0.3 * Math.random();
   rustle(at, 420 * pitch, 160, 0.11, loud * 0.5, [sound.far], 0.8);
@@ -229,14 +232,14 @@ function soundFrame(evenIfSilent) {
   const ctx = sound.ctx;
   if (!ctx || !sound.on || (ctx.state !== 'running' && !evenIfSilent)) return;
   const now = ctx.currentTime, speed = Math.hypot(P.vx, P.vz);
-  // The visitor's own movement. How far they have come since the last tread says when the next one falls: a longer
-  // stride at a run, so that hurrying is two and a half to the second and not ten. (The walking library's `bob` is the
-  // nod of the head, several to a stride: the first cut took it for the stride.)
+  // The visitor's own movement: the robe, and no footfall. How far they have come says where they are in their stride,
+  // which is longer at a run, so that hurrying is two and a half to the second and not ten. (The walking library's `bob`
+  // is the nod of the head, several to a stride: the first cut took it for the stride.)
   const here = [P.x, P.z], moved = sound.at ? Math.min(Math.hypot(here[0] - sound.at[0], here[1] - sound.at[1]), 1) : 0;
   sound.at = here; sound.since += moved;
   const stride = 0.75 + 0.25 * speed;
-  if (speed < 0.3) sound.since = stride * 0.5;                                 // standing: the next tread is half a stride off
-  else if (sound.since > stride) { sound.since = 0; tread(now, MIX.tread * (0.26 + 0.02 * Math.min(speed, 5.6))); }
+  if (speed < 0.3) sound.since = stride * 0.5;                                 // standing: half way through a stride, which is where the robe swings widest
+  else if (sound.since > stride) sound.since = 0;
   // The robe: louder the faster they go, and it swings with the stride.
   const swing = 0.6 + 0.4 * Math.sin(PI * clamp(sound.since / stride, 0, 1));
   sound.cloth.gain.setTargetAtTime(CLOTH_LOUD * MIX.robe * ease(0.3, 2.7, speed) * (0.7 + 0.3 * Math.min(speed / 5.6, 1)) * swing, now, 0.07);

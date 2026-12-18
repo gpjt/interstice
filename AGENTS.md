@@ -287,7 +287,7 @@ uses what an earlier one defines.
   in, what is seen through it, and when a visitor is in one. Its top
   says how to add a destination.
 - `src/70-sound.js` the sound, all of it made in the page: the robe,
-  the treads the building gives back, the chant. You cannot hear it,
+  a walker far off, the chant. You cannot hear it,
   and must say so. `__dbg.soundListen` measures how loud a part of it
   is and what pitch is strongest in it, which is how its levels were
   set; the owner's ears are the only test of whether it is any good.

@@ -96,9 +96,8 @@ on their sides or upside down. Flights of steps whose undersides are
 also flights of steps.
 
 **Sound.** Mostly silence. The visitor makes no footsteps: a robe
-moves as they walk, and the building gives each tread back a moment
-later, low and from nowhere. Now and then someone else walks, far
-off, where nobody is; a pen on paper; a page turned; the building
+moves as they walk, and that is all. Now and then someone else walks,
+far off, where nobody is; a pen on paper; a page turned; the building
 settling; and close to a portal a little of what is on its other
 side.
 
@@ -309,13 +308,17 @@ writing desk for him to stand at has not been built.
     each had a tone under it falling from 85 Hz to 48, which no small
     speaker gives and headphones give in full. That tone is now
     higher (140 Hz to 80) and a third as strong, on every device; he
-    has not heard it yet. He also noticed for the first time that the
-    treads echo, which is the building giving them back and is meant:
-    whether he likes it is not settled. The rest is measured in
+    has not heard it yet. Then, having listened on a desktop
+    with headphones, he had the visitor's own treads out altogether:
+    "it's not clear what they are, and I don't think they add
+    anything". The distant walker he likes and it stays. So movement
+    is the robe alone, which he has heard on a desktop through
+    speakers and through headphones and found good; on a phone, not
+    yet. The rest is measured in
     the tests' browser: the choir sings the notes it should (a test), and the
     parts stand in this relation, as loudness at the output: close to
-    the loudest portal about -44 dB; walking, robe and treads
-    together, about -42; the chant out over the well about -48 and in
+    the loudest portal about -44 dB; walking, the robe alone, about
+    -46; the chant out over the well about -48 and in
     a gallery about -60. (Those were before the two devices were
     given mixes of their own, and are a phone's but for its robe.) Whether that is a robe, a building and a
     choir, or hiss, thumps and an organ, only ears can say.
@@ -396,8 +399,9 @@ Choices that someone might otherwise undo by accident.
   any case.
 - **No footsteps, and a chant.** The brief asked for footsteps and
   "probably no continuous background music". The first cut's
-  footsteps did not work, and the owner chose a robe and the
-  building's answer in their place, and asked for a chant "very
+  footsteps did not work. The owner chose a robe and the building's
+  answer to each tread in their place, and then, having heard it,
+  the robe alone (the distant walker's steps stay), and asked for a chant "very
   background", swelling up the well, with "Flow, my tears" as its
   tune and recognisable as that (18 December 2026). It comes and
   goes, so there is still silence. Tying its pitch to height was the
