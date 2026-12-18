@@ -11,10 +11,10 @@
 "shots": [],
 "eval": [
 {
-"js": "['every sound is made once, a phrase of the chant with what is under it among them, and nothing falls over', __dbg.soundCheck()]",
+"js": "['every sound is made once, a phrase of the chant with what is under it and a bubble among them, and nothing falls over', __dbg.soundCheck()]",
 "expect": [
-"every sound is made once, a phrase of the chant with what is under it among them, and nothing falls over",
-"running, 5 portals, 4 voices"
+"every sound is made once, a phrase of the chant with what is under it and a bubble among them, and nothing falls over",
+"running, 4 portals with a sound of their own, 4 voices"
 ]
 },
 {

@@ -99,7 +99,10 @@ also flights of steps.
 moves as they walk, and that is all. Now and then someone else walks,
 far off, where nobody is; a pen on paper; a page turned; the building
 settling; and close to a portal a little of what is on its other
-side.
+side: rain at Amagasa Street's, the sea coming in at the Palazzo's,
+wind at Hainmoor's, and at Nerathis's deep water and bubbles rising.
+Tallowwick's is silent for now: the owner means it to have music,
+which he will bring from that site when it has some.
 
 And a chant, far away, which comes for half a minute or a minute and
 is gone for a minute or more. It is John Dowland's "Flow, my tears"
@@ -240,13 +243,18 @@ and for two of them something other than `"place":0`:
 |---|---|
 | `palazzo.jpg`, `amagasa.jpg`, `tallowwick.jpg` | `"place":0,"pitch":0`: where a visitor arrives |
 | `hainmoor.jpg` | `"walk":[0,24],"yaw":0,"pitch":0`, nearer the stones than the arrival point, and with the log on the black screen hidden first (`"eval":["document.getElementById(\"boot\").style.display=\"none\""]`) |
-| `nerathis.jpg` | `"at":[0,6,30],"yaw":0` |
+| `nerathis.jpg` | `"at":[0,6,30],"yaw":0`, with the log hidden as for Hainmoor. It was first taken without, and had that site's start-up log written across its top corner, still fading: the owner saw it in the portal. Retaken 18 December 2026 |
 
 Amagasa Street's and Nerathis's picture hooks take no `fov`. In the
 copies, one line was added to each to take it
 (`if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); }`
 before the frame is drawn). Nothing remakes a picture when its site
-changes. Together they are 550 kB.
+changes. Together they are 540 kB.
+
+A site's start-up log fades out over its first moments, and the
+picture tool draws its frame before that is over. Hide the log before
+taking a picture of any site that has one, and look at the whole
+picture afterwards, corners included, at its full size.
 
 ## The Cartographer
 
@@ -346,7 +354,23 @@ writing desk for him to stand at has not been built.
     and thinned to the notes the harmony turns on, nor the note each
     phrase comes to rest on, which the agent chose. Measured, the
     chant is no louder than it was (about -45 dB over the well at a
-    desktop's mix). The rest is measured in
+    desktop's mix).
+    At the portals he could hear the rain at Amagasa Street's, the
+    Palazzo's "very faint", Hainmoor's perhaps, and nothing at
+    Nerathis's. Measured, the four were 10 to 20 dB under the rain.
+    They were set to be about as loud as it at their fullest, and
+    Nerathis's higher in pitch, 240 Hz for 140. He heard that: the
+    Palazzo's "just right", Hainmoor's wanting a little more, and
+    Nerathis's heard in headphones and still not through speakers.
+    So Hainmoor's is up 2.5 dB and Nerathis's 3, bubbles rise at
+    Nerathis's in a pitch a small speaker can give (250 to 800 Hz),
+    and Tallowwick's sound is taken out at his wish. He has not
+    heard those yet. Measured in the doorway over a whole swell, at
+    their fullest: the rain -42 dB and steady, the Palazzo's -43,
+    Hainmoor's -40.5, Nerathis's -42, and two bubbles together
+    about -42. (A swell takes up to fourteen seconds. The agent
+    first measured over four, and gave him figures a decibel or two
+    low for Hainmoor's.) The rest is measured in
     the tests' browser: the choir sings the notes it should (a test), and the
     parts stand in this relation, as loudness at the output: close to
     the loudest portal about -44 dB; walking, the robe alone, about

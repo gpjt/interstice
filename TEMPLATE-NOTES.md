@@ -126,6 +126,22 @@ in seven files (`AGENTS.md`, `README.md`, three in `docs/`, two in
 - Or a check that fails while the template's own name, or the name of
   a file that `static/` no longer holds, is still in the repository.
 
+### A picture of another site had its start-up log across it
+
+The pictures in this site's portals were taken from the other sites
+with the picture tool. One site's start-up log (the lines shown while
+the place is made) was still fading out when its frame was drawn, and
+the picture went into the portal with pale text across its top
+corner. I had hidden the log for one site, where it was plain on a
+black screen, and not for this one, where it was faint over the
+scene; I looked at the picture small and missed it. The owner found
+it on the deployed site.
+
+*Suggestion:* let the picture tool hide the log (and whatever else is
+laid over the scene) whenever `"ui":0` is asked, or say in the
+template's notes on pictures that a frame can be drawn before the log
+has gone, with the line that hides it.
+
 ## 2. Things that were misleading
 
 ### `look` in a picture is a point, not a direction

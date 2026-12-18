@@ -85,15 +85,24 @@ function startSound() {
   sound.noise = ctx.createBuffer(1, rate * 2, rate);
   { const d = sound.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1; }
   // What each portal lets through: a band of noise, shaped to suggest its world, silent until the visitor is near (portalSounds).
-  const voice = { palazzo: [520, 0.7, 0.22, 0.5], amagasa: [5200, 0.6, 0, 1], hainmoor: [320, 1.6, 0.11, 0.9], nerathis: [140, 2.2, 0.07, 1.1], tallowwick: [1500, 2.5, 0.9, 0.35] };      // band, sharpness, how fast it swells and falls, how loud
+  // The owner could hear the rain at Amagasa Street's and little or nothing at the others (18 December 2026): measured,
+  // theirs were 10 to 20 dB under it. Each is now set so that it is about as loud at its fullest as the rain is. The
+  // sea over Nerathis was at 140 Hz, which few speakers give and no ear hears well, and is now at 240.
+  // He then found the Palazzo's "just right", wanted Hainmoor's and Nerathis's a little more (as loud as the rain at
+  // their fullest), and could still hear nothing of Nerathis's through speakers: so bubbles rise there as well (gloop).
+  // A portal with no line here is silent. Tallowwick's is, by his wish: it is to have music, which he will bring from
+  // that site when it has some.
+  const voice = { palazzo: [520, 0.7, 0.22, 1.26], amagasa: [5200, 0.6, 0, 1], hainmoor: [320, 1.6, 0.11, 3.8], nerathis: [240, 2.2, 0.07, 3.67] };      // band, sharpness, how fast it swells and falls, how loud
   for (const view of portalViews) {
-    const [freq, q, swell, loud] = voice[view.portal.key] || [800, 1, 0.2, 0.5];
+    if (!voice[view.portal.key]) continue;
+    const [freq, q, swell, loud] = voice[view.portal.key];
     const src = ctx.createBufferSource(); src.buffer = sound.noise; src.loop = true; src.playbackRate.value = 0.6 + 0.5 * r();
     const band = ctx.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = freq; band.Q.value = q;
     const breath = ctx.createGain(); breath.gain.value = 0.6; const gain = ctx.createGain(); gain.gain.value = 0;
     if (swell) { const lfo = ctx.createOscillator(); lfo.frequency.value = swell; const depth = ctx.createGain(); depth.gain.value = 0.4; lfo.connect(depth); depth.connect(breath.gain); lfo.start(); }
+    const into = ctx.createGain(); into.connect(gain);                        // for anything else that comes through it: it fades with distance as the rest does
     src.connect(band); band.connect(breath); breath.connect(gain); gain.connect(sound.out); gain.connect(sound.hall); src.start();
-    sound.portals.push({ view, gain, loud });
+    sound.portals.push({ view, gain, loud, into, bubbles: view.portal.key === 'nerathis', next: 0 });
   }
   // The robe: noise through two bands, a hiss of cloth and the weight of it, silent until the visitor moves (soundFrame).
   // A phone's own speaker is loudest just where the hiss is, and has little below it: the owner found the robe right on
@@ -113,6 +122,16 @@ function startSound() {
   if (!sound.opt.off) raiseChoir();
   const now = ctx.currentTime;
   sound.next = { steps: now + 25 + 30 * Math.random(), pen: now + 8 + 10 * Math.random(), page: now + 30 + 20 * Math.random(), creak: now + 40 + 40 * Math.random(), chant: now + (sound.opt.start ? 2 : 0) };
+}
+
+// A bubble coming up through water: a short tone that rises as it goes, which is what a bubble does. They are pitched
+// where a small speaker can give them, since the sea's own sound at Nerathis's portal is too low for one.
+const GLOOP = 0.2;
+function gloop(at, into) {
+  const ctx = sound.ctx, osc = ctx.createOscillator(), env = ctx.createGain(), from = 250 + 170 * Math.random(), len = 0.13 + 0.07 * Math.random();
+  osc.frequency.setValueAtTime(from, at); osc.frequency.exponentialRampToValueAtTime(from * (1.7 + 0.4 * Math.random()), at + len * 0.7);
+  env.gain.setValueAtTime(0, at); env.gain.linearRampToValueAtTime(GLOOP, at + 0.012); env.gain.exponentialRampToValueAtTime(0.0005, at + len);
+  osc.connect(env); env.connect(into); osc.start(at); osc.stop(at + len + 0.02);
 }
 
 // A burst of the noise through a filter: from, to: the band it sweeps; len: seconds; loud; where it goes.
@@ -308,6 +327,11 @@ function soundFrame(evenIfSilent) {
   for (const p of sound.portals) {
     const d = Math.hypot(P.x - p.view.at.x, P.z - p.view.at.z), near = Math.abs(P.gy - p.view.at.y) < 1 ? clamp(1 - (d - 1) / 6.5, 0, 1) : 0;
     p.gain.gain.setTargetAtTime(0.05 * p.loud * near * near, now, 0.25);
+    if (p.bubbles && near > 0.03 && now > p.next) {        // one, two or three together, and then a while with none
+      let t = now + 0.05;
+      for (let i = 0, n = 1 + Math.floor(Math.random() * 3); i < n; i++) { gloop(t, p.into); t += 0.16 + 0.2 * Math.random(); }
+      p.next = t + 1.2 + 3.5 * Math.random();
+    }
   }
   // And what happens by itself.
   if (now > sound.next.steps) {                            // someone walking, a long way off, where nobody is
