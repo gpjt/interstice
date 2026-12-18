@@ -57,7 +57,14 @@ function makeBuilder(detail) {
     if (finished) throw new Error('a face was added to a builder whose mesh has already been made');
     let P = [p0, p1, p2, p3].map(turned), ink = (o.ink || [1, 1, 1, 1]).slice(), uv = o.uv, nn = o.normals && o.normals.map(turned);
     const ax = P[1][0] - P[0][0], ay = P[1][1] - P[0][1], az = P[1][2] - P[0][2], bx = P[3][0] - P[0][0], by = P[3][1] - P[0][1], bz = P[3][2] - P[0][2];
-    let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+    let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+    // A face that comes to a point (the pole of a turned shape) may have its first two corners in one place, and then
+    // those two edges say nothing of which way it looks. Ask the opposite corner, or it is left facing inwards and not drawn.
+    if (Math.hypot(nx, ny, nz) < 1e-9) {
+      const cx = P[3][0] - P[2][0], cy = P[3][1] - P[2][1], cz = P[3][2] - P[2][2], dx = P[1][0] - P[2][0], dy = P[1][1] - P[2][1], dz = P[1][2] - P[2][2];
+      nx = cy * dz - cz * dy; ny = cz * dx - cx * dz; nz = cx * dy - cy * dx;
+    }
+    const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
     if (o.face) {
       const f = turned(o.face);
       if (nx * f[0] + ny * f[1] + nz * f[2] < 0) {
