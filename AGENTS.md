@@ -16,6 +16,15 @@ This file is for any coding agent. If the owner gives you a rule for
 this project, or you learn something the next agent will need, add it
 here.
 
+`TEMPLATE-NOTES.md` is something else: feedback for whoever keeps the
+template this site began as, and not instructions for this site. If
+you find something in the template's part of this site (the guides,
+the tests, the shared tools) that is wrong, misleading or missing, add
+it there as you meet it, in that file's form, leaving out what is true
+only of the owner's own machines. After a deployment, or any other
+whole piece of work that added to it, tell the owner what is new in it
+and ask them to share it with the template's owner.
+
 ## What you may change freely, and what you may not
 
 - **Yours to change:** everything in `src/`, `static/`, `place.json`,
