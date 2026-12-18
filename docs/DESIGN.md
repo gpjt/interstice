@@ -293,13 +293,21 @@ writing desk for him to stand at has not been built.
     speaker, the chant was fine and the robe too loud: such a speaker
     is loudest where the hiss of cloth is. So on a phone the hiss is
     now lower and about a third as much (`PHONE`, in `startSound`);
-    he has not yet heard that. Nobody has said whether the treads can
-    be heard. The rest is measured in
+    he has not yet heard that. With the two set to play the same
+    video equally loud, the phone was otherwise right (chant, and the
+    treads, pen, page and creaks, all heard), and the desktop had the
+    chant "a bit quiet" and those others "essentially inaudible". So
+    the desktop now has the chant about 3 dB up, the treads 8 and the
+    rest 10 (`MIX`, in `src/70-sound.js`). He then asked for the
+    chant 2 dB higher again on a desktop and the robe 8 dB lower
+    again on a phone, which is how they stand. With that the
+    desktop is "just right"; the phone's robe he has not yet heard. The rest is measured in
     the tests' browser: the choir sings the notes it should (a test), and the
     parts stand in this relation, as loudness at the output: close to
     the loudest portal about -44 dB; walking, robe and treads
     together, about -42; the chant out over the well about -48 and in
-    a gallery about -60. Whether that is a robe, a building and a
+    a gallery about -60. (Those were before the two devices were
+    given mixes of their own, and are a phone's but for its robe.) Whether that is a robe, a building and a
     choir, or hiss, thumps and an organ, only ears can say.
   - **How fast it is.** The tests' browser draws in software. At a
     desktop's settings the arrival view is about 395,000 triangles in

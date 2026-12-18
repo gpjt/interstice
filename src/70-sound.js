@@ -31,6 +31,14 @@ const sound = { on: true, ctx: null, out: null, hall: null, far: null, portals: 
   // u: the length of the chant's shortest beat, in seconds. A test may ask for it quicker.
   sound.opt = Object.assign({ loud: asked.includes('loud'), still: asked.includes('still'), off: asked.includes('off'), u: 1.5 }, (TEST && typeof TEST.sound === 'object' && TEST.sound) || {});
 }
+// How loud each kind of sound is, for the kind of device. The numbers for a phone are the ones the owner found right on
+// a phone, through its own speaker; a desktop's are those raised by what he found wanting on a desktop, with the two
+// set to play the same video equally loud (18 December 2026): the chant "a bit quiet", the treads and the building's
+// own sounds "essentially inaudible", the robe "just right". A small speaker is loud in the middle and above, where
+// all of these but the robe are thin: hence one mix does not do for both.
+// He then asked for the chant 2 dB higher again on a desktop, and the robe 8 dB lower on a phone (on top of having less
+// hiss there: see the robe, in startSound).
+const MIX = PHONE ? { chant: 1, tread: 1, fx: 1, robe: 0.4 } : { chant: 1.76, tread: 2.5, fx: 3, robe: 1 };
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 try { sound.on = localStorage.getItem('interstice-sound') !== 'off'; } catch (err) { /* a browser that keeps nothing: sound stays on */ }
 
@@ -208,7 +216,7 @@ function chantFrame(now) {
     }
   }
   const d = Math.max(Math.abs(P.x), Math.abs(P.z)), well = 1 - 0.55 * ease(10.5, 15, d) - 0.2 * ease(19.5, 21.5, d);      // out over the well; in a gallery; out on a balcony
-  sound.chant.gain.setTargetAtTime(CHANT_LOUD * well * (sound.opt.loud ? 3.5 : 1), now, 0.4);
+  sound.chant.gain.setTargetAtTime(CHANT_LOUD * MIX.chant * well * (sound.opt.loud ? 3.5 : 1), now, 0.4);
   if (now > sound.next.chant) sound.next.chant = chantEpisode(now + 0.1) + (sound.opt.loud ? 6 : 45 + 70 * Math.random());
 }
 const CHANT_LOUD = 0.07, CLOTH_LOUD = 0.025;
@@ -225,10 +233,10 @@ function soundFrame(evenIfSilent) {
   sound.at = here; sound.since += moved;
   const stride = 0.75 + 0.25 * speed;
   if (speed < 0.3) sound.since = stride * 0.5;                                 // standing: the next tread is half a stride off
-  else if (sound.since > stride) { sound.since = 0; tread(now, 0.26 + 0.02 * Math.min(speed, 5.6)); }
+  else if (sound.since > stride) { sound.since = 0; tread(now, MIX.tread * (0.26 + 0.02 * Math.min(speed, 5.6))); }
   // The robe: louder the faster they go, and it swings with the stride.
   const swing = 0.6 + 0.4 * Math.sin(PI * clamp(sound.since / stride, 0, 1));
-  sound.cloth.gain.setTargetAtTime(CLOTH_LOUD * ease(0.3, 2.7, speed) * (0.7 + 0.3 * Math.min(speed / 5.6, 1)) * swing, now, 0.07);
+  sound.cloth.gain.setTargetAtTime(CLOTH_LOUD * MIX.robe * ease(0.3, 2.7, speed) * (0.7 + 0.3 * Math.min(speed / 5.6, 1)) * swing, now, 0.07);
   sound.hiss.frequency.setTargetAtTime((PHONE ? 1500 : 2200) + (PHONE ? 110 : 180) * Math.min(speed, 5.6), now, 0.2);
   if (sound.chant) chantFrame(now);
   // What comes through the portals, by how near each is.
@@ -239,20 +247,20 @@ function soundFrame(evenIfSilent) {
   // And what happens by itself.
   if (now > sound.next.steps) {                            // someone walking, a long way off, where nobody is
     const n = 4 + Math.floor(Math.random() * 7), gap = 0.5 + 0.2 * Math.random();
-    for (let i = 0; i < n; i++) tread(now + i * gap + 0.03 * Math.random(), 0.4);
+    for (let i = 0; i < n; i++) tread(now + i * gap + 0.03 * Math.random(), 0.4 * MIX.tread);
     sound.next.steps = now + 50 + 70 * Math.random();
   }
   if (now > sound.next.pen) {                              // a pen: a few strokes, a pause, a few more
     let t = now;
-    for (let i = 0, n = 3 + Math.floor(Math.random() * 6); i < n; i++) { const len = 0.09 + 0.22 * Math.random(); rustle(t, 3800 + 2500 * Math.random(), 2600 + 2000 * Math.random(), len, 0.011, [sound.out, sound.hall], 2.5); t += len + (Math.random() < 0.25 ? 0.5 : 0.06); }
+    for (let i = 0, n = 3 + Math.floor(Math.random() * 6); i < n; i++) { const len = 0.09 + 0.22 * Math.random(); rustle(t, 3800 + 2500 * Math.random(), 2600 + 2000 * Math.random(), len, 0.011 * MIX.fx, [sound.out, sound.hall], 2.5); t += len + (Math.random() < 0.25 ? 0.5 : 0.06); }
     sound.next.pen = now + 14 + 30 * Math.random();
   }
-  if (now > sound.next.page) { rustle(now, 2600, 500, 0.42, 0.03, [sound.out, sound.hall], 0.8); rustle(now + 0.4, 700, 300, 0.1, 0.03, [sound.out, sound.hall], 0.8); sound.next.page = now + 35 + 60 * Math.random(); }
+  if (now > sound.next.page) { rustle(now, 2600, 500, 0.42, 0.03 * MIX.fx, [sound.out, sound.hall], 0.8); rustle(now + 0.4, 700, 300, 0.1, 0.03 * MIX.fx, [sound.out, sound.hall], 0.8); sound.next.page = now + 35 + 60 * Math.random(); }
   if (now > sound.next.creak) {                            // the building, settling
     const osc = ctx.createOscillator(), band = ctx.createBiquadFilter(), gain = ctx.createGain(), len = 1.2 + Math.random();
     osc.type = 'sawtooth'; osc.frequency.setValueAtTime(62 + 30 * Math.random(), now); osc.frequency.linearRampToValueAtTime(80 + 40 * Math.random(), now + len);
     band.type = 'bandpass'; band.frequency.value = 420 + 300 * Math.random(); band.Q.value = 9;
-    gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(0.05, now + len * 0.4); gain.gain.linearRampToValueAtTime(0, now + len);
+    gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(0.05 * MIX.fx, now + len * 0.4); gain.gain.linearRampToValueAtTime(0, now + len);
     osc.connect(band); band.connect(gain); gain.connect(sound.far); osc.start(now); osc.stop(now + len + 0.1);
     sound.next.creak = now + 60 + 90 * Math.random();
   }
