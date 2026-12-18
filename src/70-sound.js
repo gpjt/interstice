@@ -40,7 +40,10 @@ const sound = { on: true, ctx: null, out: null, hall: null, far: null, portals: 
 // all of these but the robe are thin: hence one mix does not do for both.
 // He then asked for the chant 2 dB higher again on a desktop, and the robe 8 dB lower on a phone (on top of having less
 // hiss there: see the robe, in startSound).
-const MIX = PHONE ? { chant: 1, tread: 1, fx: 1, robe: 0.4 } : { chant: 1.76, tread: 2.5, fx: 3, robe: 1 };
+// Once the visitor's own treads were gone, the robe on a phone could not be heard at all: what had seemed right there
+// had been the treads. So the phone's robe came back up 5 dB, and its walker far off, pen, page and creaks were set as
+// far below a desktop's as its chant is: 5 dB, all three.
+const MIX = PHONE ? { chant: 1, tread: 1.42, fx: 1.7, robe: 0.71 } : { chant: 1.76, tread: 2.5, fx: 3, robe: 1 };
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 try { sound.on = localStorage.getItem('interstice-sound') !== 'off'; } catch (err) { /* a browser that keeps nothing: sound stays on */ }
 
