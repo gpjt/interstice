@@ -9,7 +9,8 @@ all of it is optional.
 - **Written by:** the coding agent that did the work (Claude Code),
   on 18 December 2026, from the record of the session. Nobody kept
   notes as the work went, so the early part is reconstructed: see the
-  first item.
+  first item. What came after that day's deployment (the sound, and
+  the portal picture) was added as it was met.
 - **What was built:** the Interstice, a hub that links other sites. It
   kept the template's page, tests, build and deploy files, and
   `wwwad-walk` unchanged. It replaced the scene, the shape builders
@@ -141,6 +142,54 @@ it on the deployed site.
 laid over the scene) whenever `"ui":0` is asked, or say in the
 template's notes on pictures that a frame can be drawn before the log
 has gone, with the line that hides it.
+
+### Sound was mixed on one device and wrong on the others
+
+The template has no sound and says nothing about adding any, beyond
+keeping sound files beside the page. This site makes all of its
+sound in the page. I cannot hear, so every level was a guess checked
+by the owner, and it took about ten rounds:
+
+- Levels he found right on a desktop were wrong on a phone's
+  speaker, and the other way about. A small speaker is loud in the
+  middle and gives almost nothing low, so a hiss was too loud there
+  and a low rumble was not there at all. The two now have a mix
+  each.
+- Headphones showed what no speaker had: a low tone under one sound
+  that he had never heard, and then heard as a boom.
+- Two sounds played together were taken for one. He approved a mix,
+  one of the two was removed, and the other turned out to have been
+  inaudible all along.
+- Sounds I had added were so quiet that he thought they had not been
+  written yet.
+
+*Suggestions,* for a paragraph on sound in the template's
+`AGENTS.md`:
+
+- Say that the agent cannot hear it and must say so, and that the
+  owner's ears are the only test of whether it is any good.
+- Before calling any sound done, ask the owner to listen on a
+  phone's own speaker, on a desktop, and through headphones, and to
+  say what they hear of each sound by name, the ones they cannot
+  hear included.
+- Change one sound at a time, and show the owner the change as a
+  table of before and after. That is what ended the rounds here.
+- Say that a browser plays nothing before the visitor's first key or
+  touch, and that under test there should be no sound unless the
+  test asks.
+
+### Footsteps were timed by the nod of the head
+
+`wwwad-walk` keeps a number, `P.bob`, that drives the small rise and
+fall of the view as the visitor walks. I took it for a count of
+strides and played a footstep each time it passed a whole number. It
+passes about two to the metre, so walking gave five steps a second
+and running ten. The owner called the result comical. Nothing
+documents `P.bob`; I had read its name and not the line that uses it.
+
+*Suggestion:* a line on `P.bob` in `wwwad-walk`'s notes (what it is,
+and that it is not a stride), or a count of metres walked that a site
+can use for anything that should keep time with the feet.
 
 ## 2. Things that were misleading
 
@@ -286,8 +335,25 @@ room ran into them.
   moves along the ground. Sideways it cannot be done: the server
   would refuse the jump. And a visitor's name sits over one copy of
   their figure, not over the copy the reader can see.
-- **Nothing checks sound.** The tools can show that the sound code
-  runs. Nobody has heard it, and the notes cannot say more than that.
+- **Nothing in the tools measures sound, though it can be done.** The
+  tests' browser runs sound: an audio context there is "running", and
+  an analyser put on any part of the sound gives how loud it is and
+  what pitch is strongest in it. That was enough to set levels
+  between the owner's listenings, to compare one sound with another
+  in decibels, and to test that a tune sings the notes written down
+  for it (`soundListen` and `chantHeard` in this repository's
+  `src/70-sound.js`, and `test/sound.json`). It says nothing about
+  whether a sound is any good. Two things to know: with
+  `manual: true` the page's frame loop does not run, so a spec that
+  measures sound has to call the page's frame itself on a timer; and
+  a measurement shorter than a sound's slowest swell gives the wrong
+  peak, which I did once. A hook like `soundListen` in the shared
+  code would save each site writing its own.
+- **Nothing gives sites a common clock.** This site sings one phrase
+  of a song every two minutes and wants everybody to hear the same
+  one, so it takes the phrase from the visitor's own clock. That is
+  as good as their clocks. If the server sent its time, things that
+  happen for everybody at once could be exact.
 
 ## 6. What worked, and should be kept
 
