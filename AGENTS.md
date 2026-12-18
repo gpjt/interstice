@@ -150,14 +150,16 @@ facing `yaw` degrees (0 north, 90 west, 180 south, 270 east); `pos` and
 same tool runs expressions in the page: see the top of
 `node_modules/wwwad-core/test/tools/shot.cjs`.
 
-**`walk` puts the visitor on the upper gallery unless told otherwise**,
-since that is the highest floor at most spots. For the lower storey
+**`walk` puts the visitor on the top gallery unless told otherwise**
+(or on a long flight of steps, where one passes overhead), since that
+is the highest floor there. For the middle storey give `"under":7.4`,
+and for the lowest storey
 (the Concourse, the bridges, the portals) give `"under":0.4`; the same
 goes for `__dbg.walk` in a route (its fourth argument) and for a place
 in `PLACES` (its sixth value).
 
 The pictures above are drawn with as many copies of the tower as a
-desktop draws. `"cfg":{"q":{"whole":1,"up":6,"out":1,"fog":120}}` in
+desktop draws. `"cfg":{"q":{"whole":12,"up":4,"out":1,"fog":120}}` in
 the spec draws what a phone draws (`Q` in `src/00-setup.js` says what
 the numbers are); the tests ask for fewer still, to be quick.
 
@@ -352,6 +354,22 @@ their own). Read the whole of the one they choose before starting.
   and below as well. Something solid that is in the tower once, and
   not in every copy, would be met by visitors who cannot see it. The
   place's `bounds` in `place.json` cover one period and a little.
+- **The tower repeats every three storeys** (`STOREYS` in
+  `src/40-scene.js`; `TOWER_H` in `src/20-build.js` must be that many
+  storeys, and the tower refuses to be built if it is not). It is
+  three so that no portal can be seen at the same time as its copy
+  above or below, and the portals are drawn in the home tower only,
+  not in the towers round it (`buildPortals`). The owner asked for
+  both. Keep it so when adding destinations: if they outgrow one
+  period, make the period taller. `bounds` in `place.json` must cover
+  a whole period.
+- A long flight of steps crosses the well above the Concourse. A spot
+  beneath one, given no height, is on the flight. Say which floor is
+  meant (`under`) for anything put near the north or south edge of
+  the Concourse.
+- A picture at the top of the repository is the owner's mood board:
+  somebody else's drawing, there to be looked at. `.gitignore` keeps
+  them out; do not add one by name.
 - A sign's words are drawn on a canvas, not put in the page as text,
   and they are this site's own. If a visitor's name or anything from
   the server is ever written on one, clean it first as for any other

@@ -28,7 +28,7 @@
 // floors turn with it.
 // ===========================================================================
 
-const TOWER_H = 14;            // the tower repeats every so many metres up and down
+const TOWER_H = 21;            // the tower repeats every so many metres up and down: three storeys (40-scene.js)
 const PITCH = 56;              // and towers stand so far apart, north to south and east to west
 const colliders = [];          // boxes { x0, x1, z0, z1, y0, y1 }
 const floors = [];             // { x0, x1, z0, z1, y } where y is a height, or a function (x, z) => height for a slope

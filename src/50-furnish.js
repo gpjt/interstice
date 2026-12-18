@@ -232,7 +232,7 @@ function furnish() {
   const taken = new Map(PORTALS.map((p) => [p.bay.join(), p]));
   let waiting = 0;
   const r = seeded(4242);
-  for (let storey = 0; storey < 2; storey++) for (let side = 0; side < 4; side++) {
+  for (let storey = 0; storey < STOREYS; storey++) for (let side = 0; side < 4; side++) {
     const y = storey * STOREY;
     for (let bay = -2; bay <= 2; bay++) {
       const at = bay * BAY, portal = taken.get([storey, side, bay].join());
@@ -242,11 +242,13 @@ function furnish() {
         if (pick < 0.3) decal('door', side, at, y + 1.2 + 3.4 * r(), -WALL1 - 0.03, 1.15, 2.3, 'N', r() < 0.4 ? 1 + Math.floor(r() * 3) : 0);
         else if (pick < 0.75) decal('window', side, at + (r() - 0.5), y + 2.4 + 1.6 * r(), -WALL1 - 0.03, 1.3, 2.6, 'N', r() < 0.12 ? 2 : 0);
       }
-      if (bay === 0) { decal('bearing-' + (storey * 4 + side), side, 0, y + STOREY - SLAB / 2, -ARC0 + 0.03, 2.2, 0.55); continue; }      // on the edge of the floor above, over the arch on the axis
+      // On the edge of the floor above, over the arch on the axis, which way this is. The top storey has the lowest one's four again, each a
+      // quarter turn out: what is North down there is East up here.
+      if (bay === 0) { decal('bearing-' + (storey < 2 ? storey * 4 + side : (side + 1) % 4), side, 0, y + STOREY - SLAB / 2, -ARC0 + 0.03, 2.2, 0.55); continue; }
       // Over each arch of the wall, its plaque; and in each arch that is not a portal, shelves, a map, or the dark.
       decal(portal ? 'to-' + portal.key : 'waiting-' + (waiting++ % WAITING.length), side, at, y + 5.3, -WALL0 + 0.03, 2.3, 0.575, 'S', 0, 0.1);
       if (portal) continue;
-      const back = -WALL1 + 0.15, what = (storey * 3 + side * 5 + bay + 9) % 3;
+      const back = -WALL1 + 0.15, what = storey === 2 ? ((side * 3 + bay + 8) % 5 === 0 ? 1 : (side + bay + 8) % 7 === 0 ? 2 : 0) : (storey * 3 + side * 5 + bay + 9) % 3;      // the top storey is the stacks: nearly all shelves
       if (what === 0) { decal('shelves', side, at, y + 0.83, back, 2.8, 1.65, 'S', 0, 0.2); decal('shelves-2', side, at, y + 2.48, back, 2.8, 1.65, 'S', 0, 0.25); }
       else if (what === 1) decal('map-' + ((side + storey) % 2), side, at, y + 2.1, back, 2.56, 1.8, 'S', 0, 0.12);
     }
@@ -257,7 +259,7 @@ function furnish() {
   }
   // Every copy of the home tower near enough to be read, and the towers next to it, have them.
   const cells = [];
-  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -3; k <= 3; k++) if ((i === 0 && j === 0) || (Math.abs(k) <= 1 && Q.out > 0)) cells.push(i * PITCH, k * TOWER_H, j * PITCH);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -2; k <= 2; k++) if ((i === 0 && j === 0) || (Math.abs(k) <= 1 && Q.out > 0)) cells.push(i * PITCH, k * TOWER_H, j * PITCH);
   const lay = (cellList) => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('aOffset', new THREE.InstancedBufferAttribute(new Float32Array(cellList), 3)); return g; };
   const dg = lay(cells);
   dg.setAttribute('position', new THREE.Float32BufferAttribute(decals.pos, 3)); dg.setAttribute('uv', new THREE.Float32BufferAttribute(decals.uv, 2)); dg.setAttribute('aShade', new THREE.Float32BufferAttribute(decals.shade, 1)); dg.setIndex(decals.idx);

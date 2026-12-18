@@ -5,12 +5,19 @@
 // open eye (the oculus). Four bridges cross a well from the Concourse to a
 // gallery that runs right round, behind an arcade. The gallery's outer wall is
 // the point of the place: a row of arches, five to a side, and each arch is a
-// portal, or is waiting to be one. Seven metres up is a second gallery, the
-// same again. Seven metres above that is the first gallery again: not another
-// like it, the same one. The tower repeats every TOWER_H metres, and a visitor
-// who climbs that far is back where they began (90-walk.js does it).
+// portal, or is waiting to be one. Seven metres up is a second gallery, and
+// seven above that a third. Seven metres above that is the first gallery
+// again: not another like it, the same one. The tower repeats every TOWER_H
+// metres, and a visitor who climbs that far is back where they began
+// (90-walk.js does it).
 //
-// Plan of one storey (the lower; the upper has no Concourse and no bridges):
+// It repeats every three storeys so that no door can be seen twice: from any
+// floor a visitor sees the two above and the two below, and no further. The
+// owner checked that by eye (December 2026). If the destinations ever outgrow
+// one period, make the period taller (STOREYS) before putting a second portal
+// where the first can be seen.
+//
+// Plan of one storey (the lowest; the two above have no Concourse and no bridges):
 //
 //                         north (-Z)
 //     +---------------------------------------------+  z = -20  outer wall, 1 m thick:
@@ -28,12 +35,15 @@
 //     +---------------------------------------------+  z = 20
 //   x = -20                                       x = 20
 //
-// The stairs: on the east, one straight flight runs from the north gallery of
-// the upper storey of the tower below (7 m down), up across the east bridge,
-// which is its landing, and on up to the south gallery of the upper storey
-// (7 m up). On the west the same, turned half round. So from the upper
-// gallery there is always a flight going up and a flight going down, and both
-// arrive at a bridge of the Concourse: the same bridge.
+// The stairs. On the east, one straight flight runs from the north gallery of
+// the top storey of the tower below (7 m down), up across the east bridge,
+// which is its landing, and on up to the south gallery of the middle storey
+// (7 m up). On the west the same, turned half round. From the middle storey
+// to the top one there are two long flights that cross the whole well in the
+// air, over the Concourse: one from the west gallery up to the east, north of
+// the middle, and one from the east up to the west, south of it. Nothing holds
+// them up. So the way up is: bridge, middle gallery, across the well to the
+// top gallery, and up to a bridge of the Concourse: the same Concourse.
 //
 // If you move or add a place that visitors can be put at, change it in three
 // files together: PLACES in 90-walk.js, the arrivals in place.json, and the
@@ -42,6 +52,7 @@
 // ===========================================================================
 
 const STOREY = 7;              // from one gallery floor to the next
+const STOREYS = 3;             // how many of them before the tower is the same again: TOWER_H in 20-build.js is this many storeys
 const CON = 6;                 // the Concourse runs from -CON to CON
 const OCU = 2.2;               // and the eye in it from -OCU to OCU
 const ARC0 = 12.5, ARC1 = 13.3;      // the arcade between the well and the gallery: its face to the well, its face to the gallery
@@ -49,7 +60,8 @@ const WALL0 = 19, WALL1 = 20;        // the outer wall: its inner face, its oute
 const BAY = 5.2;               // from the middle of one bay to the middle of the next
 const BRIDGE = 1.5;            // half the width of a bridge
 const SLAB = 0.6;              // how thick a floor is
-const STAIR0 = 9, STAIR1 = 11.5;     // the flights lie between these, east (and, turned, west) of the middle
+const STAIR0 = 9, STAIR1 = 11.5;     // the flights from the bridges lie between these, east (and, turned, west) of the middle
+const LONG0 = 3.95, LONG1 = 6.45;    // and the long flights across the well between these, north (and, turned, south) of it: in line with the arches next to the middle ones
 const PORTAL_HALF = 1.4, PORTAL_SPRING = 3.3;      // a bay's arch: half its width, and where its curve begins above the floor
 
 // What is in each bay of the outer wall, where it is not a portal (60-portal.js says which are those).
@@ -57,9 +69,18 @@ const PORTAL_HALF = 1.4, PORTAL_SPRING = 3.3;      // a bay's arch: half its wid
 //   'bridge'  the same, onto a bridge that sets out across the chasm and stops half way: the next tower's does the same
 //   'window'  an arch through the wall with a sill, and nothing outside it
 //   'niche'   an arch that goes nowhere. Every portal is one of these with a world put in it.
-// A bay is named by [storey (0 lower, 1 upper), side (0 north, 1 east, 2 south, 3 west), bay (-2 to 2)].
+// A bay is named by [storey (0 lowest, 1 middle, 2 top), side (0 north, 1 east, 2 south, 3 west), bay (-2 to 2)].
 // Along the north wall the bays run west to east; turn the tower to see how they run on the others (quarter, in 20-build.js).
-const bayKind = (storey, side, bay) => (bay !== 0 ? 'niche' : storey === 0 ? 'open' : 'bridge');
+const bayKind = (storey, side, bay) => (bay !== 0 ? 'niche' : storey === 0 ? 'open' : storey === 1 ? 'bridge' : 'window');
+
+// Where a flight meets the arcade, the arch it meets has no balustrade across the flight's width. This says which arches
+// those are, and gives the flight's two edges, measured from the middle of the side.
+function flightAt(storey, side, bay) {
+  const ns = side % 2 === 0;
+  if (ns && ((storey === 1 && bay === -2) || (storey === 2 && bay === 2))) return [STAIR0, STAIR1];       // up from a bridge to the middle storey; and up from the top storey to a bridge
+  if (!ns && ((storey === 1 && bay === 1) || (storey === 2 && bay === -1))) return [LONG0, LONG1];        // the two ends of a long flight
+  return null;
+}
 
 // Where a bay is: the middle of its arch at the wall's inner face, at floor height, and the direction into the wall.
 function bayPlace(storey, side, bay) {
@@ -67,10 +88,11 @@ function bayPlace(storey, side, bay) {
   return { x, y: storey * STOREY, z, nx, nz };
 }
 
-// One whole period of the tower, from the lower gallery's floor to just under the next lower gallery's floor.
+// One whole period of the tower, from the lowest gallery's floor to just under the next lowest gallery's floor.
 function tower(b) {
   const plainest = b.detail === 0;
-  for (let storey = 0; storey < 2; storey++) {
+  if (STOREY * STOREYS !== TOWER_H) throw new Error('TOWER_H in 20-build.js must be STOREYS storeys');
+  for (let storey = 0; storey < STOREYS; storey++) {
     const y = storey * STOREY, lower = storey === 0, top = y + STOREY - SLAB;
     for (let side = 0; side < 4; side++) {
       b.turn(side);
@@ -86,9 +108,9 @@ function tower(b) {
         if (plainest && bay !== 0) continue;             // from far off only the arch on the axis is ever looked through
         archedWall(b, at - BAY / 2, at + BAY / 2, y, top, -ARC1, -ARC0, { at, half: 2, spring: y + 4, bottom: 1, shadeNorth: 0.16, ends: plainest });
         if (plainest) continue;
-        const stairs = !lower && ns && Math.abs(bay) === 2;       // a flight arrives here
+        const stairs = flightAt(storey, side, bay);      // a flight arrives here, or leaves
         if (lower && bay === 0) continue;                // a bridge leaves here
-        if (stairs) { const s = Math.sign(bay); rail(b, at - 2 * s, -ARC0 - 0.2, s * STAIR0, -ARC0 - 0.2, y); rail(b, s * STAIR1, -ARC0 - 0.2, at + 2 * s, -ARC0 - 0.2, y); }
+        if (stairs) { const s = Math.sign(bay); rail(b, at - 2 * s, -ARC0 - 0.2, s * stairs[0], -ARC0 - 0.2, y); rail(b, s * stairs[1], -ARC0 - 0.2, at + 2 * s, -ARC0 - 0.2, y); }
         else rail(b, at - 2, -ARC0 - 0.2, at + 2, -ARC0 - 0.2, y);
       }
       b.box(-ARC1 - 0.1, -ARC0 + 0.1, y, top, -ARC1 - 0.1, -ARC0 + 0.1, { solid: true, d: 1 });       // the pier at the corner
@@ -102,7 +124,9 @@ function tower(b) {
           b.floor(at - 2.6, at + 2.6, -WALL1 - 2.6, -WALL1, y);
           rail(b, at - 2.45, -WALL1 - 2.45, at + 2.45, -WALL1 - 2.45, y, { d: 1 });
           rail(b, at - 2.45, -WALL1 - 2.45, at - 2.45, -WALL1, y, { d: 1 }); rail(b, at + 2.45, -WALL1 - 2.45, at + 2.45, -WALL1, y, { d: 1 });
-          b.box(at - 2.2, at + 2.2, y - 1.5, y - SLAB, -WALL1 - 1.5, -WALL1, { no: 'ZY', d: 1 }); b.box(at - 1.8, at + 1.8, y - 2.3, y - 1.5, -WALL1 - 0.7, -WALL1, { no: 'ZY', d: 1 });       // what it rests on
+          // What it rests on. These must stop short of the top of the arch in the storey below, and they have backs: the lower
+          // one is seen from inside, through that arch.
+          b.box(at - 2.2, at + 2.2, y - 1.4, y - SLAB, -WALL1 - 1.5, -WALL1, { no: 'Y', d: 1 }); b.box(at - 1.8, at + 1.8, y - 2.05, y - 1.4, -WALL1 - 0.7, -WALL1, { no: 'Y', d: 1 });
         } else if (kind === 'bridge') {
           // A bridge across the chasm, which was never finished or has fallen: it ends in mid air, and so does the one that comes to meet it.
           const end = -WALL1 - 5.5;
@@ -111,7 +135,7 @@ function tower(b) {
           b.floor(at - BRIDGE, at + BRIDGE, end, -WALL1, y);
           rail(b, at - BRIDGE + 0.13, end + 0.5, at - BRIDGE + 0.13, -WALL1, y, { d: 1 }); rail(b, at + BRIDGE - 0.13, end + 0.2, at + BRIDGE - 0.13, -WALL1, y, { d: 1 });
           b.box(at - BRIDGE, at - 0.5, y - SLAB, y - 0.05, end - 0.7, end, { d: 2, no: 'Z' }); b.box(at + 0.4, at + BRIDGE, y - SLAB, y - 0.25, end - 0.4, end, { d: 2, no: 'Z' });       // broken stones at its end
-          b.box(at - 1.2, at + 1.2, y - 1.6, y - SLAB, -WALL1 - 2.6, -WALL1, { no: 'ZY', d: 1 }); b.box(at - 1, at + 1, y - 2.8, y - 1.6, -WALL1 - 1.2, -WALL1, { no: 'ZY', d: 1 });
+          b.box(at - 1.2, at + 1.2, y - 1.3, y - SLAB, -WALL1 - 2.6, -WALL1, { no: 'Y', d: 1 }); b.box(at - 1, at + 1, y - 2.0, y - 1.3, -WALL1 - 1.2, -WALL1, { no: 'Y', d: 1 });       // what it rests on: as for the balcony
         } else if (kind === 'window') {
           archedWall(b, a0, a1, y, y + STOREY, -WALL1, -WALL0, { at, half: 1.3, spring: y + 3.3, sill: y + 1.0, ...indoors });
         } else if (!plainest) {
@@ -153,30 +177,37 @@ function tower(b) {
     }
   }
 
-  // The flights. East: from the east bridge up to the south, to the upper gallery; and from it down to the north, to the upper
-  // gallery of the tower below. West: the same, turned half round.
+  // The flights from the bridges. East: from the east bridge up to the south, to the middle gallery; and from it down to the
+  // north, to the top gallery of the tower below. West: the same, turned half round.
   for (const half of [0, 2]) {
     b.turn(half);
     flight(b, STAIR0, STAIR1, BRIDGE, 0, ARC0, STOREY);
     flight(b, STAIR0, STAIR1, -BRIDGE, 0, -ARC0, -STOREY);
+  }
+  // The long flights, from the middle gallery to the top one, right across the well. Turned a quarter, a flight "running north"
+  // runs east: this one leaves the west arcade and arrives at the east, north of the middle; and its twin the other way, south.
+  for (const turn of [1, 3]) {
+    b.turn(turn);
+    flight(b, -LONG1, -LONG0, ARC0, STOREY, -ARC0, 2 * STOREY);
   }
   b.turn(0);
 }
 
 // The height of what a visitor stands on at (x, z), for someone whose feet are at height y: the highest floor a step
 // up could reach. Where there is none (in the well, outside the walls) it is -Infinity, and the walking library takes
-// that as somewhere nobody can go. Asked with no height (to put someone at a place), it means the floor of the tower's
-// own period, and not the same floor again fourteen metres up.
+// that as somewhere nobody can go. Asked with no height (to put someone at a place), it means the highest floor of the
+// tower's own period, and not the same floor again a period up.
 function groundAt(x, z, y) {
   return walker.floorAt(x, z, y > 1e6 ? TOWER_H - 0.51 : y);
 }
 
 // --- the tower, many times over ------------------------------------------------------------------
-// Three meshes: the whole tower, a plainer one and the plainest. The whole one is drawn where the visitor is and for a
-// storey or two above and below; the others further up and down and to every side, as far as the paper lets anything be
-// seen. Which copies are drawn is worked out every frame from where the visitor is looking: a copy that is out of view,
-// or wholly faded, is left out.
-const lattice = [];                                        // { mesh, offsets (the attribute), cells: [[i, k, j], ...] }
+// Three meshes: the whole tower, a plainer one and the plainest. The whole one is drawn where the visitor is and for
+// Q.whole metres above and below them; the others further up and down and to every side, as far as the paper lets anything
+// be seen. Which copies are drawn, and how plainly, is worked out every frame from where the visitor is and is looking: a
+// copy that is out of view, or wholly faded, is left out.
+const lattice = [];                                        // one a mesh: { mesh, offsets (the attribute), tris, n (copies drawn this frame) }
+const latticeCells = [];                                   // every copy there could be: [i, k, j], so many towers east, periods up, towers south
 let drawnCopies = 0;
 
 function raiseTowers() {
@@ -188,17 +219,12 @@ function raiseTowers() {
     for (const f of f0) floors.push({ ...f, y: typeof f.y === 'number' ? f.y + k * TOWER_H : (x, z) => f.y(x, z) + k * TOWER_H });
     for (const c of c0) colliders.push({ ...c, y0: c.y0 + k * TOWER_H, y1: c.y1 + k * TOWER_H });
   }
-  const cells = [[], [], []];
-  for (let i = -Q.out; i <= Q.out; i++) for (let j = -Q.out; j <= Q.out; j++) for (let k = -Q.up; k <= Q.up; k++) {
-    const home = i === 0 && j === 0, near = Math.max(Math.abs(i), Math.abs(j)) <= 1;
-    const which = home && Math.abs(k) <= Q.whole ? 0 : home || (near && Math.abs(k) <= 1) ? 1 : 2;       // the home tower is looked up and down from inside, so it is never the plainest
-    cells[which].push([i, k, j]);
-  }
+  for (let i = -Q.out; i <= Q.out; i++) for (let j = -Q.out; j <= Q.out; j++) for (let k = -Q.up; k <= Q.up; k++) latticeCells.push([i, k, j]);
   made.forEach((b, n) => {
-    const geometry = b.geometry(), offsets = new THREE.InstancedBufferAttribute(new Float32Array(cells[n].length * 3), 3);
+    const geometry = b.geometry(), offsets = new THREE.InstancedBufferAttribute(new Float32Array(latticeCells.length * 3), 3);      // room for every copy: any of them may be drawn with this mesh
     offsets.setUsage(THREE.DynamicDrawUsage); geometry.setAttribute('aOffset', offsets);
     const mesh = new THREE.Mesh(geometry, inkMaterial); mesh.frustumCulled = false; mesh.renderOrder = n; scene.add(mesh);
-    lattice.push({ mesh, offsets, cells: cells[n], tris: b.tris() });
+    lattice.push({ mesh, offsets, tris: b.tris(), n: 0 });
   });
 }
 
@@ -207,13 +233,17 @@ function chooseTowers() {
   camera.updateMatrixWorld();
   latticeFrustum.setFromProjectionMatrix(latticeMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
   drawnCopies = 0;
-  for (const part of lattice) {
-    const a = part.offsets.array; let n = 0;
-    for (const [i, k, j] of part.cells) {
-      latticeSphere.center.set(i * PITCH, k * TOWER_H + 3.5, j * PITCH);
-      if (latticeSphere.center.distanceTo(camera.position) - 36 > Q.fog || !latticeFrustum.intersectsSphere(latticeSphere)) continue;
-      a[n * 3] = i * PITCH; a[n * 3 + 1] = k * TOWER_H; a[n * 3 + 2] = j * PITCH; n++;
-    }
-    part.mesh.geometry.instanceCount = n; part.mesh.visible = n > 0; part.offsets.needsUpdate = true; drawnCopies += n;
+  for (const part of lattice) part.n = 0;
+  const cy = camera.position.y;
+  for (const [i, k, j] of latticeCells) {
+    latticeSphere.center.set(i * PITCH, (k + 0.5) * TOWER_H, j * PITCH);
+    if (latticeSphere.center.distanceTo(camera.position) - 36 > Q.fog || !latticeFrustum.intersectsSphere(latticeSphere)) continue;
+    // How plainly: by how far above or below the eye this copy is. The home tower is looked up and down from inside, so it
+    // is whole wherever the visitor is near and never the plainest; the towers round it are never whole.
+    const gap = Math.max(0, k * TOWER_H - SLAB - cy, cy - (k + 1) * TOWER_H);
+    const home = i === 0 && j === 0, near = Math.max(Math.abs(i), Math.abs(j)) <= 1;
+    const part = lattice[home ? (gap < Q.whole ? 0 : 1) : near && gap < TOWER_H ? 1 : 2], a = part.offsets.array, n = part.n++;
+    a[n * 3] = i * PITCH; a[n * 3 + 1] = k * TOWER_H; a[n * 3 + 2] = j * PITCH;
   }
+  for (const part of lattice) { part.mesh.geometry.instanceCount = part.n; part.mesh.visible = part.n > 0; part.offsets.needsUpdate = true; drawnCopies += part.n; }
 }

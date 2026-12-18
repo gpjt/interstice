@@ -57,9 +57,16 @@ body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var
   --wwwad-hover: rgba(236, 224, 194, 0.12); --wwwad-fade: var(--paper); --wwwad-joy: rgba(29, 24, 18, 0.28); --wwwad-knob: rgba(236, 224, 194, 0.75); }
 .hud { position: fixed; display: none; }
 body[data-mode="walk"] .hud { display: flex; }
-#mark { top: 14px; left: 16px; font-weight: 700; font-size: 1.15rem; line-height: 1; color: var(--ink); font-family: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.35rem; pointer-events: none; }
+/* The name of the place, on a plaque: paper, a double rule, and a curl in each corner. It is drawn on paper of its own so that
+   it can be read whatever is behind it. */
+#mark { top: 12px; left: 12px; padding: 9px 22px 10px; line-height: 1; color: var(--ink); background: #f1e7cd; border: 1.5px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -5px;
+  box-shadow: 0 1px 0 rgba(29, 24, 18, 0.35), 0 3px 10px rgba(29, 24, 18, 0.22);
+  font-family: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.35rem; letter-spacing: 0.01em; pointer-events: none; }
+#mark svg { position: absolute; width: 19px; height: 19px; fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-linecap: round; background: #f1e7cd; }
+#mark .c1 { left: -1px; top: -1px; } #mark .c2 { right: -1px; top: -1px; transform: scaleX(-1); }
+#mark .c3 { left: -1px; bottom: -1px; transform: scaleY(-1); } #mark .c4 { right: -1px; bottom: -1px; transform: scale(-1, -1); }
 #tools { top: 10px; right: 12px; gap: 8px; align-items: flex-start; }
-@media (max-width: 460px) { #mark { top: 56px; } }      /* on a narrow screen the title drops below the buttons */
+@media (max-width: 460px) { #mark { top: 58px; font-size: 1.2rem; } }      /* on a narrow screen the title drops below the buttons */
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); font-weight: 600; font-size: 14px; }
 #fsBtn[aria-pressed="true"] { border-color: var(--accent); }
 #soundBtn[aria-pressed="false"] { color: var(--dim); }
@@ -78,7 +85,9 @@ body:not([data-mode="walk"]) #door { display: none; }
 /* The readout of where you stand (wwwad-core; ask for it with #position=on) goes below the portal's sign, so the two never overlap. */
 .wwwad-where { top: 104px; }
 </style>
-<div id="mark" class="hud ui">The Interstice</div>
+<div id="mark" class="hud ui">The Interstice<svg class="c1" viewBox="0 0 19 19" aria-hidden="true"><use href="#curl"/></svg><svg class="c2" viewBox="0 0 19 19" aria-hidden="true"><use href="#curl"/></svg><svg class="c3" viewBox="0 0 19 19" aria-hidden="true"><use href="#curl"/></svg><svg class="c4" viewBox="0 0 19 19" aria-hidden="true"><use href="#curl"/></svg></div>
+<!-- The curl in each corner of the plaque: a line in from each side, meeting in a spiral. Drawn once, for the top left, and turned over for the others. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="curl"><path d="M18 1.6 H9 C4.5 1.6 1.6 4.5 1.6 9 V18"/><path d="M5 12.5 C5 8 8 5 12.5 5 C15.6 5 17 7 17 9 C17 11.2 15.4 12.6 13.4 12.6 C11.6 12.6 10.4 11.4 10.4 9.9 C10.4 8.7 11.3 7.9 12.4 7.9 C13.3 7.9 13.9 8.5 13.9 9.3"/></g></defs></svg>
 <div id="tools" class="hud ui">
   <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>
   <button id="soundBtn" class="chip" type="button" aria-pressed="true">Sound on</button>

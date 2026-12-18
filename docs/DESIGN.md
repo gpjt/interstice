@@ -41,27 +41,38 @@ side. In its middle is the Concourse, a platform round an open eye in
 which an armillary sphere turns on nothing. Four bridges cross a well
 to a gallery that runs right round behind an arcade. The gallery's
 outer wall is a row of arches, five to a side, and each arch is a
-portal or is waiting to be one. Seven metres up is a second gallery
-like the first.
+portal or is waiting to be one. Seven metres up is a second gallery,
+whose way out is a bridge that stops half way across the chasm, and
+seven above that a third, the stacks, nearly all shelves, with a
+window where the others have a way out.
 
 Seven metres above that is the first gallery again. It is not another
-like it: it is the same one. The tower repeats every fourteen metres,
-upward and downward, for as far as can be seen, and other towers, the
-same tower, stand fifty-six metres away in every direction across a
-chasm. There is no sky and no ceiling: distance fades into bare paper.
+like it: it is the same one. The tower repeats every twenty-one
+metres, upward and downward, for as far as can be seen, and other
+towers, the same tower, stand fifty-six metres away in every direction
+across a chasm. There is no sky and no ceiling: distance fades into
+bare paper.
 
-**The repeat is real, going up and down.** Two long flights of steps
-cross the east and the west bridges. A visitor who climbs from a bridge
-to the upper gallery, walks round it and climbs again, arrives at the
-bridge they left, from the other side. "Go upstairs until you find
-yourself downstairs" is a true direction here. Sideways the repeat is
-only seen: the bridges that set out across the chasm from the upper
-gallery stop half way, and so do the ones that come to meet them.
+**The repeat is real, going up and down.** A flight of steps climbs
+from the east bridge to the middle gallery, and another from the west.
+From the middle gallery two long flights cross the whole well in the
+air, held up by nothing, to the top gallery. From the top gallery a
+flight climbs to a bridge of the Concourse: the one the visitor set
+out from. "Go upstairs until you find yourself downstairs" is a true
+direction here. Sideways the repeat is only seen: the bridges that set
+out across the chasm stop half way, and so do the ones that come to
+meet them.
+
+**No door is seen twice.** The tower repeats every three storeys
+because from any floor a visitor can see two floors up and two down
+and no further, so a portal and its copy are never in view together.
+The owner checked that by eye (December 2026). The other towers have
+no portals in them at all: their arches are blind.
 
 **Everyone is in every tower.** Because the tower repeats, so does
-whoever is in it. A visitor who looks up the well, or across the chasm
-from a balcony, sees a figure standing exactly where they stand: it is
-themselves. Other visitors are drawn in the copies too.
+whoever is in it. A visitor who looks across the chasm from a balcony,
+or far enough up the well, sees a figure standing exactly where they
+stand: it is themselves. Other visitors are drawn in the copies too.
 
 **The look.** Ink on yellowed paper, and nothing else. Tone is laid
 down as hatching, never as grey, and the hatching is a hand's and not
@@ -96,29 +107,31 @@ the visitor's first key or touch, and the Sound button turns it off.
 | Name | Where | In the menu |
 |---|---|---|
 | Concourse | the mouth of the south bridge, looking north across the Concourse | yes; where visitors start |
-| Upper gallery | the west side of the upper gallery, looking across the well | yes |
+| Upper gallery | the west side of the middle gallery, looking across the well | yes |
 | Belvedere | the balcony outside the north wall, over the chasm | yes |
-| Broken bridge | on the bridge that sets out north from the upper gallery | yes |
+| Broken bridge | on the bridge that sets out north from the middle gallery | yes |
 | Palazzo door, Amagasa door, Hainmoor door, Nerathis door, Tallowwick door | just inside each portal, back to it | no: each is where that site's portal to here should put people |
 
 ## Destinations
 
 | Portal | Leads to | Asks that site for | Bay |
 |---|---|---|---|
-| Palazzo Lariano | `https://palazzo.gpjt.dev/` | `terrace` | lower storey, north wall, left of the axis |
-| Amagasa Street | `https://amagasa.gpjt.dev/` | `the-street` | lower storey, north wall, right of the axis |
-| Hainmoor | `https://hainmoor.gpjt.dev/` | `the-moor` | lower storey, east wall, left |
-| Nerathis | `https://nerathis.gpjt.dev/` | `the-round` | lower storey, east wall, right |
-| Tallowwick | `https://tallowwick.gpjt.dev/` | `market-lane` | lower storey, south wall, left |
+| Palazzo Lariano | `https://palazzo.gpjt.dev/` | `terrace` | lowest storey, north wall, left of the axis |
+| Amagasa Street | `https://amagasa.gpjt.dev/` | `the-street` | lowest storey, north wall, right of the axis |
+| Hainmoor | `https://hainmoor.gpjt.dev/` | `the-moor` | lowest storey, east wall, left |
+| Nerathis | `https://nerathis.gpjt.dev/` | `the-round` | lowest storey, east wall, right |
+| Tallowwick | `https://tallowwick.gpjt.dev/` | `market-lane` | lowest storey, south wall, left |
 
 Each asks for the other site's own default arrival point, by name.
 **None of those five sites has a portal back to here yet.** When one
 is added there, it should ask this site for the matching "door" place
 above (`palazzo-door` and so on).
 
-There are thirty-two bays that can hold a portal (four to a side on
-each of two storeys; the fifth, on the axis, is the way out to a
-balcony or a bridge). Five are used. **To add a destination**, see the
+There are forty-eight bays that can hold a portal (four to a side on
+each of three storeys; the fifth, on the axis, is a balcony, a bridge
+or a window). Five are used. If there are ever more destinations than
+bays, make the period taller (`STOREYS` in `src/40-scene.js`, and
+`TOWER_H`), and not by putting a portal where its copy can be seen. **To add a destination**, see the
 top of `src/60-portal.js`: one line there, a place by it in three
 files, and a picture.
 
@@ -227,7 +240,7 @@ writing desk for him to stand at has not been built.
   software): `npm run check`, `test:page`, `test:walk`, `test:pictures`,
   `test:presence` and `test:portal` all passed, each run by itself,
   after the last change to what is solid. All five portals are in
-  `test:portal`. The twenty-seven walking routes were recorded once, and
+  `test:portal`. The thirty-nine walking routes were recorded once, and
   each result was compared with a figure worked out beforehand from the
   plan (the figure is in each route's name).
 - **Looked at in pictures**: the arrival view at a desktop size and at
@@ -240,8 +253,9 @@ writing desk for him to stand at has not been built.
     browser and reports that it is playing; nobody has listened to it.
     Loudness, and whether the footsteps are convincing, are untried.
   - **How fast it is.** The tests' browser draws in software. At a
-    desktop's settings the arrival view is about 440,000 triangles in
-    12 draws; at a phone's, about 215,000. Whether a real phone keeps
+    desktop's settings the arrival view is about 395,000 triangles in
+    12 draws; at a phone's, about 230,000. The hatching also costs more
+    for each pixel than the ruled lines of the first cut did. Whether a real phone keeps
     up is not known. `Q` in `src/00-setup.js` is where to turn it down.
   - **Whether the climb is seamless to the eye** on a real machine:
     it rests on the copies being identical, which the code makes them,
@@ -256,12 +270,17 @@ writing desk for him to stand at has not been built.
 - **A name is over one copy of a figure only**: the one in the
   visitor's own period. Someone standing just above the seam, seen from
   just below it, is drawn close by (as their copy) with their name
-  fourteen metres away.
-- **Far copies are plainer**, and a visitor who has just climbed
-  through the seam can, in principle, see a copy three periods off
-  change detail. It is far enough to be faint; it has not been seen.
+  twenty-one metres away.
+- **Copies further above and below are plainer**, by how far they
+  are from the visitor's eye (`Q.whole`, in metres). A copy changes as
+  the visitor climbs toward it. It is some way off when it does, and
+  the change has not been seen in pictures; nobody has watched for it
+  in motion.
+- **Seen steeply from one side, a portal's picture is met again in a
+  mirror** at its edge, since the picture is flat and has no more to
+  show. It replaced streaks, which were worse.
 - The five portals are on the north, east and south walls of the
-  lower storey. The west wall and the whole upper gallery have none
+  lowest storey. The west wall and the two galleries above have none
   yet. Nothing depends on which arch a portal is in.
 - The outer faces of the far towers have no doors or windows (the
   nearer ones do): they are too small to see at that distance.

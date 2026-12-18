@@ -27,12 +27,12 @@ const lerp = (a, b, t) => a + (b - a) * t;
 // --- how much to draw ----------------------------------------------------------
 // The tower is drawn many times over: a few whole copies above and below the visitor, and plainer ones further off and
 // to every side, out to where the paper swallows them. A phone draws fewer. A test can ask for fewer still (TEST.q).
-//   whole   copies of the tower, above and below, drawn with everything in them (each way)
-//   up      how many storeys of the home tower are drawn above and below in all (each way)
+//   whole   how far above and below the visitor, in metres, the home tower is drawn with everything in it
+//   up      how many copies of the tower are drawn above and below (each way)
 //   out     how many towers are drawn to each side
 //   fog     the distance at which ink has faded quite into the paper
 const PHONE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
-const Q = Object.assign(PHONE ? { whole: 1, up: 6, out: 1, fog: 120, dpr: 1.5 } : { whole: 2, up: 9, out: 2, fog: 150, dpr: 2 }, (TEST && TEST.q) || {});
+const Q = Object.assign(PHONE ? { whole: 12, up: 4, out: 1, fog: 120, dpr: 1.5 } : { whole: 20, up: 6, out: 2, fog: 150, dpr: 2 }, (TEST && TEST.q) || {});
 
 // --- renderer, scene, camera ----------------------------------------------------
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });

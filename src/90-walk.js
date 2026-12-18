@@ -9,7 +9,7 @@
 // --- places -------------------------------------------------------------------------
 // Where a visitor can be put: by the Places menu, by a link from another site, and when they first arrive (the first one).
 // Each is: name, x, z, heading in degrees (0 = north, 90 = west, 180 = south, 270 = east), how far they look up, and, for a
-// place on the upper storey, a height just above its floor (without it they would be put on whatever is highest there).
+// place that is not on the top storey, a height just above its floor (without it they would be put on whatever is highest there).
 // place.json must list the same spots under the same names: the server lets a visitor jump only to those.
 const PLACES = [
   ['Concourse', 0, 7.5, 0, 0],                             // at the mouth of the south bridge, looking across the Concourse to the north gallery

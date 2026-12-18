@@ -11,7 +11,7 @@
 // test/site.cjs, which is where people coming from there arrive; and a picture
 // in static/pictures (docs/DESIGN.md says how they are made). Nothing else in
 // the scene changes: every niche is a portal waiting to happen. There are
-// thirty-two.
+// forty-eight.
 //
 // What is seen through a portal is the one thing here in colour. It is a
 // picture of the place it leads to, a file beside the page, shown as if it
@@ -57,7 +57,14 @@ void main() {
   float dist = length(ray);
   // Where the line of sight meets a plane uDepth behind the arch: that part of the picture is what is seen.
   vec2 at = vAt + vec2(dot(ray, uAcross), ray.y) / max(dot(ray, uInto), 0.05) * uDepth;
-  vec2 uv = clamp(vec2(at.x / uView.x + 0.5, (at.y - 1.68) / uView.y + 0.5), 0.004, 0.996);
+  // Seen steeply, the line of sight leaves the picture, and its edge would be drawn out into streaks. Upward and downward the
+  // outer part of the picture gives way instead: the further out the line of sight goes, the less it moves across the picture,
+  // and it never reaches the edge. Sideways there is more of the world to be seen, so the picture is met again, turned over,
+  // as in a mirror set at its edge: more street beside the street.
+  vec2 q = vec2(at.x / uView.x + 0.5, (at.y - 1.68) / uView.y * 2.0);
+  float up = max(abs(q.y) - 0.55, 0.0);
+  q.y = sign(q.y) * (min(abs(q.y), 0.55) + 0.44 * tanh(up / 0.44));
+  vec2 uv = vec2(1.0 - abs(1.0 - mod(q.x, 2.0)), q.y * 0.5 + 0.5);
   vec3 seen = texture2D(uMap, uv).rgb;
   float wave = 0.5 + 0.5 * sin(uTime * 1.3 + vAt.y * 1.7 + sin(vAt.x * 2.3 + uTime * 0.7));
   vec3 colour = mix(mix(uA, uB, wave), seen, uCame);
@@ -70,9 +77,12 @@ void main() {
 }`;
 
 function buildPortals() {
-  // Every copy of the tower has the same portals in it, so each is drawn in all of them: far off, a column of small coloured lights.
+  // The portals are drawn in the home tower and in its copies above and below, which a visitor climbs into, and in no other
+  // tower: there the same arches are blind. A portal seen across the chasm would be a door that nobody could reach, and the
+  // same door as the one behind them. (The owner asked for them to be hidden, December 2026.) The tower repeats only every
+  // three storeys so that the copies above and below are out of sight of each other.
   const cells = [];
-  for (let i = -Q.out; i <= Q.out; i++) for (let j = -Q.out; j <= Q.out; j++) for (let k = -Q.up; k <= Q.up; k++) cells.push(i * PITCH, k * TOWER_H, j * PITCH);
+  for (let k = -Q.up; k <= Q.up; k++) cells.push(0, k * TOWER_H, 0);
   for (const portal of PORTALS) {
     const at = bayPlace(...portal.bay), back = 0.86;       // the picture goes just in front of the back of the recess
     const [ax, az] = [-at.nz, at.nx];                      // across the arch, left to right as the visitor faces it

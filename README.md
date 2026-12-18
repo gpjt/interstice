@@ -107,7 +107,7 @@ after the address: `http://localhost:8780/#position=on`.
 ## Portals
 
 There are five: to the Palazzo Lariano, Amagasa Street, Hainmoor,
-Nerathis and Tallowwick. A portal is only a link. Thirty-two arches in
+Nerathis and Tallowwick. A portal is only a link. Forty-eight arches in
 the tower can hold one, and the rest wear plaques saying "Reserved" or
 "Not yet".
 
