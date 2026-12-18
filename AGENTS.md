@@ -467,6 +467,16 @@ their own). Read the whole of the one they choose before starting.
   same rule wherever else it shows.
 - Two boxes of different colours that meet edge to edge can show a
   hairline of sky between them. Let one lap a little into the other.
+- **A line is not drawn between two faces that are one surface.**
+  Where two flat faces square to the axes lie in the same plane, look
+  the same way, have the same shade, style and hatching, and meet
+  edge to edge, the builder leaves that stretch of edge without its
+  outline (`finish` in `src/20-build.js`, whose comment says the
+  rest). So a floor may be laid in as many pieces as is convenient.
+  To have a line where two such faces meet, make them differ: a
+  different shade, or a step of a centimetre. The thin broken lines
+  on a floor are the paving's own joints, drawn by the shader, and
+  are meant.
 - A static file's name must be right to the letter, capitals included.
   `Sign.PNG` is not `sign.png` on the machines sites are served from,
   whatever the machine it was made on says. A file or folder whose

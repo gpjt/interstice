@@ -230,7 +230,7 @@ function raiseTowers() {
     const geometry = b.geometry(), offsets = new THREE.InstancedBufferAttribute(new Float32Array(latticeCells.length * 3), 3);      // room for every copy: any of them may be drawn with this mesh
     offsets.setUsage(THREE.DynamicDrawUsage); geometry.setAttribute('aOffset', offsets);
     const mesh = new THREE.Mesh(geometry, inkMaterial); mesh.frustumCulled = false; mesh.renderOrder = n; scene.add(mesh);
-    lattice.push({ mesh, offsets, tris: b.tris(), n: 0 });
+    lattice.push({ mesh, offsets, tris: b.tris(), cut: b.cut, n: 0 });
   });
 }
 

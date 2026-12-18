@@ -181,7 +181,15 @@ files, and a picture.
   that they are the same every time. Patches grow with the spacing, a
   few at a time. Outlines come from numbers each
   corner of a face carries: how far it is from each edge that should be
-  inked.
+  inked. An edge is not inked where the surface only carries on: where
+  two faces lie in one plane, are the same kind of surface and meet
+  edge to edge, they are one floor or one wall built in two pieces,
+  and there is no line between them. The builder finds those when the
+  mesh is made (`finish`, in `src/20-build.js`). The owner asked for
+  it on seeing a heavy bar across the floor at each end of a bridge
+  (December 2026), and for every other line to stay. Where something
+  else comes to the join from in front, a floor to a wall, the line
+  stays, since that is a corner.
 - **One mesh is the tower** (`src/20-build.js`, `src/40-scene.js`).
   Nothing is a three.js box: every face is written out corner by
   corner. The tower is described once and built three times, at three

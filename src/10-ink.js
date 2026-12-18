@@ -26,6 +26,8 @@
 //             face's inked edges (aEdge: the builder in 20-build.js works it
 //             out). Near an edge, ink. A round thing (a column) has no edges
 //             where it turns away, so it is inked where it faces sideways.
+//             An edge along which a face carries on into another in the
+//             same plane is not inked: the builder sees to that (finish).
 //   The hand. A small picture of random numbers, fixed to the surface like
 //             the hatching, makes the lines wander, thicken and thin.
 //
