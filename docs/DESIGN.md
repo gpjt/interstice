@@ -319,8 +319,10 @@ writing desk for him to stand at has not been built.
     treads in it, and he had taken them for the robe. So the phone's
     robe is up 5 dB (now 3 dB under a desktop's, and its hiss 12
     under), and its distant walker, pen, page and creaks are up to 5
-    dB under a desktop's, as its chant is. He has not heard that
-    yet. The rest is measured in
+    dB under a desktop's, as its chant is. With that he found
+    every level good, on the deployed site (18 December 2026). So
+    the sound as it stands has been heard and approved on a desktop
+    and a phone, each through its speaker and through headphones. The rest is measured in
     the tests' browser: the choir sings the notes it should (a test), and the
     parts stand in this relation, as loudness at the output: close to
     the loudest portal about -44 dB; walking, the robe alone, about
