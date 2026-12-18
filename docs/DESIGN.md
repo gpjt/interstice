@@ -289,9 +289,12 @@ writing desk for him to stand at has not been built.
     the chant on a desktop (18 December 2026): it "sounds more like
     an organ than voices, but that's no bad thing", it "works pretty
     well" at its ordinary loudness, and the rising pitch was "a bit
-    odd the first time" and then liked. He did not notice the robe or
-    the treads, which may mean they are too quiet: not yet settled.
-    Nobody has heard any of it on a phone. The rest is measured in
+    odd the first time" and then liked. The robe he found right on a desktop. On a phone, through its own
+    speaker, the chant was fine and the robe too loud: such a speaker
+    is loudest where the hiss of cloth is. So on a phone the hiss is
+    now lower and about a third as much (`PHONE`, in `startSound`);
+    he has not yet heard that. Nobody has said whether the treads can
+    be heard. The rest is measured in
     the tests' browser: the choir sings the notes it should (a test), and the
     parts stand in this relation, as loudness at the output: close to
     the loudest portal about -44 dB; walking, robe and treads

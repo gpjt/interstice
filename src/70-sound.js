@@ -80,13 +80,17 @@ function startSound() {
     sound.portals.push({ view, gain, loud });
   }
   // The robe: noise through two bands, a hiss of cloth and the weight of it, silent until the visitor moves (soundFrame).
+  // A phone's own speaker is loudest just where the hiss is, and has little below it: the owner found the robe right on
+  // a desktop and too loud on a phone. So on a phone the hiss is lower in pitch and much less of it is let through.
+  // (With headphones on a phone it is then quieter than on a desktop, which is the better way to be wrong.)
   {
     const src = ctx.createBufferSource(); src.buffer = sound.noise; src.loop = true;
     const hiss = ctx.createBiquadFilter(); hiss.type = 'bandpass'; hiss.frequency.value = 2400; hiss.Q.value = 0.7;
     const body = ctx.createBiquadFilter(); body.type = 'bandpass'; body.frequency.value = 650; body.Q.value = 0.9;
     const weight = ctx.createGain(); weight.gain.value = 0.5; const away = ctx.createGain(); away.gain.value = 0.5;
     sound.cloth = ctx.createGain(); sound.cloth.gain.value = 0; sound.hiss = hiss;
-    src.connect(hiss); hiss.connect(sound.cloth); src.connect(body); body.connect(weight); weight.connect(sound.cloth);
+    const thin = ctx.createGain(); thin.gain.value = PHONE ? 0.35 : 1;
+    src.connect(hiss); hiss.connect(thin); thin.connect(sound.cloth); src.connect(body); body.connect(weight); weight.connect(sound.cloth);
     sound.cloth.connect(sound.out); sound.cloth.connect(away); away.connect(sound.hall); src.start();
   }
   if (!sound.opt.off) raiseChoir();
@@ -225,7 +229,7 @@ function soundFrame(evenIfSilent) {
   // The robe: louder the faster they go, and it swings with the stride.
   const swing = 0.6 + 0.4 * Math.sin(PI * clamp(sound.since / stride, 0, 1));
   sound.cloth.gain.setTargetAtTime(CLOTH_LOUD * ease(0.3, 2.7, speed) * (0.7 + 0.3 * Math.min(speed / 5.6, 1)) * swing, now, 0.07);
-  sound.hiss.frequency.setTargetAtTime(2200 + 180 * Math.min(speed, 5.6), now, 0.2);
+  sound.hiss.frequency.setTargetAtTime((PHONE ? 1500 : 2200) + (PHONE ? 110 : 180) * Math.min(speed, 5.6), now, 0.2);
   if (sound.chant) chantFrame(now);
   // What comes through the portals, by how near each is.
   for (const p of sound.portals) {
