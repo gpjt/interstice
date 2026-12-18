@@ -364,8 +364,10 @@ writing desk for him to stand at has not been built.
     Nerathis's heard in headphones and still not through speakers.
     So Hainmoor's is up 2.5 dB and Nerathis's 3, bubbles rise at
     Nerathis's in a pitch a small speaker can give (250 to 800 Hz),
-    and Tallowwick's sound is taken out at his wish. He has not
-    heard those yet. Measured in the doorway over a whole swell, at
+    and Tallowwick's sound is taken out at his wish. Having heard
+    those: "all sounds are now good" (18 December 2026). That was
+    said of the portals; he has not said whether he has heard the
+    whole song through. Measured in the doorway over a whole swell, at
     their fullest: the rain -42 dB and steady, the Palazzo's -43,
     Hainmoor's -40.5, Nerathis's -42, and two bubbles together
     about -42. (A swell takes up to fourteen seconds. The agent
