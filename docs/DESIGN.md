@@ -303,11 +303,15 @@ writing desk for him to stand at has not been built.
     again on a phone, which is how they stand. With that the
     desktop is "just right" and the phone, heard on the deployed
     site through its own speaker, "perfect". With headphones on the phone the
-    chant and the rest were right and the robe "a bit too deep": with
-    its hiss thinned for the speaker, the low part of it was most of
-    what was left. That part is now less than half as much on a
-    phone, which a phone's speaker should hardly notice; he has heard
-    it neither way yet. The rest is measured in
+    chant and the rest were right and movement had too much bass. The
+    agent first took that for the low part of the robe and thinned
+    it, which did not help and has been undone. It was the treads:
+    each had a tone under it falling from 85 Hz to 48, which no small
+    speaker gives and headphones give in full. That tone is now
+    higher (140 Hz to 80) and a third as strong, on every device; he
+    has not heard it yet. He also noticed for the first time that the
+    treads echo, which is the building giving them back and is meant:
+    whether he likes it is not settled. The rest is measured in
     the tests' browser: the choir sings the notes it should (a test), and the
     parts stand in this relation, as loudness at the output: close to
     the loudest portal about -44 dB; walking, robe and treads

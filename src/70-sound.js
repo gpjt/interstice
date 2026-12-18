@@ -95,7 +95,7 @@ function startSound() {
     const src = ctx.createBufferSource(); src.buffer = sound.noise; src.loop = true;
     const hiss = ctx.createBiquadFilter(); hiss.type = 'bandpass'; hiss.frequency.value = 2400; hiss.Q.value = 0.7;
     const body = ctx.createBiquadFilter(); body.type = 'bandpass'; body.frequency.value = 650; body.Q.value = 0.9;
-    const weight = ctx.createGain(); weight.gain.value = PHONE ? 0.2 : 0.5;      // with the hiss thinned, the weight of the cloth was most of what was left: "a bit too deep" in headphones. A phone's speaker hardly gives it at all.
+    const weight = ctx.createGain(); weight.gain.value = 0.5;
     const away = ctx.createGain(); away.gain.value = 0.5;
     sound.cloth = ctx.createGain(); sound.cloth.gain.value = 0; sound.hiss = hiss;
     const thin = ctx.createGain(); thin.gain.value = PHONE ? 0.35 : 1;
@@ -122,8 +122,10 @@ function tread(at, loud) {
   const ctx = sound.ctx, pitch = 0.85 + 0.3 * Math.random();
   rustle(at, 420 * pitch, 160, 0.11, loud * 0.5, [sound.far], 0.8);
   const thud = ctx.createOscillator(), gain = ctx.createGain();
-  thud.frequency.setValueAtTime(85 * pitch, at); thud.frequency.exponentialRampToValueAtTime(48, at + 0.1);
-  gain.gain.setValueAtTime(loud, at); gain.gain.exponentialRampToValueAtTime(0.0008, at + 0.14);
+  // The weight under it is kept high and slight. It began at 85 Hz falling to 48, as loud as the rest: a small speaker
+  // gives none of that, so it went unheard until the owner put headphones on, and then it was a boom at every step.
+  thud.frequency.setValueAtTime(140 * pitch, at); thud.frequency.exponentialRampToValueAtTime(80, at + 0.1);
+  gain.gain.setValueAtTime(loud * 0.3, at); gain.gain.exponentialRampToValueAtTime(0.0008, at + 0.14);
   thud.connect(gain); gain.connect(sound.far); thud.start(at); thud.stop(at + 0.16);
 }
 
