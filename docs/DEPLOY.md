@@ -25,11 +25,14 @@ Status, as of 18 December 2026.
   check`, under "Checking it") said `ok`: the file the same as the one
   in the repository, not sent twice when asked for again, sent by
   nginx, and part of it could be asked for. The commands under "Is the
-  machine already set up?" were run there first.
+  machine already set up?" were run there first. The short form under
+  "Updating" (a pull and a build, with no restart) was run once, for a
+  change to the page alone, and a reload showed the change.
 - **Not tried:** "Setting up the machine" on a new machine; its Debian
   and Ubuntu lines; the certificate in step 5; step 3's first way (the
   prompts), on this site; the site's own server sending the pictures,
-  on a deployed machine; updating; bots. If a tool's step fails, the
+  on a deployed machine; the long form under "Updating", with its
+  restart; bots. If a tool's step fails, the
   tool's own documentation is the authority.
 **Is the machine already set up?** If it already runs a World-wide WAD
 site, skip "Setting up the machine, once" and start at "Installing":

@@ -265,6 +265,8 @@ writing desk for him to stand at has not been built.
   that signing in and chat work. A second window that has not signed
   in is a watcher, and is shown other people in colours the server
   picks, not their own: the owner's visitor looked white from one.
+  Later the same day, the newels and the balustrades beside the
+  bridges, which he said had put right what he had found.
 - **Not checked by anyone**:
   - **How it sounds.** The sound code runs without error in the tests'
     browser and reports that it is playing; nobody has listened to it.
