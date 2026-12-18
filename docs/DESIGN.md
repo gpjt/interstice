@@ -284,6 +284,12 @@ What this site already does for him:
 - Bots are drawn in the copies of the tower like everyone else, so he
   can be seen in several places from one spot even when he is in one.
 
+**This is to change.** The owner has since decided that a site should
+not know about bots (December 2026). The figure drawn here is kept for
+now and will be moved out of the site once visitors, and so bots, can
+bring avatars of their own; that has to be made in the shared code
+first.
+
 What it does not do: a bot has a position and a heading and nothing
 else, so he cannot sit, or stand on the underside of a staircase. A
 writing desk for him to stand at has not been built.

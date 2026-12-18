@@ -111,6 +111,13 @@ and ask them to share it with the template's owner.
 - **Do not add a bot's code here.** A bot is a separate program with a
   repository of its own; the site's part is one line in a file on the
   machine (`docs/DEPLOY.md`, "Bots").
+- **A site should not know about bots at all** (the owner, December
+  2026): it is to be self-contained. This one still does: any bot is
+  drawn as the Cartographer (`src/80-visitors.js`). That drawing stays
+  for now and is to be moved out of the site later, once each visitor,
+  and so each bot, can bring an avatar of its own, which is work to be
+  done in the shared code first. Until then, add nothing more here
+  that is for a bot or depends on a visitor being one.
 - **Every command the owner must run goes in a command block**, in
   notes and in messages, not only in a sentence.
 - Say what a claim rests on: read in the code, shown by a test, seen in
