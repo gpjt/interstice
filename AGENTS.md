@@ -241,9 +241,11 @@ is
   seconds to go, which suits pictures and small models and not big
   files (`STATIC.md`, "What the server is not good at"). Say so to the
   owner before adding anything of more than a megabyte or two.
-- **What is already there.** `static/pictures/amagasa-street.jpg` was
-  made in Amagasa Street's own repository; `docs/DESIGN.md` says how.
-  A picture of someone else's place is theirs: ask before using one.
+- **What is already there.** Five pictures in `static/pictures/`, one
+  for each portal, named for its site (`palazzo.jpg` and so on). Each
+  was made from that site's own scene; `docs/DESIGN.md` says how
+  ("The portal pictures"). A picture of someone else's place is
+  theirs: ask before using one.
 
 ## How the code is laid out
 
@@ -317,6 +319,30 @@ their own). Read the whole of the one they choose before starting.
   starts at "Installing", with a port of its own. Ask too what
   provides `https` there: where a web server in front of nginx does,
   step 5 ends after the site's file.
+- **Ask who is to serve the static files** (the pictures and whatever
+  else `place.json` lists under `static`) before giving the first
+  command. It is the owner's decision, it depends on what is in front
+  of the site, and it changes the settings file and the web server's
+  file, so it cannot be left until the end.
+  - On PythonAnywhere there is no choice: the site's own server serves
+    them, and nothing is set.
+  - Anywhere else, ask what stands in front of the site and how their
+    other sites do it, and look (`docs/DEPLOY.md` has commands that
+    show it without changing anything). If a web server on the same
+    machine is in front and can read the site's folder, it can serve
+    them, which is lighter on the site's server and right for big
+    files: that takes a block in the web server's file and
+    `WWWAD_SERVE_STATIC=no` in the settings, together. If nothing in
+    front can read the folder (it is on another machine, or there is
+    nothing in front), the site's server must.
+  - If the owner does not know, say what each way means and recommend
+    one: the same as their other sites if they have any, and
+    otherwise the site's own server, which needs nothing set up and
+    is fine for a few small pictures.
+  `node_modules/wwwad-core/docs/STATIC.md`, "Who serves them", is the
+  account. `docs/DEPLOY.md` here is written for nginx serving them,
+  which is what this site's owner chose, and says what to leave out
+  for the other way.
 - **When something does not answer, find which part.** "Checking it"
   in `docs/DEPLOY.md` asks the site's server, then nginx, then the
   public address, and its check of sign-in prints the address Google

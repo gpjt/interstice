@@ -21,12 +21,12 @@ Status, as of 17 December 2026.
   included, from a desktop and from a phone.
 - **Not tried:** "Setting up the machine" on a new machine; its Debian
   and Ubuntu lines; and the certificate in step 5. If one of them
-  fails, the tool's own documentation is the authority. Nor the
-  pictures in the portals, which are files served beside the page and
-  were added to the template after that trial: see "The picture, and
-  other files beside the page". Nor has the Interstice itself been
-  deployed by these steps: what was tried was the template it began
-  as.
+  fails, the tool's own documentation is the authority. Nor has the Interstice
+  itself been deployed by these steps yet: what was tried was the
+  template it began as, before it had files beside the page. nginx
+  serving such files was tried on another site built on the same
+  wwwad-core (its `docs/STATIC.md` says what was checked); the steps
+  for it here were written from that and have not been run.
 
 **Is the machine already set up?** If it already runs a World-wide WAD
 site, skip "Setting up the machine, once" and start at "Installing":
@@ -47,8 +47,8 @@ files.
 id wwwad
 node --version; npm --version; uv --version; git --version; nginx -v
 ls -l /opt/ /etc/nginx/wwwad/
-grep -H -E 'listen|server_name|proxy_pass' /etc/nginx/wwwad/*.conf
-sudo sh -c 'ls -l /etc/wwwad/; grep -H -E "^(PORT|WWWAD_PUBLIC_URL|WWWAD_ALLOWED_EMAILS|WWWAD_ALLOWED_BOTS)=" /etc/wwwad/*.env'
+grep -H -E 'listen|server_name|proxy_pass|location|alias' /etc/nginx/wwwad/*.conf
+sudo sh -c 'ls -l /etc/wwwad/; grep -H -E "^(PORT|WWWAD_PUBLIC_URL|WWWAD_ALLOWED_EMAILS|WWWAD_ALLOWED_BOTS|WWWAD_SERVE_STATIC)=" /etc/wwwad/*.env'
 systemctl list-units --type=service --state=running | grep -i 'wad'
 sudo nginx -T 2>/dev/null | grep -E '^\s*(include|listen)' | sort | uniq -c
 ```
@@ -57,7 +57,10 @@ The `sudo sh -c` matters: `/etc/wwwad/` is closed to ordinary users,
 so `sudo grep ... /etc/wwwad/*.env` finds nothing (the shell looks for
 the files before `sudo` runs). If nginx listens on port 80 only,
 something in front of it provides `https`, and step 5 ends after the
-site's file.
+site's file. A `location /static/` with an `alias` in another site's
+file, and `WWWAD_SERVE_STATIC=no` in its settings, say that nginx
+serves that site's static files: ask the owner whether this one is to
+be the same.
 
 ## What you need
 
@@ -78,12 +81,14 @@ site's file.
 | Settings | `/etc/wwwad/interstice.env` |
 | Who may join in | `/etc/wwwad/allowed.txt` |
 | nginx | `/etc/nginx/wwwad/interstice.conf`, from `deploy/nginx.conf` |
-| Files beside the page | `/opt/interstice/static/pictures`, at `/static/pictures/` |
+| Files beside the page | `/opt/interstice/static/pictures`, at `/static/pictures/`, served by nginx |
 
-One process serves everything: the page, the WebSocket, sign-in, and
-the files in `static/` that `place.json` lists. It is wwwad-core's
-server, which `npm ci` fetches at the commit `package.json` names.
-nginx stands in front of it and provides `https`.
+One process serves the page, the WebSocket and sign-in. It is
+wwwad-core's server, which `npm ci` fetches at the commit
+`package.json` names. nginx stands in front of it, and serves the
+pictures in `static/` itself ("The pictures, and other files beside
+the page", below, says why and what the other way is). `https` is
+nginx's to provide, or another web server's in front of it.
 
 ## Setting up the machine, once
 
@@ -195,6 +200,7 @@ and in `deploy/nginx.conf`.
    echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
    echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
+   echo "WWWAD_SERVE_STATIC=no" | sudo tee -a $F > /dev/null
    unset CID CSECRET
    sudo chown root:wwwad /etc/wwwad/interstice.env
    sudo chmod 640 /etc/wwwad/interstice.env
@@ -241,7 +247,8 @@ and in `deploy/nginx.conf`.
 
    The log should say `listening on http://127.0.0.1:8780/` and should
    not carry a warning that no sign-in is set up. It should also say
-   `serving /static/pictures/ from /opt/interstice/static/pictures`.
+   that `/static/pictures/ is not served from here (WWWAD_SERVE_STATIC
+   is no)`: nginx is to serve the pictures, from step 5 on.
 
 5. **nginx, and `https`.** First the site's file:
 
@@ -296,15 +303,28 @@ file (step 5). (Where certbot has set nginx to send `http` on to
 `https`, the second should print `301` instead. That has not been
 tried.)
 
-The picture, from the site's own server:
+A picture, asked of nginx under the site's name:
 
 ```
-curl -s -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:8780/static/pictures/amagasa.jpg
+curl -s -o /dev/null -D - -H 'Host: interstice.gpjt.dev' http://127.0.0.1/static/pictures/amagasa.jpg | grep -i -E '^HTTP|^content-type|^accept-ranges'
 ```
 
-It should print `200 image/jpeg`. If it prints `404`, look in the
-service's log for the line about `/static/pictures/`: it says where
-the server is looking, or that it has been told not to serve them.
+It should print `200`, `image/jpeg` and `Accept-Ranges: bytes`, which
+says that nginx read the file itself. `Accept-Ranges: none`, or a 404,
+says the request was passed on to the site's server: the block is
+missing from the site's nginx file. A 403 says the user nginx runs as
+may not read the folder.
+
+And the same picture asked of the site's own server, which should
+refuse it:
+
+```
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8780/static/pictures/amagasa.jpg
+```
+
+It should print `404`. If it prints `200`, `WWWAD_SERVE_STATIC=no` is
+not in the settings, or the server has not been restarted since it
+was put there.
 
 Then from anywhere, the site as the world sees it:
 
@@ -336,7 +356,8 @@ sudo -u wwwad -H bash -c "cd /opt/interstice && node node_modules/wwwad-core/scr
 ```
 
 It asks the site for a file from each folder and should say `ok` for
-each, with its type and size, and who sent it.
+each, with its type and size, and who sent it, and that part of it can
+be asked for, which only nginx does.
 
 Then in a browser:
 
@@ -381,28 +402,46 @@ restart:
 sudo -u wwwad -H bash -c "cd /opt/interstice && git pull && npm run build"
 ```
 
-## The picture, and other files beside the page
+## The pictures, and other files beside the page
 
-The site's own server serves them, and nothing needs setting up: what
-`place.json` lists under `static` is served from the site's folder at
-the address given there. Adding a picture is a `git pull` on the
-machine, with no restart; adding a folder to the list in `place.json`
-needs the restart.
+**nginx serves them here, not the site's server.** That was the
+owner's choice for this machine (December 2026), where nginx is in
+front of every site and can read the site's folder. It takes two
+things, which go together:
 
-Everything in a listed folder is sent to anyone who asks. The server
-sends nothing from outside those folders and nothing whose name starts
-with a dot.
+- the `location /static/pictures/` block in `deploy/nginx.conf`, which
+  has nginx read the files from `/opt/interstice/static/pictures`;
+- `WWWAD_SERVE_STATIC=no` in the site's settings (step 3), which tells
+  the site's server to leave them alone. Asked for one on its own
+  port, it says 404.
 
-The server sends a file whole and gives it ten seconds to go, which
-suits pictures and small models. For bigger files, nginx can serve
-them in the server's place: wwwad-core's `docs/STATIC.md` says how
-(`node_modules/wwwad-core/docs/STATIC.md`, "A web server in front:
-nginx"), in what order, and what to check. That way has been tried
-once, on another site, on 17 December 2026.
+The user nginx runs as must be able to read that folder and pass
+through `/opt/interstice` to reach it.
 
-Status of this section: the server serving the template's picture was
-tried on a developer's machine only. A site built on the same
-wwwad-core has been deployed with pictures served both ways.
+Adding a picture is a `git pull` on the machine, with no restart and
+no reload. Adding a folder to the list in `place.json` needs a block
+for it in the site's nginx file as well, and a reload: on the machine,
+this prints the blocks for every folder listed, with the right paths:
+
+```
+sudo -u wwwad -H bash -c "cd /opt/interstice && node node_modules/wwwad-core/scripts/static.cjs nginx"
+```
+
+Everything in a listed folder is sent to anyone who asks.
+
+**The other way** is for the site's own server to send them, which
+needs nothing set up: leave the `WWWAD_SERVE_STATIC` line out of the
+settings and the `location /static/pictures/` block out of the nginx
+file. It is the only way where no web server in front can read the
+site's folder. The server sends a file whole and gives it ten seconds
+to go, which suits pictures and small models and not big files.
+wwwad-core's `docs/STATIC.md` has the whole account
+(`node_modules/wwwad-core/docs/STATIC.md`), with the order to change
+from one way to the other on a site that is running, so that no file
+is missing in between.
+
+Which way is the owner's decision, and depends on what is in front of
+the site: ask before choosing.
 
 ## Bots
 
