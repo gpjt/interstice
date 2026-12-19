@@ -145,7 +145,7 @@ One part at a time:
 npm run check            # build, and check the script parses
 npm run test:page        # the page as published, by keyboard, mouse and touch, alone
 npm run test:walk        # the walking routes in test/walk.json
-npm run test:pictures    # the pictures in the portals: there when their files come, and the place all right when they do not
+npm run test:pictures    # the pictures in the portals: there when their files come, moving, still for a visitor who has asked for less motion, and the place all right when they do not come
 npm run test:sound       # every sound is made without falling over, the chant sings the notes it should, and the sphere's rings keep its time
 npm run test:papers      # what the Cartographer's papers say on a given day and the day after, and that the loose sheet falls clear
 npm run test:presence    # two browsers and the real server: seeing each other, chat
@@ -273,6 +273,8 @@ is
   (`npm run test:page`). `test/door.json` and `test/door-without.json`
   are the two specs to copy for something new: each asserts what the
   page reports and takes pictures, the second with `"noStatic": true`.
+  (`test/door-still.json` is the first again as a visitor who has
+  asked for less motion sees it: `"cfg":{"reduced":true}`.)
 - **Look at it both ways**: with the file, and with `"noStatic":true`
   in the spec, which is what a visitor sees until it arrives.
 
@@ -287,8 +289,9 @@ is
   owner before adding anything of more than a megabyte or two.
 - **What is already there.** Five pictures in `static/pictures/`, one
   for each portal, named for its site (`palazzo.jpg` and so on). Each
-  was made from that site's own scene; `docs/DESIGN.md` says how
-  ("The portal pictures"). A picture of someone else's place is
+  was made from that site's own scene, but for Amagasa Street's,
+  which is painted by `tools/amagasa-picture.cjs`; `docs/DESIGN.md`
+  says how ("The portal pictures"). A picture of someone else's place is
   theirs: ask before using one. And one sound, in `static/sounds/`:
   `tallowwick.mp3`, fifteen seconds of a lute, which that site's owner
   gave for its portal (`MUSIC` in `src/70-sound.js`, which is the
@@ -332,8 +335,8 @@ uses what an earlier one defines.
   different every day), the loose sheet that falls down the well, the
   colour spilt in front of each portal, and the armillary sphere. The desk itself is in `src/40-scene.js`.
 - `src/60-portal.js` the portals: where each leads, which arch it is
-  in, what is seen through it, and when a visitor is in one. Its top
-  says how to add a destination.
+  in, what is seen through it, what moves there, and when a visitor
+  is in one. Its top says how to add a destination.
 - `src/70-sound.js` the sound, all of it made in the page: the robe,
   a walker far off, the chant. You cannot hear it,
   and must say so. `__dbg.soundListen` measures how loud a part of it
@@ -346,6 +349,8 @@ uses what an earlier one defines.
   frame loop, and the hooks the tests use.
 - `static/` files served beside the page, each folder listed in
   `place.json`. They are not built into `dist/index.html`.
+- `tools/` programs run by hand to make a file in `static/`, and no
+  part of the page: `amagasa-picture.cjs` paints one portal's picture.
 
 The tests need the page to keep certain elements and hooks
 (`node_modules/wwwad-core/docs/TESTING.md` and
@@ -505,6 +510,18 @@ their own). Read the whole of the one they choose before starting.
   draw over each other and nothing says so: look at where the others
   are before adding one. The lowest fifth is the Cartographer's
   papers, and is nearly full.
+- **What moves in a portal is drawn over its picture by the portal's
+  shader** (`alive` in a line of `PORTALS`, `src/60-portal.js`; the
+  kinds are listed above `ALIVE` there and in `docs/DESIGN.md`, "What
+  moves in the portals"). It is told where things are in that one
+  picture (`where`): if a picture is taken or painted again, look at
+  it and find the numbers again, or the lake's glitter will be on a
+  hillside. A new portal needs no `alive`; its picture is then still.
+  Two pictures of a portal taken at different times differ: `"t"` in
+  a shot (seconds by the page's own clock) fixes it. You cannot see it
+  move, only stills, and must say so; `"cfg":{"reduced":true}` in a
+  spec shows the place as a visitor who has asked for less motion
+  gets it, with the pictures alone.
 - The chant's phrase is chosen by the clock (`chantWhen` in
   `src/70-sound.js`), so a visitor may wait up to two minutes for
   it. To hear it at once, and in order, put `#chant=start` after the

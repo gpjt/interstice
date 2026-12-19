@@ -1,0 +1,6 @@
+{"w":900,"h":600,"cfg":{"reduced":true},"eval":[
+{"js":"window.__dbg.portalPictures()","expect":["palazzo","amagasa","hainmoor","nerathis","tallowwick"]},
+{"js":"window.__dbg.portalMoves()","expect":[]}
+],"shots":[
+{"out":"shots/door_still.jpg","walk":[5.2,-14.5],"yaw":0,"under":0.4}
+]}

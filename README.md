@@ -126,6 +126,12 @@ where people coming from there arrive; and a picture of the place in
 `docs/DESIGN.md` ("The portal pictures") say how. Without a picture
 the arch holds a sheet of moving colour, which also works.
 
+What is seen through a portal moves: rain falls in one, mist drifts
+in another. The picture is still, and the portal draws the movement
+over it (`alive` in the portal's line; `docs/DESIGN.md`, "What moves
+in the portals"). A new portal's picture is still until it is given
+one.
+
 A portal back to here has to be added to the other site by its owner.
 It should lead to this site's address and ask for the place made for
 it: `palazzo-door`, `amagasa-door`, `hainmoor-door`, `nerathis-door`,

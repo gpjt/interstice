@@ -27,15 +27,39 @@ const PORTALS = [
   // (one of that site's arrival points, by name). back: the place here to come back to when the visitor presses Back.
   // bay: [storey, side, bay], as 40-scene.js numbers them. picture: its file in static/pictures. glow: its two colours without one;
   // the first is also the colour it spills on the floor. number, motto: for the plaque over it (50-furnish.js); the numbers follow no order.
-  { key: 'palazzo', label: 'the Palazzo Lariano', href: PORTAL_HREF.palazzo || 'https://palazzo.gpjt.dev/', arrive: 'interstice-door', back: 'Palazzo door', bay: [0, 0, -1], number: 47, motto: 'lacus et sol', picture: 'palazzo.jpg', glow: [0xf2c46a, 0x6fb7e8] },
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'interstice-gate', back: 'Amagasa door', bay: [0, 0, 1], number: 12, motto: 'pluvia perpetua', picture: 'amagasa.jpg', glow: [0xff3f9c, 0x35d6ff] },
-  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || 'https://hainmoor.gpjt.dev/', arrive: 'interstice-gate', back: 'Hainmoor door', bay: [0, 1, -1], number: 3, motto: 'saxa vetera', picture: 'hainmoor.jpg', glow: [0x7f9a55, 0xb9a6c9] },
-  { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'interstice-door', back: 'Nerathis door', bay: [0, 1, 1], number: 709, motto: 'sub aquis', picture: 'nerathis.jpg', glow: [0x19b9a5, 0x1c5fae] },
-  { key: 'tallowwick', label: 'Tallowwick', href: PORTAL_HREF.tallowwick || 'https://tallowwick.gpjt.dev/', arrive: 'interstice-door', back: 'Tallowwick door', bay: [0, 2, -1], number: 91, motto: 'forum et fumus', picture: 'tallowwick.jpg', glow: [0xd9682f, 0xe6c65a] },
+  { key: 'palazzo', label: 'the Palazzo Lariano', href: PORTAL_HREF.palazzo || 'https://palazzo.gpjt.dev/', arrive: 'interstice-door', back: 'Palazzo door', bay: [0, 0, -1], number: 47, motto: 'lacus et sol', picture: 'palazzo.jpg', glow: [0xf2c46a, 0x6fb7e8], alive: { kind: 'lake', where: [[0.692, 0.707, 0.462, 0.495], [0.625, 0.385, 0, 0]] } },
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'interstice-gate', back: 'Amagasa door', bay: [0, 0, 1], number: 12, motto: 'pluvia perpetua', picture: 'amagasa.jpg', glow: [0xff3f9c, 0x35d6ff], alive: { kind: 'rain', where: [[0.613, 0.635, 0.657, 0.922]] } },
+  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || 'https://hainmoor.gpjt.dev/', arrive: 'interstice-gate', back: 'Hainmoor door', bay: [0, 1, -1], number: 3, motto: 'saxa vetera', picture: 'hainmoor.jpg', glow: [0x7f9a55, 0xb9a6c9], alive: { kind: 'mist', where: [[0.482, 0.42, 0, 0], [0.74, 0.77, 0.76, 0]] } },
+  { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'interstice-door', back: 'Nerathis door', bay: [0, 1, 1], number: 709, motto: 'sub aquis', picture: 'nerathis.jpg', glow: [0x19b9a5, 0x1c5fae], alive: { kind: 'sea', where: [[0.44, 0.5, 0, 0]] } },
+  { key: 'tallowwick', label: 'Tallowwick', href: PORTAL_HREF.tallowwick || 'https://tallowwick.gpjt.dev/', arrive: 'interstice-door', back: 'Tallowwick door', bay: [0, 2, -1], number: 91, motto: 'forum et fumus', picture: 'tallowwick.jpg', glow: [0xd9682f, 0xe6c65a], alive: { kind: 'fair', where: [[0.491, 0.8155, 1.46, 0.066], [0.235, 0.335, 0.665, 0.73], [0.402, 0.673, 0.542, 0.689]] } },
 ];
 const PORTAL_FADED = 0.17;                                 // how faded what is seen through a portal is: 0 as the picture is, 1 bare paper. The owner found them too bright as they were
 const PORTAL_DEPTH = 4;                                    // how far behind the arch the picture seems to hang, in metres
 const PORTAL_VIEW = [10, 7.5];                             // and how wide and how high it is there. The pictures are made to fit: 4 by 3, looking level from eye height
+// What moves in a portal's picture, drawn over it by the portal's own shader: `alive` in a line of PORTALS (none, and the
+// picture is still). The picture itself is never changed: every one of these is worked out from the clock, a frame at a
+// time, and costs nothing to download. `kind` says what moves, `strength` how much of it (1 if not given; 0.5 is half),
+// and `where` tells the shader where things are in that picture, in up to three sets of four numbers. A place in a
+// picture is given across and up, each from 0 to 1, from its bottom left corner. The pictures' horizon is half-way up.
+//   rain   Rain falling at three distances, a wet road's reflections shivering, drops landing on it, and one sign that
+//          stutters now and then. where: that sign, as left, bottom, right, top (tools/amagasa-picture.cjs prints it).
+//   lake   Sunlight glittering on water, wind crossing it, the sun's haze breathing, and the light on the paving in front
+//          coming and going as if clouds were passing. where: the sun (across, up), then the water's foot and its far
+//          shore (up); and then where the water ends on the right (across) and the top of the paving (up).
+//   mist   Banks of mist drifting along the horizon and thinner wisps nearer, and the grass stirring as gusts cross it.
+//          where: the horizon and the feet of the nearest standing things (up), below which all is grass; and then the
+//          mist's colour, as red, green and blue, each from 0 to 1.
+//   sea    Under water: the whole view swaying a little, a web of light moving on the sea floor, shafts of light from
+//          above, weed leaning, and bubbles going up. where: the top of the sea floor (up), and where the light comes
+//          from at the top (across).
+//   fair   A string of pennants fluttering, and smoke from two chimneys. where: the string's lowest point (across, up),
+//          how sharply it curves up to either side, and how far the pennants hang below it; then the two ends of the
+//          string and, between them, the two ends of the stretch that has clear sky behind it (all across), since the
+//          pennants in front of a building are moved less, so as not to bend the building; and then the two chimney
+//          tops (across, up, across, up).
+// A picture that is taken or painted again needs its `where` looked at again. A visitor who has asked for less motion
+// gets every picture alone (ALIVE is 0). `npm run test:pictures` checks that each one moves, and that none does then.
+const ALIVE = { rain: 1, lake: 2, mist: 3, sea: 4, fair: 5 };
 const portalViews = [];                                    // one a portal: { portal, material, came }
 
 const PORTAL_VERTEX = /* glsl */`
@@ -49,9 +73,52 @@ void main() {
 }`;
 const PORTAL_FRAGMENT = /* glsl */`
 precision highp float;
-uniform sampler2D uMap; uniform float uCame, uTime, uFog, uDepth, uFaded;
-uniform vec3 uA, uB, uPaper, uInto, uAcross; uniform vec2 uView;
+uniform sampler2D uMap; uniform float uCame, uTime, uFog, uDepth, uFaded, uMove;
+uniform vec3 uA, uB, uPaper, uInto, uAcross; uniform vec2 uView; uniform vec4 uWhere[3];
 varying vec3 vPos; varying vec2 vAt;
+float chance(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+float chance(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// Chance made smooth, and three sizes of it laid together: the shape of a cloud, a bank of mist, a gust.
+float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(chance(i), chance(i + vec2(1.0, 0.0)), f.x), mix(chance(i + vec2(0.0, 1.0)), chance(i + vec2(1.0, 1.0)), f.x), f.y); }
+float cloud(vec2 p) { return 0.5 * soft(p) + 0.3 * soft(p * 2.1 + 7.3) + 0.2 * soft(p * 4.3 + 1.7); }
+// Where on the ground a point of the picture below its horizon is, in metres: to the right of the middle, and away.
+// The pictures look level from eye height with 86 degrees from top to bottom, which is where the numbers come from.
+vec2 ground(vec2 p) { float away = 0.911 / max(0.5 - p.y, 0.004); return vec2(2.487 * (p.x - 0.5) * away, away); }
+#if ALIVE == 1
+// Rain at one distance: so many streaks across the picture, each so long (as a part of the picture's height) and
+// falling so fast (in picture heights a second), leaning a little with the wind. Brightest at its foot.
+float rain(vec2 p, float across, float tall, float speed, float thin) {
+  p.x += p.y * 0.045;
+  float col = floor(p.x * across), x = fract(p.x * across) - 0.5, own = chance(col);
+  float y = p.y / tall + uTime * speed / tall * (0.8 + 0.4 * own) + own * 53.0, row = floor(y), fy = fract(y);
+  float there = step(0.5, chance(vec2(col, row)));
+  float line = smoothstep(thin, 0.0, abs(x - (chance(vec2(row, col)) - 0.5) * 0.7));
+  return there * line * smoothstep(0.0, 0.08, fy) * (1.0 - fy);
+}
+#elif ALIVE == 4
+// The light that moving water throws on what is under it: a web of bright lines, where three waves cancel.
+float ripples(vec2 p, float t) {
+  float a = sin(p.x * 1.3 + t * 0.8 + 1.7 * sin(p.y * 0.9 - t * 0.5)), b = sin(p.y * 1.7 - t * 0.7 + 1.5 * sin(p.x * 1.1 + t * 0.6)), c = sin((p.x + p.y) * 1.1 + t * 0.9 + 1.3 * sin((p.x - p.y) * 0.8 - t * 0.4));
+  return pow(1.0 - min(1.0, abs(a + b + c) * 0.75), 7.0);
+}
+// Bubbles going up: the picture in so many columns, a bubble in some of them, each a ring with a brighter rim, wandering
+// from side to side as it rises, and a different size each time it comes round.
+float bubbles(vec2 p, float across, float speed, float size) {
+  float col = floor(p.x * across), own = chance(col);
+  float rise = uTime * speed * (0.7 + 0.6 * chance(col + 3.0)) + own * 31.0, y = fract(rise) * 1.15 - 0.05;
+  float x = (fract(p.x * across) - 0.5) / across - 0.012 * sin(uTime * 1.7 + own * 40.0 + y * 25.0);
+  float r = length(vec2(x * 1.333, p.y - y)), R = size * (0.6 + 0.8 * chance(col + floor(rise) * 0.61));
+  return step(0.62, own) * smoothstep(R, R * 0.82, r) * (0.3 + 0.7 * smoothstep(R * 0.4, R * 0.95, r)) * (1.0 - smoothstep(0.75, 1.0, y));
+}
+#elif ALIVE == 5
+// Smoke from a chimney: leaning with the wind and widening as it rises, thinning to nothing, and never the same twice.
+float smoke(vec2 p, vec2 from) {
+  vec2 q = (p - from) * vec2(1.333, 1.0); float h = q.y;
+  float mid = -0.75 * h - 0.01 * sin(h * 42.0 - uTime * 1.1) * smoothstep(0.0, 0.04, h), wide = 0.006 + 0.17 * h;
+  float body = exp(-pow((q.x - mid) / wide, 2.0)) * smoothstep(0.0, 0.01, h) * (1.0 - smoothstep(0.04, 0.11, h));
+  return body * (0.3 + 0.7 * cloud(vec2(q.x * 55.0 + uTime * 0.2, h * 42.0 - uTime * 1.3)));
+}
+#endif
 void main() {
   vec3 ray = vPos - cameraPosition;
   float dist = length(ray);
@@ -65,7 +132,82 @@ void main() {
   float up = max(abs(q.y) - 0.55, 0.0);
   q.y = sign(q.y) * (min(abs(q.y), 0.55) + 0.44 * tanh(up / 0.44));
   vec2 uv = vec2(1.0 - abs(1.0 - mod(q.x, 2.0)), q.y * 0.5 + 0.5);
+#if ALIVE == 1
+  float road = clamp((0.5 - uv.y) * 2.0, 0.0, 1.0);
+  // The wet road's reflections shiver: more, the nearer.
+  uv.x += uMove * road * (0.0013 * sin(uv.y * 130.0 - uTime * 4.0 + 2.0 * sin(uv.x * 30.0 + uTime * 1.3)) + 0.0008 * sin(uv.y * 57.0 + uTime * 2.3));
   vec3 seen = texture2D(uMap, uv).rgb;
+  // One sign stutters: steady for a while, and then a bad few seconds.
+  vec4 lamp = uWhere[0];
+  vec2 inLamp = smoothstep(lamp.xy - 0.012, lamp.xy + 0.004, uv) * (1.0 - smoothstep(lamp.zw - 0.004, lamp.zw + 0.012, uv));
+  float bad = step(0.8, chance(floor(uTime * 0.3))) * step(0.45, chance(floor(uTime * 13.0)));
+  seen *= 1.0 - 0.72 * uMove * bad * inLamp.x * inLamp.y;
+  // Drops landing on the road: a point of light where each one falls, gone at once.
+  vec2 cell = vec2(uv.x * 70.0, log(0.52 - min(uv.y, 0.5)) * 16.0), which = floor(cell);
+  float turn = uTime * 1.7 + chance(which) * 9.0, drop = step(0.86, chance(which + floor(turn))) * (1.0 - fract(turn));
+  seen += uMove * 0.3 * road * step(uv.y, 0.495) * drop * smoothstep(0.4, 0.0, length(fract(cell) - 0.5)) * vec3(0.8, 0.82, 1.0);
+  // And the rain itself, near, further and far, taking a little of the colour of what is behind it.
+  float fall = 0.5 * rain(uv, 38.0, 0.15, 1.25, 0.07) + 0.34 * rain(uv + 0.37, 85.0, 0.085, 0.85, 0.1) + 0.2 * rain(uv + 0.71, 170.0, 0.05, 0.55, 0.16);
+  seen += uMove * fall * mix(vec3(0.72, 0.78, 1.0), seen + 0.25, 0.4);
+#elif ALIVE == 2
+  vec3 seen = texture2D(uMap, uv).rgb;
+  vec2 sun = uWhere[0].xy, toSun = (uv - sun) * vec2(1.333, 1.0);
+  float foot = uWhere[0].z, shore = uWhere[0].w, ends = uWhere[1].x, paving = uWhere[1].y, off = length(toSun);
+  // The water: between its foot and the far shore, and not where something green stands in front of it.
+  float water = smoothstep(foot, foot + 0.006, uv.y) * (1.0 - smoothstep(shore - 0.004, shore, uv.y)) * (1.0 - smoothstep(ends - 0.03, ends, uv.x)) * step(seen.g - max(seen.r, seen.b), 0.05);
+  float sunward = smoothstep(0.1, ends, uv.x), under = sqrt(max(shore - uv.y, 0.0));
+  // Glitter: the water in little cells, narrower the further off, and now one and now another catching the sun, each
+  // at a spot of its own in its cell, so that they do not fall into rows.
+  vec2 cell = vec2(uv.x * 300.0 + 17.0 * chance(floor(under * 90.0)), under * 90.0), which = floor(cell);
+  float turn = uTime * 1.6 + chance(which) * 11.0, spark = step(0.86 - 0.22 * sunward, chance(which + floor(turn))) * sin(3.14159 * fract(turn));
+  vec2 spot = fract(cell) - 0.5 - 0.5 * (vec2(chance(which + 1.3), chance(which + 2.7)) - 0.5);
+  seen += uMove * water * spark * (0.28 + 0.35 * sunward) * smoothstep(0.3, 0.05, length(spot * vec2(0.8, 1.0))) * vec3(1.0, 0.95, 0.82);
+  // Wind crossing it, in lighter patches.
+  seen += uMove * water * 0.07 * smoothstep(0.45, 0.8, cloud(vec2(uv.x * 9.0 - uTime * 0.07, under * 30.0 + uTime * 0.02))) * vec3(0.8, 0.9, 1.0);
+  // The sun's haze breathes, and its rays turn very slowly.
+  seen += uMove * vec3(1.0, 0.92, 0.78) * (0.07 * (0.5 + 0.5 * sin(uTime * 0.5)) * exp(-off * off / 0.02) + 0.06 * exp(-off / 0.22) * soft(vec2(atan(toSun.y, toSun.x) * 5.0 + uTime * 0.04, uTime * 0.11)));
+  // And the light on the paving comes and goes, as clouds pass.
+  seen *= 1.0 + uMove * (1.0 - smoothstep(paving - 0.03, paving, uv.y)) * 0.24 * (smoothstep(0.3, 0.7, cloud(ground(uv) * 0.22 + vec2(uTime * 0.09, uTime * 0.03))) - 0.5);
+#elif ALIVE == 3
+  float horizon = uWhere[0].x, feet = uWhere[0].y, grass = 1.0 - smoothstep(feet - 0.06, feet, uv.y);
+  // Gusts cross the grass, and it leans and springs back as each goes by: more, the nearer.
+  vec2 g = ground(uv);
+  float gust = smoothstep(0.35, 0.75, cloud(vec2(g.x * 0.1 + uTime * 0.3, g.y * 0.14 + uTime * 0.05)));
+  uv.x += uMove * grass * (0.3 + 0.7 * gust) * 0.035 / (2.487 * g.y) * sin(g.y * 7.0 + g.x * 2.0 + uTime * 3.1 + 2.0 * sin(uTime * 0.7 + g.x));
+  vec3 seen = texture2D(uMap, uv).rgb;
+  seen *= 1.0 + uMove * grass * 0.1 * (gust - 0.4);
+  // Mist: banks of it along the horizon, going slowly by, and thinner wisps over the nearer ground.
+  float bank = smoothstep(0.38, 0.72, cloud(vec2(uv.x * 2.4 + uTime * 0.035, uv.y * 7.0 + uTime * 0.008))) * exp(-pow((uv.y - horizon - 0.02) / 0.1, 2.0));
+  float wisp = smoothstep(0.45, 0.8, cloud(vec2(uv.x * 5.0 + uTime * 0.09, uv.y * 14.0))) * smoothstep(0.2, horizon, uv.y) * (1.0 - smoothstep(horizon, horizon + 0.25, uv.y));
+  seen = mix(seen, uWhere[1].rgb, uMove * min(0.8, 0.6 * bank + 0.2 * wisp));
+#elif ALIVE == 4
+  float bed = uWhere[0].x;
+  // Everything seen through moving water sways a little, and the weed on the sea floor leans one way and the other.
+  uv += uMove * vec2(0.0022 * sin(uv.y * 9.0 + uTime * 0.9), 0.0016 * sin(uv.x * 7.0 + uTime * 0.7));
+  vec2 g = ground(uv); float low = 1.0 - smoothstep(bed - 0.08, bed, uv.y);
+  uv.x += uMove * low * 0.03 / (2.487 * g.y) * sin(g.y * 2.0 + uTime * 1.1 + g.x);
+  vec3 seen = texture2D(uMap, uv).rgb;
+  // The web of light on the sea floor, fainter with distance.
+  seen += uMove * low * (0.13 * ripples(g * 3.1, uTime) + 0.09 * ripples(g.yx * 5.3 + 4.0, uTime * 1.3)) * (0.35 + 0.65 * soft(g * 0.7 + uTime * 0.1)) / (1.0 + 0.08 * g.y) * vec3(0.65, 1.0, 0.92);
+  // Shafts of light from the surface, fanning out from over the top of the picture and shifting.
+  vec2 fromTop = (uv - vec2(uWhere[0].y, 1.25)) * vec2(1.333, 1.0); float fan = atan(fromTop.x, -fromTop.y);
+  float shaft = soft(vec2(fan * 11.0 + uTime * 0.06, uTime * 0.09)) * soft(vec2(fan * 27.0 - uTime * 0.04, 4.0 + uTime * 0.05));
+  seen += uMove * 0.17 * smoothstep(0.2, 0.6, shaft) * smoothstep(0.15, 0.95, uv.y) * vec3(0.55, 0.95, 0.9);
+  // And bubbles, some nearer and some further off.
+  seen += uMove * (0.3 * bubbles(uv, 15.0, 0.07, 0.0075) + 0.2 * bubbles(uv + 0.31, 27.0, 0.05, 0.0045)) * vec3(0.8, 1.0, 0.97);
+#elif ALIVE == 5
+  // The pennants: the further below their string, the more they move, so that each swings from where it is tied.
+  vec4 line = uWhere[0], along = uWhere[1];
+  float below = line.y + line.z * (uv.x - line.x) * (uv.x - line.x) - uv.y;
+  float hang = clamp(below / line.w, 0.0, 1.0) * (1.0 - smoothstep(line.w, line.w * 1.3, below));
+  float clear = 0.35 + 0.65 * smoothstep(along.y - 0.03, along.y, uv.x) * (1.0 - smoothstep(along.z, along.z + 0.03, uv.x));
+  float tied = smoothstep(along.x, along.x + 0.02, uv.x) * (1.0 - smoothstep(along.w - 0.02, along.w, uv.x));
+  uv += uMove * hang * clear * tied * (0.6 + 0.4 * sin(uTime * 0.6 + uv.x * 5.0)) * vec2(0.0045 * sin(uv.x * 46.0 - uTime * 5.2 + 1.5 * sin(uTime * 1.3)), 0.002 * sin(uv.x * 71.0 - uTime * 7.0));
+  vec3 seen = texture2D(uMap, uv).rgb;
+  seen = mix(seen, vec3(0.97, 0.97, 0.95), uMove * 0.5 * min(1.0, smoke(uv, uWhere[2].xy) + smoke(uv, uWhere[2].zw)));
+#else
+  vec3 seen = texture2D(uMap, uv).rgb;
+#endif
   float wave = 0.5 + 0.5 * sin(uTime * 1.3 + vAt.y * 1.7 + sin(vAt.x * 2.3 + uTime * 0.7));
   vec3 colour = mix(mix(uA, uB, wave), seen, uCame);
   // A little faded, like a coloured plate in an old book: some of the colour gone, and the paper showing through the darks.
@@ -93,8 +235,10 @@ function buildPortals() {
     const geometry = new THREE.InstancedBufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geometry.setIndex(flat.getIndex());
     geometry.setAttribute('aOffset', new THREE.InstancedBufferAttribute(new Float32Array(cells), 3));
-    const material = new THREE.ShaderMaterial({ vertexShader: PORTAL_VERTEX, fragmentShader: PORTAL_FRAGMENT, side: THREE.DoubleSide, uniforms: {
+    const alive = portal.alive || {}, where = [0, 1, 2].map((n) => new THREE.Vector4(...((alive.where || [])[n] || [2, 2, 2, 2])));
+    const material = new THREE.ShaderMaterial({ vertexShader: PORTAL_VERTEX, fragmentShader: PORTAL_FRAGMENT, side: THREE.DoubleSide, defines: { ALIVE: REDUCED ? 0 : ALIVE[alive.kind] || 0 }, uniforms: {
       uMap: { value: null }, uCame: { value: 0 }, uTime: inkUniforms.uTime, uFog: { value: Q.fog * 1.3 }, uDepth: { value: PORTAL_DEPTH }, uFaded: { value: PORTAL_FADED }, uView: { value: new THREE.Vector2(...PORTAL_VIEW) },
+      uMove: { value: alive.strength ?? 1 }, uWhere: { value: where },
       uA: { value: new THREE.Color(portal.glow[0]) }, uB: { value: new THREE.Color(portal.glow[1]) }, uPaper: { value: new THREE.Color(PAPER) },
       uCentre: { value: new THREE.Vector3(at.x + at.nx * back, at.y, at.z + at.nz * back) }, uInto: { value: new THREE.Vector3(at.nx, 0, at.nz) }, uAcross: { value: new THREE.Vector3(ax, 0, az) },
     } });

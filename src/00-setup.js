@@ -18,7 +18,7 @@ import * as THREE from 'three';
 
 const TEST = window.__SITE_TEST__ || null;           // set only by the tests (test/site.cjs names this flag); a published page never has it
 const canvas = document.getElementById('view');
-const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(TEST && TEST.reduced);      // a test can ask for it too
 const $ = (id) => document.getElementById(id);
 const PI = Math.PI, TAU = Math.PI * 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);

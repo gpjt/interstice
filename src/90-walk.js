@@ -132,6 +132,16 @@ function installDebug() {
     // were asked for (the order of PORTALS).
     loaded: () => Promise.all(settling).then(() => Promise.all(arriving)),
     portalPictures: () => portalViews.filter((v) => v.came).map((v) => v.portal.key),
+    // The portals whose pictures move: each is drawn twice from in front of it, two seconds apart by the page's clock, and
+    // the middle of the two frames compared, which is all picture from there. (Without their pictures they all move.)
+    portalMoves() {
+      const gl = renderer.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, side = Math.floor(Math.min(w, h) * 0.4), was = clock;
+      const middle = (view, t) => { const { at } = view, px = new Uint8Array(side * side * 4);
+        window.__dbg.view({ pos: [at.x - at.nx * 2.2, at.y + 1.7, at.z - at.nz * 2.2], look: [at.x + at.nx, at.y + 1.7, at.z + at.nz], t });
+        gl.readPixels((w - side) >> 1, (h - side) >> 1, side, side, gl.RGBA, gl.UNSIGNED_BYTE, px); return px; };
+      const moved = portalViews.filter((view) => { const a = middle(view, 40), b = middle(view, 42); let n = 0; for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 6) n++; return n > 24; }).map((view) => view.portal.key);
+      clock = was; return moved;
+    },
     // Make every sound once, whether or not the browser will play it, and say what state the sound is in: a test that nothing in it falls over.
     soundCheck() { startSound(); if (!sound.ctx) return 'no sound here'; for (const k of Object.keys(sound.next)) sound.next[k] = 0; sound.since = 99; P.vx = 2; soundFrame(true); P.vx = 0; if (sound.chant) sound.next.chant = chantEpisode(sound.ctx.currentTime + 0.1, 7); for (const p of sound.portals) if (p.bubbles) gloop(sound.ctx.currentTime + 0.1, p.into); return sound.ctx.state + ', ' + sound.portals.length + ' portals with a sound of their own, ' + sound.choir.length + ' voices'; },
     // What is sounding, measured, since nobody here can listen: see soundListen in 70-sound.js.

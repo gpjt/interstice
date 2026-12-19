@@ -279,7 +279,9 @@ files, and a picture.
   as if it hung four metres behind the arch, ten metres wide and seven
   and a half high: the part seen shifts as the visitor moves, as a view
   through a doorway does. Until the picture comes, and if it never
-  does, the arch holds a sheet of slowly moving colour.
+  does, the arch holds a sheet of slowly moving colour. Over each
+  picture the portal draws what moves there ("What moves in the
+  portals", below).
 - **Walking** is the shared library `wwwad-walk`, unchanged. Seeing
   other people, names, sign-in, chat and the server are `wwwad-core`.
 - **Visitors** are robed figures in ink, all of them white. A
@@ -288,7 +290,14 @@ files, and a picture.
 
 ### The portal pictures
 
-Each is 896 by 672, taken on 17 December 2026 from that site's own
+Four of the five are pictures taken of the places they show; the
+fifth, Amagasa Street's, is painted here (below). A portal's picture
+need not be a true likeness: the owner's view (19 December 2026) is
+that it is this site's idea of the other place, as other sites'
+portals are theirs, and that it should give the feel of a quite
+different world, in colour, and not be in this site's ink.
+
+Each of the four is 896 by 672, taken on 17 December 2026 from that site's own
 scene with its own picture tool, looking level from eye height with a
 field of view of 86 degrees top to bottom, which is what the numbers in
 `src/60-portal.js` (`PORTAL_DEPTH`, `PORTAL_VIEW`) assume. A picture
@@ -304,7 +313,7 @@ and for two of them something other than `"place":0`:
 
 | Picture | View |
 |---|---|
-| `palazzo.jpg`, `amagasa.jpg`, `tallowwick.jpg` | `"place":0,"pitch":0`: where a visitor arrives |
+| `palazzo.jpg`, `tallowwick.jpg` (and `amagasa.jpg` until it was painted) | `"place":0,"pitch":0`: where a visitor arrives |
 | `hainmoor.jpg` | `"walk":[0,24],"yaw":0,"pitch":0`, nearer the stones than the arrival point, and with the log on the black screen hidden first (`"eval":["document.getElementById(\"boot\").style.display=\"none\""]`) |
 | `nerathis.jpg` | `"at":[0,6,30],"yaw":0`, with the log hidden as for Hainmoor. It was first taken without, and had that site's start-up log written across its top corner, still fading: the owner saw it in the portal. Retaken 18 December 2026 |
 
@@ -312,7 +321,7 @@ Amagasa Street's and Nerathis's picture hooks take no `fov`. In the
 copies, one line was added to each to take it
 (`if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); }`
 before the frame is drawn). Nothing remakes a picture when its site
-changes. Together they are 540 kB.
+changes. Together the five are 434 kB (540 before the painted one, which is smaller).
 
 Those two sites' pages fade their start-up log out, and the view in,
 over their first moments, and the picture tool they had drew its frame
@@ -322,6 +331,79 @@ which this site has; the keeper of the shared code found the cause).
 A site still on an older version needs its log hidden as above. Either
 way, look at the whole picture afterwards, corners included, at its
 full size.
+
+**Amagasa Street's is painted**, by `tools/amagasa-picture.cjs`, which
+draws it on a canvas in the tests' browser and writes the file:
+
+```
+node tools/amagasa-picture.cjs
+```
+
+A narrow street at night: neon signs in Japanese standing out from
+both walls, an arch over the street that says 雨傘通り (Umbrella
+Street, which is what the name means), red lanterns, shop windows,
+shutters and drinks machines, two people under clear umbrellas, purple
+light at the far end, and a wet road with the whole street reflected
+in it. It is laid out in metres and drawn in the same perspective the
+others were taken in, so it sits behind its arch as they do. It has
+no rain in it, on purpose: the picture that was taken of the real
+place had rain frozen in mid-air, which would have hung there among
+the falling rain the portal draws (the owner saw that before it
+was built). And since it is not a likeness, that site can change
+without this having to. The signs' words are real ones (noodles, a
+bar, a chemist, karaoke and so on) and are written with a font from
+the machine the tool is run on, so run it where a Japanese font is
+installed and look at the result. The picture taken on 17 December is
+in the repository's history. The tool also prints where one of the
+signs is in the picture, the cyan one that says ホテル (hotel): that
+sign stutters in the portal, which has to be told where it is (below).
+
+### What moves in the portals
+
+The pictures are still, and the portals are not (19 December 2026):
+each portal's shader draws, over its picture, whatever would be moving
+in that place. Nothing more is downloaded for it, and the pictures
+are not changed. It is all in `src/60-portal.js`: `alive` in a
+portal's line of `PORTALS` says which kind of movement, how much of
+it (`strength`), and where things are in that picture (`where`); the
+comment above `ALIVE` there says what each number is.
+
+| Portal | Kind | What moves |
+|---|---|---|
+| Palazzo Lariano | `lake` | sunlight glittering on the lake, more of it toward the sun; lighter patches where wind crosses the water; the haze round the sun brightening and fading; the light on the paving coming and going as if clouds were passing |
+| Amagasa Street | `rain` | rain falling, near, further and far; the reflections in the wet road shivering; drops landing on it; the hotel sign going bad for a few seconds now and then |
+| Hainmoor | `mist` | banks of mist drifting along the horizon, so that the stones' feet come and go, and thinner wisps nearer; gusts crossing the grass, which leans as each passes |
+| Nerathis | `sea` | the whole view swaying slightly, as through water; a web of light moving on the sea floor; shafts of light from above; the weed leaning; bubbles rising |
+| Tallowwick | `fair` | the string of pennants over the street fluttering; smoke from the two chimneys by the clock |
+
+What to know before changing any of it:
+
+- **`where` belongs to the picture.** The lake's glitter is put
+  between two heights, the pennants along a curve, the smoke over two
+  chimney tops, the stutter on one sign. A picture that is taken or
+  painted again needs its numbers found again, by looking at it.
+- **The pictures of Tallowwick and the Palazzo had things in them
+  that the movement is laid over**: two wisps of smoke, which the
+  drawn smoke rises through and leans the same way as; and the sun's
+  own reflection. Amagasa Street's rain was the one that could not be
+  laid over, which is why that picture was painted.
+- **Pennants in front of a building move less** than those against
+  the sky, since moving them moves that part of the picture, and a
+  roof's edge would bend with them.
+- **A visitor who has asked for less motion gets the pictures alone.**
+  The movement is compiled out of the shader for them, not slowed.
+- **The owner watched all five and approved them** (19 December
+  2026, on his own machine, before they were deployed), with one
+  change: the lake's glitter was made 30% dimmer than first drawn.
+  The agent that built them saw stills only, which show that each
+  thing is drawn in the right place and at a sensible weight, and
+  nothing about speed. Each kind has one `strength`, and its parts
+  can be turned down separately in the shader. Not yet looked at on
+  a real phone.
+- `npm run test:pictures` draws each portal twice, two seconds apart,
+  and fails if one has stopped moving (`__dbg.portalMoves`); and
+  again as for a visitor who has asked for less motion
+  (`test/door-still.json`), when none may move.
 
 ## The Cartographer
 

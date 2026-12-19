@@ -417,3 +417,20 @@ sound's clock, checking again when its timer fires, not trusting one
 not as a wrong note. It showed first after the shared code was moved
 to `73d34c3`, but the fault was in this site's test, and nothing says
 the new code caused it.
+
+### The picture tool cannot be a visitor who has asked for less motion
+
+For `shot.cjs` in `wwwad-core`. This site leaves things out, or holds
+them still, for a visitor whose device asks for less motion
+(`prefers-reduced-motion`): a falling sheet, a turning sphere, what
+moves in its portals. Nothing in a spec asks the tests' browser to be
+such a visitor, so none of that could be pictured or tested. This
+site added a switch of its own (`"cfg":{"reduced":true}`, read where
+the page reads the media query), which tests the page's own flag and
+not the query.
+
+Playwright can set it for real: `reducedMotion: 'reduce'` among the
+options to `newContext`. A word in the spec that passes it through
+(`"reduced": true`, say) would let any site test this with no switch
+in its page. Not tried here, since the tool is not this site's to
+change.
