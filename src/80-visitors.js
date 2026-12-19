@@ -4,9 +4,15 @@
 // This file draws them, and tells the shared code about this place. With no
 // server answering, none of this shows and the place is walked alone.
 //
-// A visitor is a robed figure drawn in ink like everything else, with a wash
-// of their own colour over the robe: they come from the worlds outside, and
-// are not of the print. All the figures are one instanced mesh.
+// A visitor is a robed figure drawn in ink like everything else, and every one
+// of them is white: a little paler than the paper, so that they stand out
+// from the stone and no more. A visitor's own colour is not on the figure. It
+// is on the name over their head, as a spot beside the name and the line
+// round it (src/page.html). The figures were washed with it at first, and the
+// owner found them too bright for the place (19 December 2026). Bare paper
+// and a faint wash of the colour were tried too; he chose the white.
+// FIGURE_WASH below brings some colour back. All the figures are one
+// instanced mesh.
 //
 // A bot is drawn as the Cartographer: taller, bearded, hatted, spectacled,
 // with an atlas open in his hands, and with no colour at all, since he belongs
@@ -18,12 +24,14 @@
 // Because the tower repeats, so does everyone in it. Each figure is drawn in
 // the copies of the tower above and below and in the four beside, and so is
 // the visitor themselves, who can therefore be seen, by looking up the well
-// or across the chasm, standing exactly where they stand. Someone who has not
-// joined in has no colour yet, and sees themselves as bare paper.
+// or across the chasm, standing exactly where they stand: white like the
+// rest, whether or not they have joined in.
 // Visitors are not colliders: people walk through each other.
 // ===========================================================================
 
 const VISITOR_MAX = 32;                                    // how many visitors are drawn at once
+const FIGURE_BODY = '#f5f0e4';                             // what every figure is washed with: the white among the colours a visitor can choose. null for bare paper
+const FIGURE_WASH = 0;                                     // how much of a visitor's own colour is laid in its place: 0 is none, 1 is all of it (which is strong)
 // Where else each figure is drawn: [east, up, south] in towers. The first is the tower the visitor is in.
 const FIGURE_COPIES = [[0, 0, 0], [0, 1, 0], [0, -1, 0], [0, 2, 0], [0, -2, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]];
 let others = [];                                           // the people here, as the shared code last gave them
@@ -54,6 +62,8 @@ function buildVisitors() {
   figures.count = 0; figures.frustumCulled = false; figures.renderOrder = 4; scene.add(figures);
   paintFigures = () => {
     let n = 0, m = 0;
+    const body = FIGURE_BODY ? new THREE.Color(FIGURE_BODY).convertLinearToSRGB() : blank;      // the shader wants a colour as a screen shows it
+    const wash = (hex) => (FIGURE_WASH > 0 ? colour.set(hex).convertLinearToSRGB().lerp(body, 1 - FIGURE_WASH) : body);
     const put = (x, y, z, yaw, s, tall, tint, from) => {
       for (let c = from; c < FIGURE_COPIES.length; c++) {
         const [i, k, j] = FIGURE_COPIES[c];
@@ -65,9 +75,9 @@ function buildVisitors() {
     for (let i = 0; i < count; i++) {
       const v = others[i];                                 // v.colour has been through wwwadCleanColour: it is a plain #rrggbb and nothing else
       if (v.bot) put(v.x, v.y, v.z, v.yaw, 1.06, 1, null, 0);       // the Cartographer does not bob, and is the same size wherever he is
-      else put(v.x, v.y + v.bob, v.z, v.yaw, v.s, v.tall, colour.set(v.colour).convertLinearToSRGB(), 0);      // the shader wants the colour as a screen shows it
+      else put(v.x, v.y + v.bob, v.z, v.yaw, v.s, v.tall, wash(v.colour), 0);
     }
-    if (walker.mode === 'walk') put(P.x, P.gy, P.z, P.yaw, 1, 1, net.present && net.colour ? colour.set(net.colour).convertLinearToSRGB() : blank, 1);      // the visitor themselves, everywhere but where they are
+    if (walker.mode === 'walk') put(P.x, P.gy, P.z, P.yaw, 1, 1, net.present && net.colour ? wash(net.colour) : body, 1);      // the visitor themselves, everywhere but where they are
     figures.count = n; figures.instanceMatrix.needsUpdate = true; if (n) figures.instanceColor.needsUpdate = true;
     scholars.count = m; scholars.instanceMatrix.needsUpdate = true;
     return count;

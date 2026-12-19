@@ -75,6 +75,10 @@ body[data-mode="walk"] .hud { display: flex; }
 body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
 /* Names over heads and the chat box come from wwwad-core with their own layout. Here: the colours of what is said, and only while walking. */
 #labels { display: none; --wwwad-bubble: rgba(236, 224, 194, 0.95); --wwwad-bubble-text: var(--ink); }
+/* A visitor's colour is shown here and nowhere else: their figure is ink on paper (src/80-visitors.js). So the line round a name is
+   heavier than the shared code draws it, and there is a spot of the colour before the name. --c is the visitor's colour, set by the shared code. */
+#labels .wwwad-name { border-width: 2px; }
+#labels .wwwad-name::before { content: ''; display: inline-block; width: 0.62em; height: 0.62em; margin-right: 0.45em; border-radius: 50%; background: var(--c, transparent); }
 body[data-mode="walk"] #labels { display: block; }
 body:not([data-mode="walk"]) #chat { display: none; }
 /* Where a portal leads, shown as the visitor comes up to it. */

@@ -282,8 +282,9 @@ files, and a picture.
   does, the arch holds a sheet of slowly moving colour.
 - **Walking** is the shared library `wwwad-walk`, unchanged. Seeing
   other people, names, sign-in, chat and the server are `wwwad-core`.
-- **Visitors** are robed figures in ink with a wash of their own
-  colour. A bot is drawn as the Cartographer (below).
+- **Visitors** are robed figures in ink, all of them white. A
+  visitor's colour is on the name over their head. A bot is drawn as
+  the Cartographer (below).
 
 ### The portal pictures
 
@@ -581,15 +582,23 @@ Choices that someone might otherwise undo by accident.
   two portals, both flights of steps and the arch on the axis in it.
 - **The door places are left out of the Places menu**, so that portals
   are found by walking. The four in the menu are the views.
-- **Visitors are in colour.** The brief says the portals are the one
-  exception to the monochrome. Visitors are a second, on purpose: they
-  have chosen a colour, other sites show it, and it is how people tell
-  each other apart. They are from outside, like the views. The
-  Cartographer has none. **The owner has not yet been asked about
-  this**; if it is wrong, the wash is one line in `src/10-ink.js`
-  (`vTint`).
-- **A visitor who has not joined in sees themselves as bare paper** in
-  the other towers. They have no colour yet.
+- **Visitors are white, and their colour is on their name.** They
+  were in colour at first: a strong wash of the colour each had
+  chosen, as a second exception to the monochrome after the portals.
+  The owner found them too vibrant, taking the eye from the place
+  (19 December 2026). Three other ways were drawn for him: bare paper,
+  which lost the figures against the stone; a faint wash of the
+  colour, like a tinted plate; and every figure washed with the white
+  among the colours a visitor may choose, which he chose. It comes
+  out a little paler than the paper. A visitor's own colour is still
+  theirs and still sent to other sites: here it is the line round
+  their name and a spot before it, which this site draws heavier than
+  the shared code does (`src/page.html`). So somebody too far off for
+  their name to show cannot be told from anybody else. The
+  Cartographer is bare paper. `FIGURE_BODY` and `FIGURE_WASH` in
+  `src/80-visitors.js` are the two settings.
+- **A visitor's own figure in the other towers is white too**,
+  whether or not they have joined in.
 - **Sound is on unless turned off**, and the choice is kept in the
   browser. A browser plays nothing before the first key or touch in
   any case.

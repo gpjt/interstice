@@ -225,7 +225,10 @@ npm run shot -- '{"cfg":{"manual":true,"server":null},"eval":["__dbg.drawVisitor
 
 An entry is what `src/80-visitors.js` draws from: where the figure
 stands, the way it faces in radians, its size, and its colour. Add
-`bot:true` to one and it is drawn as the Cartographer.
+`bot:true` to one and it is drawn as the Cartographer. Every figure
+is drawn white whatever its colour (the owner, December 2026): the
+colour shows on the name over a visitor's head, which only a server
+puts there, so it is not in such a picture.
 
 To find the numbers for a spot, walk there in `npm run serve` with
 `#position=on` after the address (`http://localhost:8780/#position=on`).
@@ -547,7 +550,8 @@ their own). Read the whole of the one they choose before starting.
   in afresh, which changing their name or colour does. So check how
   visitors look to each other from two browsers that have both joined
   in. From a signed-out window the colours look wrong, and are meant
-  to.
+  to. The colour is on the name over a visitor's head and not on the
+  figure, which is white for everybody.
 - A visitor's `id` is theirs for one stay: it is new when they come
   back, and when they change their name or colour. So is the number
   handed to `dress`, which is made from it (`dress` is where a site
