@@ -200,12 +200,17 @@ Every one of the five sites now has a portal back to here (the owner
 said so on 18 and 19 December 2026 and gave the names), so each portal
 asks for the place beside that one, and a visitor steps out of the
 door or gate they would come back through. The names are those
-sites' own and differ: a door at three, a gate at two. A name that
-is wrong does no harm (the visitor lands at that site's first place),
-so it would not be noticed here: none of the five has been walked
-through from this end since the change. The portals back should ask
-this site for the matching "door" place above (`palazzo-door` and so
-on).
+sites' own and differ: a door at three, a gate at two. The portals
+back ask this site for the matching "door" place above
+(`palazzo-door` and so on).
+
+The owner walked all of it on the deployed site (19 December 2026, on
+a desktop): into each of the five portals, arriving beside that
+site's portal back; round, and back through it, arriving at the
+matching door here. All ten were right. A few were tried on a phone
+as well, and were right there. A name that is wrong does no harm (the
+visitor lands at that site's first place), which is why it took
+walking to know.
 
 There are forty-eight bays that can hold a portal (four to a side on
 each of three storeys; the fifth, on the axis, is a balcony, a bridge

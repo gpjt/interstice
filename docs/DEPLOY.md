@@ -491,7 +491,13 @@ sudo nginx -t && sudo systemctl reload nginx
 sudo systemctl restart interstice
 ```
 
-(Not yet run for a second folder on the owner's machine.)
+The copy and the reload were run on the owner's machine for
+`static/sounds` (19 December 2026), some time after the pull, and the
+check under "Checking it" then said `ok` for a file from each folder.
+The owner then heard the lute at the portal on the deployed site.
+Until they were, the page got a 404 for the lute and that portal was
+silent, with nothing else amiss. Whether the restart matters where
+nginx serves the files was not established.
 
 Everything in a listed folder is sent to anyone who asks.
 
