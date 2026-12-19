@@ -436,8 +436,27 @@ What to know before changing any of it:
   The agent that built them saw stills only, which show that each
   thing is drawn in the right place and at a sensible weight, and
   nothing about speed. Each kind has one `strength`, and its parts
-  can be turned down separately in the shader. Not yet looked at on
-  a real phone.
+  can be turned down separately in the shader.
+- **On the owner's phone the mist at Hainmoor had a hard upright edge
+  on its right** that no desktop showed (20 December 2026, on the
+  deployed site; the other four looked right there). It could not be
+  reproduced here, so what was changed is what could differ from one
+  graphics chip to another, and **whether it is cured is not known
+  until he has looked again**. Two things. The smooth noise that
+  shapes the mist (and the gusts, the cloud shadows, the shafts of
+  light and the smoke) was worked out from a sine multiplied by tens
+  of thousands, at the four corners of a square, and that sum can
+  come out differently on different chips, which would put an edge
+  where two squares meet; it is now read from the same picture of
+  random numbers the ink is drawn with, which every device already
+  draws rightly. And the mist was placed by where it is in the
+  picture, so beyond the picture's edge, where the picture is met
+  again in a mirror, it turned back along a line; it is now placed by
+  where it is in the view. Stills before and after look alike. The
+  owner, asked afterwards: he had been looking at the portal straight
+  on, and the line was upright and moved with the mist. That is the
+  first of the two and not the second, whose line would have stayed
+  where it was and been seen only from one side.
 - `npm run test:pictures` draws each portal twice, two seconds apart,
   and fails if one has stopped moving (`__dbg.portalMoves`); and
   again as for a visitor who has asked for less motion
@@ -657,8 +676,10 @@ they are not lost. None is being worked on.
   `PORTAL_FADED` fades all five.
 - **The Cartographer's words**: his notes, the errata and surveys,
   and now the directory's plan. All first drafts.
-- **Real phones**: the smallest writing on the desk and on the
-  directory's plan, and the moving portals.
+- **Real phones**: the smallest writing on the desk; and the mist at
+  Hainmoor, to see whether its hard edge has gone ("What moves in the
+  portals"). The directory's plan and the other portals have been
+  looked at on one.
 - **The sphere and the chant together**: nobody has yet watched the
   rings come into line as the song begins again.
 
@@ -698,9 +719,8 @@ they are not lost. None is being worked on.
   with "one up" or "two up" after its name. None of that has been
   seen, since no such portal exists.
 - **On a phone held upright the plan is wider than the screen** from
-  as close as a visitor can get: a step back shows all of it, with
-  the names still readable in a phone-sized picture. Not yet looked
-  at on a real phone.
+  as close as a visitor can get: a step back shows all of it. The
+  owner has read it on a real phone (20 December 2026).
 - The five portals are on the north, east and south walls of the
   lowest storey. The west wall and the two galleries above have none
   yet. Nothing depends on which arch a portal is in.

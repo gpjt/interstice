@@ -74,13 +74,20 @@ void main() {
 }`;
 const PORTAL_FRAGMENT = /* glsl */`
 precision highp float;
-uniform sampler2D uMap; uniform float uCame, uTime, uFog, uDepth, uFaded, uMove;
+uniform sampler2D uMap, uNoise; uniform float uCame, uTime, uFog, uDepth, uFaded, uMove;
 uniform vec3 uA, uB, uPaper, uInto, uAcross; uniform vec2 uView; uniform vec4 uWhere[3];
 varying vec3 vPos; varying vec2 vAt;
 float chance(float n) { return fract(sin(n * 127.1) * 43758.5453); }
 float chance(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-// Chance made smooth, and three sizes of it laid together: the shape of a cloud, a bank of mist, a gust.
-float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(chance(i), chance(i + vec2(1.0, 0.0)), f.x), mix(chance(i + vec2(0.0, 1.0)), chance(i + vec2(1.0, 1.0)), f.x), f.y); }
+// Chance made smooth, and three sizes of it laid together: the shape of a cloud, a bank of mist, a gust. The smooth
+// kind is read from the picture of random numbers that the ink is drawn with (uNoise, 10-ink.js), and NOT worked out
+// with chance() at the four corners round a point and mixed: that is the usual way, and on the owner's phone the mist
+// it made had a hard upright edge that no desktop showed (20 December 2026). The likely cause, which could not be
+// reproduced here: chance() multiplies a sine by tens of thousands, so the least difference in how a graphics chip
+// does the sum gives another number altogether, and a corner that two neighbouring squares share must come out the
+// same from both. Reading a picture has no such sum in it. chance() is still right for what is all one square (a
+// streak of rain, a glint, a bubble).
+float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return textureLod(uNoise, (i + f + 0.5) / 256.0, 0.0).r; }
 float cloud(vec2 p) { return 0.5 * soft(p) + 0.3 * soft(p * 2.1 + 7.3) + 0.2 * soft(p * 4.3 + 1.7); }
 // Where on the ground a point of the picture below its horizon is, in metres: to the right of the middle, and away.
 // The pictures look level from eye height with 86 degrees from top to bottom, which is where the numbers come from.
@@ -178,8 +185,10 @@ void main() {
   vec3 seen = texture2D(uMap, uv).rgb;
   seen *= 1.0 + uMove * grass * 0.1 * (gust - 0.4);
   // Mist: banks of it along the horizon, going slowly by, and thinner wisps over the nearer ground.
-  float bank = smoothstep(0.38, 0.72, cloud(vec2(uv.x * 2.4 + uTime * 0.035, uv.y * 7.0 + uTime * 0.008))) * exp(-pow((uv.y - horizon - 0.02) / 0.1, 2.0));
-  float wisp = smoothstep(0.45, 0.8, cloud(vec2(uv.x * 5.0 + uTime * 0.09, uv.y * 14.0))) * smoothstep(0.2, horizon, uv.y) * (1.0 - smoothstep(horizon, horizon + 0.25, uv.y));
+  // It is placed by how far across the view it is (q.x), not across the picture (uv.x): beyond the picture's edge the picture
+  // is met again turned over, and mist placed by the picture would turn back there and drift the other way, along a line.
+  float bank = smoothstep(0.38, 0.72, cloud(vec2(q.x * 2.4 + uTime * 0.035, uv.y * 7.0 + uTime * 0.008))) * exp(-pow((uv.y - horizon - 0.02) / 0.1, 2.0));
+  float wisp = smoothstep(0.45, 0.8, cloud(vec2(q.x * 5.0 + uTime * 0.09, uv.y * 14.0))) * smoothstep(0.2, horizon, uv.y) * (1.0 - smoothstep(horizon, horizon + 0.25, uv.y));
   seen = mix(seen, uWhere[1].rgb, uMove * min(0.8, 0.6 * bank + 0.2 * wisp));
 #elif ALIVE == 4
   float bed = uWhere[0].x;
@@ -238,7 +247,7 @@ function buildPortals() {
     geometry.setAttribute('aOffset', new THREE.InstancedBufferAttribute(new Float32Array(cells), 3));
     const alive = portal.alive || {}, where = [0, 1, 2].map((n) => new THREE.Vector4(...((alive.where || [])[n] || [2, 2, 2, 2])));
     const material = new THREE.ShaderMaterial({ vertexShader: PORTAL_VERTEX, fragmentShader: PORTAL_FRAGMENT, side: THREE.DoubleSide, defines: { ALIVE: REDUCED ? 0 : ALIVE[alive.kind] || 0 }, uniforms: {
-      uMap: { value: null }, uCame: { value: 0 }, uTime: inkUniforms.uTime, uFog: { value: Q.fog * 1.3 }, uDepth: { value: PORTAL_DEPTH }, uFaded: { value: PORTAL_FADED }, uView: { value: new THREE.Vector2(...PORTAL_VIEW) },
+      uMap: { value: null }, uNoise: inkUniforms.uNoise, uCame: { value: 0 }, uTime: inkUniforms.uTime, uFog: { value: Q.fog * 1.3 }, uDepth: { value: PORTAL_DEPTH }, uFaded: { value: PORTAL_FADED }, uView: { value: new THREE.Vector2(...PORTAL_VIEW) },
       uMove: { value: alive.strength ?? 1 }, uWhere: { value: where },
       uA: { value: new THREE.Color(portal.glow[0]) }, uB: { value: new THREE.Color(portal.glow[1]) }, uPaper: { value: new THREE.Color(PAPER) },
       uCentre: { value: new THREE.Vector3(at.x + at.nx * back, at.y, at.z + at.nz * back) }, uInto: { value: new THREE.Vector3(at.nx, 0, at.nz) }, uAcross: { value: new THREE.Vector3(ax, 0, az) },

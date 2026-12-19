@@ -550,6 +550,20 @@ their own). Read the whole of the one they choose before starting.
   move, only stills, and must say so; `"cfg":{"reduced":true}` in a
   spec shows the place as a visitor who has asked for less motion
   gets it, with the pictures alone.
+- **A shader that looks right here may not on a phone**, and the
+  tests' browser, which draws in software, will not show it. One
+  cause met: random numbers made from a sine multiplied by a large
+  number (`chance` in `src/60-portal.js`) come out differently on
+  different graphics chips. That is harmless for one cell (a streak
+  of rain), and wrong for anything smooth that is mixed from several
+  cells' corners, which must agree: for that, read the picture of
+  random numbers (`soft` there; `drift` in `src/10-ink.js`). Say that
+  a new shader has not been seen on a phone, and ask the owner to
+  look.
+- **A comment inside a shader must have no backtick in it.** The
+  shaders are written between backticks, and one in a comment ends
+  the shader there: the page then fails as it starts. `npm run check`
+  finds it; run that before taking pictures.
 - The chant's phrase is chosen by the clock (`chantWhen` in
   `src/70-sound.js`), so a visitor may wait up to two minutes for
   it. To hear it at once, and in order, put `#chant=start` after the
