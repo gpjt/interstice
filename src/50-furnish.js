@@ -62,8 +62,8 @@ function lettering(g, text, x, y, size, o = {}) {
 
 // --- the plaques ---------------------------------------------------------------------------------
 // What is written over an arch that leads nowhere yet. The Cartographer's hand; he has not been consistent.
-const WAITING = ['Reserved', 'Not yet', 'Elsewhere', 'Pending survey', 'Here, formerly', 'Mislaid', 'See overleaf', 'Unverified', 'Withdrawn for correction', 'Thursdays only',
-  'No such place', 'As above', 'As below', 'Under revision', 'Terra incognita', 'Awaiting a world', 'Ask the Cartographer', 'Do not ask the Cartographer', 'Vacant', 'Occupied (elsewhere)',
+const WAITING = ['Reserved', 'Not yet', 'Elsewhere', 'Elsewhen', 'Pending survey', 'Here, formerly', 'Mislaid', 'See overleaf', 'Unverified', 'Withdrawn for correction', 'Thursdays only',
+  'No such place', 'As above', 'As below', 'Under revision', 'Terra incognita', 'Ask the Cartographer', 'Do not ask the Cartographer', 'Vacant', 'Occupied (elsewhere)',
   'This way, provisionally', 'Out of scale', 'Not to be mapped', 'Apocryphal', 'To let', 'Probably nothing', 'Errata'];
 // And over the arches of the arcade, where a visitor on the Concourse looks for the way.
 const BEARINGS = [['North', 'provisionally'], ['East', 'or thereabouts'], ['South', 'formerly North'], ['West', 'by convention'], ['Upstairs', 'see Downstairs'], ['This floor', 'again'], ['Downstairs', 'see Upstairs'], ['The same floor', 'another one']];
@@ -145,7 +145,7 @@ const ERRATA = ['for ‘up’ read ‘up’.', 'for ‘North’ read ‘North, f
   'for ‘here’ read ‘there’, and the other way about.', 'for ‘infinite’ read ‘large’. (Reverted.)', 'for ‘the end of the bridge’ read ‘the bridge, so far’.', 'for ‘a tower’ read ‘the tower’.',
   'for ‘Thursday’ read ‘today’.', 'for ‘the last step’ read ‘the first step’.', 'the plate facing p. 12 is the right way up. Turn the reader.', 'for ‘downstairs’ read ‘upstairs, eventually’.',
   'for ‘one inch to the mile’ read ‘no scale’.', 'for ‘unexplored’ read ‘unexplored by me’.', 'for ‘the window’ read ‘a window’. There are several, all of them this one.', 'for ‘ceiling’ read ‘floor, from below’.',
-  'yesterday’s erratum was itself in error. Disregard it, and this.', 'for ‘exit’ read ‘entrance to somewhere else’.', 'for ‘silence’ read ‘singing, faintly’.', 'for ‘lost’ read ‘not yet catalogued’.'];
+  'yesterday’s erratum was itself in error. Disregard it, and this.', 'for ‘exit’ read ‘entrance to somewhere else’.', 'for ‘silence’ read ‘eldritch chanting, faintly’.', 'for ‘lost’ read ‘not yet catalogued’.'];
 // And the survey of the day: what was surveyed, and what was found.
 const SURVEYS = [['the north gallery', 'where it was.'], ['the stairs', 'one more than yesterday, or one fewer.'], ['the well', 'deep. Further soundings tomorrow.'], ['the broken bridge', 'still broken, to the same length.'],
   ['the tower opposite', 'occupied. He waved when I did.'], ['the ceiling', 'none. Looked twice.'], ['the east gallery', 'west of where it should be.'], ['the armillary', 'turning. Round what, not established.'],

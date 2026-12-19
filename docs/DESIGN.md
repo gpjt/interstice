@@ -680,10 +680,12 @@ they are not lost. None is being worked on.
   the place's colour was being discussed: they are where the colour
   is, and moving has made it busier). Each has a `strength`, and
   `PORTAL_FADED` fades all five.
-- **The Cartographer's words**: his notes, the errata and surveys,
-  and now the directory's plan. All first drafts.
 
-Looked at since and done with (the owner, 19 December 2026): on a
+Looked at since and done with (the owner, 19 December 2026): the
+Cartographer's words, every one of which he read and passed, with two
+changes (a plaque "Elsewhen" beside "Elsewhere" in place of "Awaiting
+a world", and the nineteenth erratum's singing made eldritch
+chanting); on a
 real phone, the directory's plan, the moving portals, and the mist at
 Hainmoor, whose hard edge has gone; and the sphere and the chant
 together, which keep time: the rings come into line as the song
