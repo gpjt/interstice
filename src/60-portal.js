@@ -137,6 +137,7 @@ void main() {
   // and it never reaches the edge. Sideways there is more of the world to be seen, so the picture is met again, turned over,
   // as in a mirror set at its edge: more street beside the street.
   vec2 q = vec2(at.x / uView.x + 0.5, (at.y - 1.68) / uView.y * 2.0);
+  vec2 inView = vec2(q.x, q.y * 0.5 + 0.5);                        // where in the picture that would be, were the picture not made to give way: a straight line in this is straight on the screen
   float up = max(abs(q.y) - 0.55, 0.0);
   q.y = sign(q.y) * (min(abs(q.y), 0.55) + 0.44 * tanh(up / 0.44));
   vec2 uv = vec2(1.0 - abs(1.0 - mod(q.x, 2.0)), q.y * 0.5 + 0.5);
@@ -199,10 +200,14 @@ void main() {
   vec3 seen = texture2D(uMap, uv).rgb;
   // The web of light on the sea floor, fainter with distance.
   seen += uMove * low * (0.13 * ripples(g * 3.1, uTime) + 0.09 * ripples(g.yx * 5.3 + 4.0, uTime * 1.3)) * (0.35 + 0.65 * soft(g * 0.7 + uTime * 0.1)) / (1.0 + 0.08 * g.y) * vec3(0.65, 1.0, 0.92);
-  // Shafts of light from the surface, fanning out from over the top of the picture and shifting.
-  vec2 fromTop = (uv - vec2(uWhere[0].y, 1.25)) * vec2(1.333, 1.0); float fan = atan(fromTop.x, -fromTop.y);
-  float shaft = soft(vec2(fan * 11.0 + uTime * 0.06, uTime * 0.09)) * soft(vec2(fan * 27.0 - uTime * 0.04, 4.0 + uTime * 0.05));
-  seen += uMove * 0.17 * smoothstep(0.2, 0.6, shaft) * smoothstep(0.15, 0.95, uv.y) * vec3(0.55, 0.95, 0.9);
+  // Shafts of light from the surface, fanning out from over the top of the picture and shifting. They are laid out in
+  // the view (inView) and not in the picture (uv): the picture gives way toward its top and sways, and shafts laid out
+  // in it were bent by both (the owner saw them curve, 20 December 2026). Light goes straight. The point they fan from
+  // is three picture heights up, further than anybody can look through the arch: nearer, it could be seen from close
+  // under the arch, as a star with shafts going up from it as well as down.
+  vec2 fromTop = (inView - vec2(uWhere[0].y, 3.0)) * vec2(1.333, 1.0); float fan = atan(fromTop.x, -fromTop.y);
+  float shaft = soft(vec2(fan * 38.0 + uTime * 0.06, uTime * 0.09)) * soft(vec2(fan * 92.0 - uTime * 0.04, 4.0 + uTime * 0.05)) * step(fromTop.y, 0.0);
+  seen += uMove * 0.17 * smoothstep(0.2, 0.6, shaft) * smoothstep(0.15, 0.95, inView.y) * vec3(0.55, 0.95, 0.9);
   // And bubbles, some nearer and some further off.
   seen += uMove * (0.3 * bubbles(uv, 15.0, 0.07, 0.0075) + 0.2 * bubbles(uv + 0.31, 27.0, 0.05, 0.0045)) * vec3(0.8, 1.0, 0.97);
 #elif ALIVE == 5

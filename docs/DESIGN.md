@@ -425,6 +425,12 @@ What to know before changing any of it:
   drawn smoke rises through and leans the same way as; and the sun's
   own reflection. Amagasa Street's rain was the one that could not be
   laid over, which is why that picture was painted.
+- **The shafts of light at Nerathis are laid out in the view, not in
+  the picture.** A portal's picture gives way toward its top and
+  bottom so that it is never run off, and that one also sways; shafts
+  laid out in the picture were bent by both, and the owner saw them
+  curve (20 December 2026). Anything that should be straight (a
+  shaft, a beam, a wire) goes by the view (`inView` in the shader).
 - **Pennants in front of a building move less** than those against
   the sky, since moving them moves that part of the picture, and a
   roof's edge would bend with them.
