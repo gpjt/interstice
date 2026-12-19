@@ -132,6 +132,11 @@ over it (`alive` in the portal's line; `docs/DESIGN.md`, "What moves
 in the portals"). A new portal's picture is still until it is given
 one.
 
+On the Concourse, facing whoever arrives, is a stand with a plan of
+the tower that says which arch leads where. A new portal is on it
+without being drawn there; look at it all the same, since its name is
+placed by rule (`docs/DESIGN.md`, "The directory").
+
 A portal back to here has to be added to the other site by its owner.
 It should lead to this site's address and ask for the place made for
 it: `palazzo-door`, `amagasa-door`, `hainmoor-door`, `nerathis-door`,

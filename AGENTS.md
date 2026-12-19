@@ -118,6 +118,17 @@ and ask them to share it with the template's owner.
   and so each bot, can bring an avatar of its own, which is work to be
   done in the shared code first. Until then, add nothing more here
   that is for a bot or depends on a visitor being one.
+- **Nothing of this place is coloured** (the owner, 19 December
+  2026). Colour comes from other worlds: it is in what is seen
+  through a portal, in the light a portal spills on the floor before
+  it, and on the name over a visitor's head, and nowhere else. Do not
+  add colour anywhere else, however small or useful, without asking
+  the owner first: a wash of colour on the directory's plan was tried
+  and taken off, and the figures were made white, because each
+  addition weakened the ink. Tell things apart in ink: weight of
+  line, hatching, a number, a name, a small drawing. And say so if a
+  change makes the colour that is already there stronger, larger or
+  busier.
 - **If the owner's brief promises something that has not arrived**
   (pictures to work from, a list of places, a file), say so before you
   start, and say what you will assume meanwhile. Do not build a whole
@@ -147,7 +158,7 @@ npm run test:page        # the page as published, by keyboard, mouse and touch, 
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the pictures in the portals: there when their files come, moving, still for a visitor who has asked for less motion, and the place all right when they do not come
 npm run test:sound       # every sound is made without falling over, the chant sings the notes it should, and the sphere's rings keep its time
-npm run test:papers      # what the Cartographer's papers say on a given day and the day after, and that the loose sheet falls clear
+npm run test:papers      # what the Cartographer's papers say on a given day and the day after, that the loose sheet falls clear, and that the directory's plan has every portal on it, where the portal is
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 ```
@@ -332,8 +343,10 @@ uses what an earlier one defines.
   (drawings made on a canvas as the page opens, and every word that is
   written on them), the Cartographer's papers (the notes he has
   pinned about the tower and the map on his desk, three of which are
-  different every day), the loose sheet that falls down the well, the
-  colour spilt in front of each portal, and the armillary sphere. The desk itself is in `src/40-scene.js`.
+  different every day), the directory's plan,
+  the loose sheet that falls down the well, the colour spilt in front
+  of each portal, and the armillary sphere. The desk itself and the
+  directory's stand are in `src/40-scene.js`.
 - `src/60-portal.js` the portals: where each leads, which arch it is
   in, what is seen through it, what moves there, and when a visitor
   is in one. Its top says how to add a destination.
@@ -505,11 +518,26 @@ their own). Read the whole of the one they choose before starting.
   survey likewise, so a line added or taken out changes what every
   later day shows. That is harmless, but `test/papers.json` names two
   days' lines and must be changed with them.
-- **The sheet of drawings is one picture, 2048 by 2560**, and every
+- **The sheet of drawings is one picture, 2048 by 3216**, and every
   drawing has its own rectangle of it (`sheetSlot`). Two that overlap
   draw over each other and nothing says so: look at where the others
-  are before adding one. The lowest fifth is the Cartographer's
-  papers, and is nearly full.
+  are before adding one. Below the shelves are the Cartographer's
+  papers, which are nearly full, and below those the directory's plan,
+  with room beside it (to the right of 968 across, from 2568 down).
+  It holds no colour: one number a point, how much paper shows.
+- **The directory's plan puts the portals on itself** (`directoryEntries`
+  and `drawDirectory` in `src/50-furnish.js`), from `PORTALS`: do not
+  write a portal's name into the drawing. After adding or moving a
+  portal, look at the plan (`shots/directory.jpg` from
+  `npm run test:papers`): the name is placed by rule, and may sit on
+  another (`docs/DESIGN.md`, "Known shortcomings"). The test names
+  the five there are and must be changed with them. To move the
+  stand, change `STAND` in `src/40-scene.js`, and the routes in
+  `test/walk.json` that are stopped by it; the plan and its "You are
+  here" go with it. Nothing on the plan may say that the tower comes
+  round again: the owner wants that found by climbing. It is read from the south: turning
+  it to be read from another side would also mean turning the plan,
+  which is not written.
 - **What moves in a portal is drawn over its picture by the portal's
   shader** (`alive` in a line of `PORTALS`, `src/60-portal.js`; the
   kinds are listed above `ALIVE` there and in `docs/DESIGN.md`, "What

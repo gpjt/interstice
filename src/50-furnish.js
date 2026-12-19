@@ -14,7 +14,7 @@
 // whatever serif the device has, and drawn again when the typeface arrives.
 // ===========================================================================
 
-const SHEET = 2048, SHEET_H = 2560;      // wide and high: the lowest fifth of it is the Cartographer's papers
+const SHEET = 2048, SHEET_H = 3216;      // wide and high: below the shelves it is the Cartographer's papers, and the directory's plan last
 const sheet = (() => {
   const canvas = document.createElement('canvas'); canvas.width = SHEET; canvas.height = SHEET_H;
   const texture = new THREE.CanvasTexture(canvas);
@@ -345,6 +345,124 @@ function drawWindow(g, W, H, r) {
   g.fillStyle = '#fff'; g.fillRect(0, H - 26, W, 22); g.fillStyle = '#000'; box(g, r, 2, H - 26, W - 4, 20, 2, 0.8);
 }
 
+// --- the directory ------------------------------------------------------------------------------------
+// A plan of the lowest storey, on the stand on the Concourse (STAND in 40-scene.js), that says which arch leads where.
+// It is the Cartographer's, and is not to be relied on except about the portals: those are put on it from PORTALS,
+// each at its own arch, so a destination added there is on the plan without anybody remembering to draw it. It lies
+// the way the place does: its north is north for whoever reads it from the south, which is where the stand is read from.
+// It is of one storey, and says so; beside it is the tower from the side, a storey to a row, saying what is on each
+// and how many portals, which is also counted from PORTALS. Nothing on it says that the tower comes round again.
+// It is all ink. A wash of each portal's colour over its arch was tried, and the owner had it taken off (19 December
+// 2026): colour here is what comes from other worlds, and the place loses something each time more is added.
+const PLAN = { w: 960, h: 640, cx: 290, cy: 335, s: 10, wide: 1.2 };      // the drawing's size on the sheet; where the middle of the tower is on it; how many of its points to a metre of tower; how wide it is on the stand, in metres
+const planAt = (x, z) => [PLAN.cx + x * PLAN.s, PLAN.cy + z * PLAN.s];    // where a spot in the tower is on the drawing
+const COUNT = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+// What the plan says of each portal. One list, made from PORTALS, for the drawing, for the colours, and for the test
+// that the plan tells the truth (__dbg.directory). x, z: the middle of its arch at the wall's inner face.
+function directoryEntries() {
+  return PORTALS.map((p) => {
+    const at = bayPlace(...p.bay);
+    return { key: p.key, bay: p.bay, name: p.label.replace(/^the /, '') + ['', ', one up', ', two up'][p.bay[0]], number: 'Nº ' + ROMAN(p.number), x: at.x, z: at.z, nx: at.nx, nz: at.nz };
+  });
+}
+function drawDirectory(g, W, H, r) {
+  const S = PLAN.s, at = planAt, cx = PLAN.cx, cy = PLAN.cy;
+  const span = ([a, c], [e, f]) => [Math.min(a, e), Math.min(c, f), Math.abs(e - a), Math.abs(f - c)];      // a rectangle of the drawing, from two of its corners
+  const rect = (xa, za, xb, zb) => span(at(xa, za), at(xb, zb));                                              // and from two corners in the tower
+  const white = (q) => { g.fillStyle = '#fff'; g.fillRect(...q); g.fillStyle = '#000'; };
+  const turned = (text, x, y, size, o) => { g.save(); g.translate(x, y); g.rotate(-PI / 2); g.font = 'italic ' + size + 'px ' + FELL; const w = g.measureText(text).width; if (o && o.patch) white([-w / 2 - 4, -size * 0.62, w + 8, size * 1.24]); lettering(g, text, 0, 0, size); g.restore(); };
+  box(g, r, 3, 3, W - 6, H - 6, 2.4, 0.9); box(g, r, 11, 11, W - 22, H - 22, 0.8, 0.6);
+
+  // The well, in shadow: all that is inside the arcade but the Concourse, the bridges and the flights from them.
+  const bridges = [[-BRIDGE, -ARC0, BRIDGE, -CON], [-BRIDGE, CON, BRIDGE, ARC0], [-ARC0, -BRIDGE, -CON, BRIDGE], [CON, -BRIDGE, ARC0, BRIDGE]];
+  const flights = [[STAIR0, BRIDGE, STAIR1, ARC0, 'Up'], [STAIR0, -ARC0, STAIR1, -BRIDGE, 'Down (see Up)'], [-STAIR1, -ARC0, -STAIR0, -BRIDGE, 'Up'], [-STAIR1, BRIDGE, -STAIR0, ARC0, 'Down (see Up)']];
+  g.save(); g.beginPath(); for (const q of [[-ARC0, -ARC0, ARC0, ARC0], [-CON, -CON, CON, CON], ...bridges, ...flights]) g.rect(...rect(...q)); g.clip('evenodd');
+  hatch(g, r, ...rect(-ARC0, -ARC0, ARC0, ARC0), 5, 0.8, 0.5); g.restore();
+
+  // The outer wall; the arcade, with its piers; the Concourse and its eye, with the sphere in it; the bridges; the flights.
+  box(g, r, ...rect(-WALL1, -WALL1, WALL1, WALL1), 2.6, 0.8); box(g, r, ...rect(-WALL0, -WALL0, WALL0, WALL0), 1.2, 0.6);
+  box(g, r, ...rect(-ARC0, -ARC0, ARC0, ARC0), 1, 0.5);
+  for (let side = 0; side < 4; side++) {
+    for (let n = -2; n < 2; n++) { const a = (n + 0.5) * BAY; g.fillRect(...span(at(...quarter(side, a - 0.68, -ARC1)), at(...quarter(side, a + 0.68, -ARC0)))); }
+    g.fillRect(...span(at(...quarter(side, -ARC1, -ARC1)), at(...quarter(side, -ARC0 + 0.2, -ARC0 + 0.2))));
+  }
+  box(g, r, ...rect(-CON, -CON, CON, CON), 1.8, 0.6); box(g, r, ...rect(-OCU, -OCU, OCU, OCU), 1.4, 0.5);
+  g.lineWidth = 1.1; g.beginPath(); g.arc(cx, cy, 1.45 * S, 0, TAU); g.stroke(); g.beginPath(); g.ellipse(cx, cy, 1.45 * S, 0.5 * S, 0.5, 0, TAU); g.stroke(); g.beginPath(); g.ellipse(cx, cy, 1.45 * S, 0.45 * S, -0.9, 0, TAU); g.stroke();
+  for (const [xa, za, xb, zb] of bridges) { if (xb - xa < zb - za) for (const x of [xa, xb]) stroke(g, r, ...at(x, za), ...at(x, zb), 1.3, 0.4); else for (const z of [za, zb]) stroke(g, r, ...at(xa, z), ...at(xb, z), 1.3, 0.4); }
+  for (const [xa, za, xb, zb, says] of flights) {
+    white(rect(xa, za, xb, zb)); box(g, r, ...rect(xa, za, xb, zb), 1.1, 0.4);
+    for (let z = za + 1; z < zb - 0.5; z++) stroke(g, r, ...at(xa, z), ...at(xb, z), 0.7, 0.3);
+    turned(says, ...at(xa > 0 ? xa - 1.4 : xb + 1.4, (za + zb) / 2), 15, { patch: true });
+  }
+
+  // The arches of the outer wall: every bay is a recess, the middle one of each side a way out to a balcony, and a
+  // portal has heavy jambs and a bar across its back, which is what is seen through.
+  const entries = directoryEntries();
+  for (let side = 0; side < 4; side++) for (let bay = -2; bay <= 2; bay++) {
+    const p = bayPlace(0, side, bay), corner = (a, d) => at(p.x - p.nz * a + p.nx * d, p.z + p.nx * a + p.nz * d);      // so far across the arch, and so far into the wall
+    const line = (a0, d0, a1, d1, weight) => stroke(g, r, ...corner(a0, d0), ...corner(a1, d1), weight, 0.3);
+    if (bay === 0) {
+      white(span(corner(-1.5, -0.2), corner(1.5, 1.2))); for (const a of [-1.5, 1.5]) line(a, 0, a, 1, 1.6);
+      line(-2.6, 1, -2.6, 3.6, 1.1); line(-2.6, 3.6, 2.6, 3.6, 1.1); line(2.6, 3.6, 2.6, 1, 1.1); continue;
+    }
+    const portal = entries.find((e) => e.bay[1] === side && e.bay[2] === bay);
+    white(span(corner(-1.4, -0.2), corner(1.4, 0.8)));
+    for (const a of [-1.4, 1.4]) line(a, 0, a, 0.9, portal ? 2.8 : 0.9);
+    if (portal) g.fillRect(...span(corner(-1.4, 0.62), corner(1.4, 1)));
+  }
+  // Each portal's name, beyond the wall by its arch, and its number in the catalogue, as on the plaque over it.
+  for (const e of entries) {
+    const [px, py] = at(e.x + e.nx, e.z + e.nz);            // its arch, on the wall's outer face
+    if (e.nz) {                                            // in the north wall or the south: the name runs away from the middle
+      const out = e.nz < 0 ? -1 : 1, far = Math.abs(Math.round(e.x / BAY)) > 1 ? 50 : 0, y = py + out * (out < 0 ? 62 + far : 36 + far), o = { align: e.x < 0 ? 'right' : 'left' }, x = px + (e.x < 0 ? 12 : -12);
+      lettering(g, e.name, x, y, 30, { ...o, fit: 236 }); lettering(g, e.number, x, y + 24, 16, { ...o, upright: true, spaced: 1 });
+      stroke(g, r, px, py + out * 3, px, py + out * 22, 1, 0.3);
+    } else {
+      const out = e.nx > 0 ? 1 : -1, o = { align: out > 0 ? 'left' : 'right' }, x = px + out * 16;
+      lettering(g, e.name, x, py - 10, 30, { ...o, fit: out > 0 ? 196 : 70 }); lettering(g, e.number, x, py + 14, 16, { ...o, upright: true, spaced: 1 });
+      stroke(g, r, px + out * 3, py, px + out * 12, py, 1, 0.3);
+    }
+  }
+
+  // Where the reader is: at the stand. And, the tower being what it is, elsewhere.
+  const [hx, hy] = at((STAND.x0 + STAND.x1) / 2, (STAND.back + STAND.front) / 2 + 0.4);
+  g.beginPath(); g.moveTo(hx, hy - 6); g.lineTo(hx + 5, hy + 3); g.lineTo(hx - 5, hy + 3); g.closePath(); g.fill();
+  g.setLineDash([3, 5]); g.lineWidth = 1.1; g.beginPath(); g.moveTo(hx - 5, hy + 7); g.lineTo(152, 562); g.stroke(); g.setLineDash([]);
+  lettering(g, 'You are here.', 34, 578, 26, { align: 'left' }); lettering(g, '(Also there.)', 34, 606, 19, { align: 'left' });
+  turned('More of the same', 40, cy, 17);
+
+  // Down the right-hand side: what it is, which way is north, its scale, the other floors, what the marks mean, and his word for it.
+  const mx = 830, entriesOn = (storey) => COUNT[entries.filter((e) => e.bay[0] === storey).length] || 'many';
+  box(g, r, 722, 26, 216, 104, 1.8, 0.8); box(g, r, 728, 32, 204, 92, 0.7, 0.5);
+  lettering(g, 'A TRUE PLAN', mx, 54, 22, { upright: true, spaced: 2, fit: 176 }); lettering(g, 'of the INTERSTICE', mx, 80, 17, { upright: true, spaced: 1.5, fit: 180 }); lettering(g, 'this floor only, corrected', mx, 105, 18, { fit: 190 });
+  const ry = 176; g.lineWidth = 0.9; g.beginPath(); g.arc(mx, ry, 27, 0, TAU); g.stroke();
+  for (let k = 0; k < 8; k++) { const a = k * TAU / 8 - PI / 2, len = k % 2 ? 13 : 24; g.beginPath(); g.moveTo(mx, ry); g.lineTo(mx + Math.cos(a - 0.22) * len * 0.35, ry + Math.sin(a - 0.22) * len * 0.35); g.lineTo(mx + Math.cos(a) * len, ry + Math.sin(a) * len); g.closePath(); if (k % 2) g.stroke(); else g.fill(); }
+  lettering(g, 'North, provisionally', mx, ry + 43, 16, { fit: 200 });
+  stroke(g, r, 740, 250, 920, 250, 1.6, 0.4); for (let k = 0; k <= 4; k++) stroke(g, r, 740 + k * 45, 244, 740 + k * 45, 256, 1.1, 0.2);
+  lettering(g, 'Scale: 1 to 1, elsewhere', mx, 270, 15, { fit: 200 });
+  // The other floors: the tower from the side, a storey to a row. What is above the top one and below this one is the
+  // same three again, and the plan does NOT say so: the owner wants a visitor to find that out by climbing (19 December
+  // 2026). It says only that they are unknown, in Latin: an unknown storey, an unknown land.
+  const rows = [[null, 'Tabulatum incognitum'], [2, 'The stacks. A desk.'], [1, 'A gallery. Half a bridge.'], [0, 'THIS FLOOR'], [null, 'Terra incognita']];
+  let ty = 296;
+  for (const [storey, says] of rows) {
+    const tall = storey === null ? 22 : 42, x0 = 734, x1 = 790;
+    if (storey === null) { g.setLineDash([3, 4]); g.lineWidth = 1; g.strokeRect(x0, ty, x1 - x0, tall); g.setLineDash([]); lettering(g, says, x1 + 10, ty + tall / 2, 13, { align: 'left', fit: 136 }); }
+    else {
+      box(g, r, x0, ty, x1 - x0, tall, storey === 0 ? 2.4 : 1.2, 0.4); for (const x of [x0 + 12, x1 - 12]) stroke(g, r, x, ty, x, ty + tall, 0.7, 0.3);      // the wall each side, and the arcade within it
+      if (storey === 0) { hatch(g, r, x0 + 13, ty + 1, x1 - x0 - 26, tall - 2, 5, 0.8, 0.5); const cxh = (x0 + x1) / 2, cyh = ty + tall / 2; white([cxh - 8, cyh - 9, 16, 16]); g.beginPath(); g.moveTo(cxh, cyh - 6); g.lineTo(cxh + 5, cyh + 3); g.lineTo(cxh - 5, cyh + 3); g.closePath(); g.fill(); }
+      lettering(g, says, x1 + 10, ty + 13, storey === 0 ? 14 : 15, { align: 'left', fit: 136, upright: storey === 0, spaced: storey === 0 ? 1.5 : 0 });
+      lettering(g, 'Portals: ' + entriesOn(storey) + '.', x1 + 10, ty + 30, 14, { align: 'left', fit: 136 });
+    }
+    ty += tall;
+  }
+  for (const [y, heavy, says] of [[486, true, 'a portal'], [510, false, 'an arch that leads nowhere, yet']]) {
+    for (const x of [738, 764]) stroke(g, r, x, y - 7, x, y + 7, heavy ? 2.8 : 0.9, 0.2); if (heavy) g.fillRect(738, y - 8, 26, 5); else stroke(g, r, 738, y - 7, 764, y - 7, 0.9, 0.2);
+    lettering(g, says, 776, y, 16, { align: 'left', fit: 160 });
+  }
+  lettering(g, 'All portals verified.', mx - 14, 550, 20, { fit: 180 }); lettering(g, 'Nothing else is.', mx - 14, 575, 20, { fit: 180 }); lettering(g, 'C.', 918, 600, 30, { align: 'right' });
+}
+
 // --- the panels the drawings are pasted on --------------------------------------------------------
 const decals = { pos: [], uv: [], shade: [], idx: [], n: 0 };
 // One panel: on side `side` of the tower (as 40-scene.js turns it), centred at (x, y, z) of the unturned tower, w wide and h
@@ -426,6 +544,7 @@ function furnish() {
   sheetSlot('desk-map', 1016, 2272, 640, 280, drawDeskMap);
   sheetSlot('loose', 680, 2272, 320, 224, drawLoose);
   sheetSlot('loose-back', 1664, 2272, 320, 224, drawLooseBack);
+  sheetSlot('directory', 8, 2568, PLAN.w, PLAN.h, drawDirectory);
   paintSheet();
   // Drawn again when the lettering's typeface has come, if it comes. Nothing waits for it but the tests' pictures.
   const link = $('fell');
@@ -482,6 +601,12 @@ function furnish() {
     panel('note-erratum', on(DESK.x1 - 0.2, 0.5), [1, 0, 0], up, 0.3, 0.21, -0.09);
   }
 
+  // The directory's plan, on the slope of its stand, lifted a hair off it.
+  {
+    const run = STAND.front - STAND.back, rise = STAND.high - STAND.low, long = Math.hypot(run, rise), lift = 0.006;
+    panel('directory', [(STAND.x0 + STAND.x1) / 2, (STAND.low + STAND.high) / 2 + lift * run / long, (STAND.front + STAND.back) / 2 + lift * rise / long], [1, 0, 0], [0, rise / long, -run / long], PLAN.wide, PLAN.wide * PLAN.h / PLAN.w);
+  }
+
   // Every copy of the home tower near enough to be read, and the towers next to it, have them.
   const cells = [];
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -2; k <= 2; k++) if ((i === 0 && j === 0) || (Math.abs(k) <= 1 && Q.out > 0)) cells.push(i * PITCH, k * TOWER_H, j * PITCH);
@@ -500,7 +625,8 @@ function furnish() {
     });
     sp.idx.push(n * 4, n * 4 + 1, n * 4 + 2, n * 4, n * 4 + 2, n * 4 + 3);
   });
-  const sg = lay(cells.filter((v, n) => { const c = n - n % 3; return cells[c] === 0 && cells[c + 2] === 0; }));
+  const home = cells.filter((v, n) => { const c = n - n % 3; return cells[c] === 0 && cells[c + 2] === 0; });      // the home tower and its copies above and below, which are the ones with portals in
+  const sg = lay(home);
   sg.setAttribute('position', new THREE.Float32BufferAttribute(sp.pos, 3)); sg.setAttribute('aTint', new THREE.Float32BufferAttribute(sp.tint, 3)); sg.setAttribute('aAt', new THREE.Float32BufferAttribute(sp.at, 2)); sg.setIndex(sp.idx);
   const sm = new THREE.Mesh(sg, new THREE.ShaderMaterial({ vertexShader: SPILL_VERTEX, fragmentShader: SPILL_FRAGMENT, uniforms: { uFog: inkUniforms.uFog, uTime: inkUniforms.uTime },
     transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor }));

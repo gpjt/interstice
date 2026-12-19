@@ -150,6 +150,9 @@ function installDebug() {
     // time by the clock (seconds since 1970).
     sphereOff: (wall) => sphereAt(wall).map((a) => { const d = ((a % PI) + PI) % PI; return +(Math.min(d, PI - d) * 180 / PI).toFixed(1); }),
     looseAt,
+    // The directory's plan: what it says of each portal (its name and number, which storey it is on, and where in the tower it
+    // puts the arch), and how far that is from the place people arrive at when they come through that portal, which is just inside it.
+    directory: () => directoryEntries().map((e) => { const door = PLACES.find((p) => p[0].toLowerCase() === e.key + ' door'); return { key: e.key, name: e.name, number: e.number, storey: e.bay[0], x: +e.x.toFixed(1), z: +e.z.toFixed(1), door: door ? +Math.hypot(door[1] - e.x, door[2] - e.z).toFixed(1) : null }; }),
     // The loose sheet: the furthest any part of it goes each way (x least and most, z least and most), and what there is
     // to walk on or bump into anywhere in that, at any height. There should be nothing: it falls through all of them.
     // And how many seconds it takes to fall a storey, measured over ten of its slides; how far it is drawn below where it

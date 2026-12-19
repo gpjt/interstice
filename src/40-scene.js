@@ -69,6 +69,12 @@ const PORTAL_HALF = 1.4, PORTAL_SPRING = 3.3;      // a bay's arch: half its wid
 // and the last of it, by the wall, is a level ledge for the ink. Heights are from the gallery's floor (y). What lies on
 // it and is pinned about it is in 50-furnish.js, which places things by these numbers.
 const DESK = { x0: 1.8, x1: 3.1, back: -WALL0, front: -WALL0 + 0.74, ledge: -WALL0 + 0.14, y: 2 * STOREY, low: 1.04, high: 1.24 };
+// The directory: a reading stand on the Concourse, in front of the south side of the balustrade round its eye, facing
+// whoever arrives. Its board runs from x0 to x1 and slopes up away from the reader, from `low` at `front` (the south) to
+// `high` at `back`: steeply, so that it can be read from a few steps off without looking down. On it is a plan of the
+// tower that says which arch leads where (50-furnish.js, which lays the plan on by these numbers).
+// TO MOVE IT, change these: it reads from the south wherever it is, and the plan's north stays north.
+const STAND = { x0: -0.66, x1: 0.66, back: OCU + 0.33, front: OCU + 0.905, low: 0.84, high: 1.48 };
 
 // What is in each bay of the outer wall, where it is not a portal (60-portal.js says which are those).
 //   'open'    an arch right through the wall, onto a balcony over the chasm between this tower and the next
@@ -204,6 +210,20 @@ function tower(b) {
   }
   b.turn(0);
   desk(b);
+  stand(b);
+}
+
+// The directory's stand: a foot, a post, and a sloping board with a lip along its lower edge. It is solid.
+function stand(b) {
+  const { x0, x1, back, front, low, high } = STAND, wood = { shade: 0.16, d: 1 }, run = front - back, rise = high - low, long = Math.hypot(run, rise);
+  const thick = 0.05, ny = run / long, nz = rise / long, mid = (x0 + x1) / 2;      // the board's face looks up and to the south: (0, ny, nz)
+  const under = (z) => low + rise * (front - z) / run - thick / ny + 0.01;           // how high the board's underside is at z, and a little into it
+  b.box(mid - 0.42, mid + 0.42, 0, 0.1, back + 0.06, front - 0.02, { ...wood, no: 'y' });
+  const p0 = back + 0.16, p1 = front - 0.12;
+  b.hexa([[mid - 0.16, 0.1, p0], [mid - 0.16, 0.1, p1], [mid - 0.16, under(p1), p1], [mid - 0.16, under(p0), p0], [mid + 0.16, 0.1, p0], [mid + 0.16, 0.1, p1], [mid + 0.16, under(p1), p1], [mid + 0.16, under(p0), p0]], wood);
+  b.hexa([x0, x1].flatMap((x) => [[x, low, front], [x, high, back], [x, high - thick * ny, back - thick * nz], [x, low - thick * ny, front - thick * nz]]), { shade: 0.05, d: 1 });
+  b.box(x0, x1, low - 0.03, low + 0.035, front, front + 0.02, { shade: 0.1, d: 2, no: 'z' });
+  b.solid(x0, x1, 0, high, back - thick * nz, front + 0.02);
 }
 
 // The desk, and what stands on and beside it. It is in every copy of the tower, like everything else: he is in several

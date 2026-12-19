@@ -11,7 +11,8 @@
 // test/site.cjs, which is where people coming from there arrive; and a picture
 // in static/pictures (docs/DESIGN.md says how they are made). Nothing else in
 // the scene changes: every niche is a portal waiting to happen. There are
-// forty-eight.
+// forty-eight. The new one is on the directory's plan on the Concourse without
+// being drawn there (50-furnish.js): look at it, since its name is placed by rule.
 //
 // What is seen through a portal is the one thing here in colour. It is a
 // picture of the place it leads to, a file beside the page, shown as if it

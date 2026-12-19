@@ -81,7 +81,8 @@ side by side, each patch leaning its own way, deep shadow worked over
 two and three times. Outlines wander a little and vary in weight;
 distance thins and bleaches the ink. The only colour is what is seen
 through a portal, the wash it spills on the floor in front of it, and
-the visitors, who come from outside. What is seen through a portal is
+the names over the visitors, who come from outside ("Decisions",
+below, has the rule). What is seen through a portal is
 a little faded, like a coloured plate in an old book.
 
 **What else is in it.** Plaques over every arch in an old printer's
@@ -125,7 +126,44 @@ has yesterday's until they reload. `#day=` and a number after the
 address shows another day (`src/50-furnish.js` says how the days are
 numbered).
 
-The owner asked for this (December 2026) as a way of making the place
+**The directory.** On the Concourse, in front of the balustrade round
+the eye and facing whoever arrives, is a reading stand with a plan on
+its sloping board: "A true plan of the Interstice: this floor only,
+corrected". It says which arch leads where. Each of the five portals
+is drawn in its own arch, heavier than the arches that lead nowhere,
+with its name and its number from the plaque over it beside it. The
+plan lies the way the place does: its north is north for whoever
+stands reading it, so the mark for a portal is in the direction of
+the arch. A small mark says "You are here. (Also there.)".
+
+It is a plan of the one storey, and says what is on the others:
+beside it the tower is drawn from the side, a storey to a row. "This
+floor. Portals: five." "A gallery. Half a bridge. Portals: none."
+"The stacks. A desk. Portals: none." Those counts are true, and are
+counted from the portals there are. The owner asked for that (19
+December 2026): the plan showed one level and did not say so. Above
+the stacks and below this floor are two more rows in broken line,
+marked "Tabulatum incognitum" (an unknown storey) and "Terra
+incognita". They are the same three storeys again, and the plan does
+not say so: the first version did ("This floor, again"), and the
+owner had it changed, so that a visitor finds the repeat by climbing.
+
+The rest is the Cartographer's and no help: a compass marked "North,
+provisionally", a scale of "1 to 1, elsewhere", flights marked "Up"
+and "Down (see Up)", "More of the same" beyond the west wall, and
+"All portals verified. Nothing else is." signed "C.". The words are a
+first draft, like those of his notes.
+
+The owner asked for it (19 December 2026) because finding the five
+doors depended on the Places button, which does not list them. The
+portals are put on the plan from the list the portals themselves are
+made from, so a new destination is on it without being drawn. The
+stand is solid. The owner was unsure of where it stands until he had
+seen it there, and then kept it (19 December 2026, once the colour
+was off the plan). `STAND` in `src/40-scene.js` is the one thing to
+change to move it.
+
+The owner asked for the Cartographer's traces (December 2026) as a way of making the place
 worth coming back to and worth climbing, and of having the
 Cartographer's absurdity without the Cartographer. The first slip was
 at first a folded card stood on the rail; the owner found that it
@@ -271,7 +309,7 @@ files, and a picture.
   walkable: the server would refuse the jump.
 - **Plaques, maps, shelves, doors and windows are drawings**
   (`src/50-furnish.js`), made with canvas strokes when the page opens,
-  on one sheet 2048 pixels square, and pasted about the tower on flat
+  on one sheet 2048 pixels wide and 3216 high, and pasted about the tower on flat
   panels. Nothing is downloaded for them but the typeface, IM Fell
   English, from Google Fonts; they are drawn first in the device's own
   serif and again when it arrives.
@@ -607,6 +645,23 @@ only way to judge the motion.
   - Whether a watcher's or a visitor's name sits over the right copy
     of a figure across the seam (below).
 
+## To come back to
+
+Things the owner has said he means to return to, kept here so that
+they are not lost. None is being worked on.
+
+- **The portals, now that they move.** He likes how they look and
+  thinks there may be changes to make (19 December 2026, said while
+  the place's colour was being discussed: they are where the colour
+  is, and moving has made it busier). Each has a `strength`, and
+  `PORTAL_FADED` fades all five.
+- **The Cartographer's words**: his notes, the errata and surveys,
+  and now the directory's plan. All first drafts.
+- **Real phones**: the smallest writing on the desk and on the
+  directory's plan, and the moving portals.
+- **The sphere and the chant together**: nobody has yet watched the
+  rings come into line as the song begins again.
+
 ## Known shortcomings
 
 - **A name is over one copy of a figure only**: the one in the
@@ -633,6 +688,19 @@ only way to judge the motion.
   a desktop's size and a phone's. Nobody has yet walked up to it on a
   real phone to see whether the smallest writing (the erratum, and
   the long slip by the stairs) can be read there.
+- **The directory's plan has room for the portals there are.** A
+  name is written beyond the wall beside its arch. Two portals in
+  neighbouring arches of the north or south wall, on the same side of
+  the middle, would have the second one's name a line further out with
+  its leader through the first; a portal in the west wall has seventy
+  points of margin for its name, which is shrunk to fit; and a portal
+  on an upper storey is drawn at its arch on this plan of the lowest,
+  with "one up" or "two up" after its name. None of that has been
+  seen, since no such portal exists.
+- **On a phone held upright the plan is wider than the screen** from
+  as close as a visitor can get: a step back shows all of it, with
+  the names still readable in a phone-sized picture. Not yet looked
+  at on a real phone.
 - The five portals are on the north, east and south walls of the
   lowest storey. The west wall and the two galleries above have none
   yet. Nothing depends on which arch a portal is in.
@@ -664,6 +732,24 @@ Choices that someone might otherwise undo by accident.
   two portals, both flights of steps and the arch on the axis in it.
 - **The door places are left out of the Places menu**, so that portals
   are found by walking. The four in the menu are the views.
+- **Colour is what comes from other worlds, and nothing of this
+  place has any.** It is in three places: what is seen through a
+  portal; the light that spills from it on the floor in front; and
+  the name over a visitor, who is from elsewhere. The directory's
+  plan had a wash of each portal's colour over its arch for an hour,
+  to make the arches easy to tell apart; the owner had it taken off
+  (19 December 2026): "the Interstice is losing something each time
+  we add more colour", and being easier to read was not worth that.
+  The figures were made white the same day for the same reason. So:
+  what needs telling apart here is told apart in ink (a heavier line,
+  a number, a name, a drawing), and colour is not added anywhere else
+  without asking the owner.
+- **The directory's plan does not say that the tower repeats.** That
+  is for a visitor to discover (the owner, 19 December 2026). It hints,
+  as the rest of the place does ("You are here. (Also there.)", "Down
+  (see Up)"), and no more.
+- **The directory says where the portals are and the Places menu
+  still does not.** A visitor reads which way to go, and walks.
 - **Visitors are white, and their colour is on their name.** They
   were in colour at first: a strong wash of the colour each had
   chosen, as a second exception to the monochrome after the portals.
