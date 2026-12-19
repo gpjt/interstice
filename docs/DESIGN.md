@@ -429,7 +429,7 @@ What to know before changing any of it:
   the picture.** A portal's picture gives way toward its top and
   bottom so that it is never run off, and that one also sways; shafts
   laid out in the picture were bent by both, and the owner saw them
-  curve (20 December 2026). Anything that should be straight (a
+  curve (19 December 2026). Anything that should be straight (a
   shaft, a beam, a wire) goes by the view (`inView` in the shader).
 - **Pennants in front of a building move less** than those against
   the sky, since moving them moves that part of the picture, and a
@@ -444,11 +444,11 @@ What to know before changing any of it:
   nothing about speed. Each kind has one `strength`, and its parts
   can be turned down separately in the shader.
 - **On the owner's phone the mist at Hainmoor had a hard upright edge
-  on its right** that no desktop showed (20 December 2026, on the
+  on its right** that no desktop showed (19 December 2026, on the
   deployed site; the other four looked right there). It could not be
   reproduced here, so what was changed is what could differ from one
-  graphics chip to another, and **whether it is cured is not known
-  until he has looked again**. Two things. The smooth noise that
+  graphics chip to another; **he has looked again and it is gone**,
+  and the other portals are as they were. Two things. The smooth noise that
   shapes the mist (and the gusts, the cloud shadows, the shafts of
   light and the smoke) was worked out from a sine multiplied by tens
   of thousands, at the four corners of a square, and that sum can
@@ -682,12 +682,14 @@ they are not lost. None is being worked on.
   `PORTAL_FADED` fades all five.
 - **The Cartographer's words**: his notes, the errata and surveys,
   and now the directory's plan. All first drafts.
-- **Real phones**: the smallest writing on the desk; and the mist at
-  Hainmoor, to see whether its hard edge has gone ("What moves in the
-  portals"). The directory's plan and the other portals have been
-  looked at on one.
-- **The sphere and the chant together**: nobody has yet watched the
-  rings come into line as the song begins again.
+
+Looked at since and done with (the owner, 19 December 2026): on a
+real phone, the directory's plan, the moving portals, and the mist at
+Hainmoor, whose hard edge has gone; and the sphere and the chant
+together, which keep time: the rings come into line as the song
+begins again. That last need not be waited for: `#clock=1410` after
+the address, and a reload, puts that visitor's clock half a minute
+before it.
 
 ## Known shortcomings
 
@@ -726,7 +728,7 @@ they are not lost. None is being worked on.
   seen, since no such portal exists.
 - **On a phone held upright the plan is wider than the screen** from
   as close as a visitor can get: a step back shows all of it. The
-  owner has read it on a real phone (20 December 2026).
+  owner has read it on a real phone (19 December 2026).
 - The five portals are on the north, east and south walls of the
   lowest storey. The west wall and the two galleries above have none
   yet. Nothing depends on which arch a portal is in.

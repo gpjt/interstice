@@ -500,7 +500,13 @@ their own). Read the whole of the one they choose before starting.
   minutes, so they depend on `CHANT.every` and the number of
   `PHRASES` in `src/70-sound.js`, and `npm run test:sound` checks
   them. `"cfg":{"clock":1441}` in a spec shows them in line; the
-  clock is the same one the loose sheet goes by. Put nothing through
+  clock is the same one the loose sheet goes by. In a browser,
+  `#clock=1410` after the address and a reload puts that visitor's
+  clock half a minute before the song begins again (it does so when
+  the clock reads 1, and every 1440 seconds after), so that the rings
+  coming flat and the first phrase can be watched together without
+  waiting up to twenty-four minutes; the sheet and the chant go by
+  the same clock. Put nothing through
   the middle of the sphere but the world: the rings pass through its
   poles, which is why it has no axis.
 - **The loose sheet is where the clock says it is** (`looseAt` in

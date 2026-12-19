@@ -27,6 +27,8 @@
 //   #chant=loud    the chant several times louder
 //   #chant=still   the chant keeps one pitch, whatever storey the visitor is on
 //   #chant=off     no chant
+//   #clock=1410    the clock reads half a minute before the song begins again (50-furnish.js): the sphere's rings come
+//                  flat together and the first phrase is sung. Not with #chant=start, which does not go by the clock.
 // (together with a comma: #chant=start,still). Reload after changing it.
 // ===========================================================================
 
@@ -319,7 +321,7 @@ function chantFrame(now) {
   if (sound.opt.start) { sound.next.chant = chantEpisode(now + 0.1, sound.phrase++) + 10; return; }      // from the beginning, whatever the clock says, and ten seconds between
   // By the clock. A phrase begins a second into its two minutes, and somebody who comes up to `late` seconds after
   // that still gets it, that much behind everybody else. Later than that, they wait for the next.
-  const when = chantWhen(Date.now() / 1000);
+  const when = chantWhen(liveClock());                                         // the same clock the sphere goes by (50-furnish.js), which #clock= can set
   if (when.slot === sound.slot) return;
   sound.slot = when.slot;
   if (when.into < CHANT.late) sound.next.chant = chantEpisode(now + Math.max(0.1, 1 - when.into), when.phrase);

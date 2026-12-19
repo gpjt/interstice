@@ -231,7 +231,15 @@ function drawDeskMap(g, W, H, r) {
 
 // The time by the clock, in seconds since 1970, which is what places the loose sheet and sets the armillary sphere's
 // rings; or the time a test or a picture has asked for, so that it sees the same thing twice ("cfg":{"clock":92}).
-const wallClock = () => (TEST && typeof TEST.clock === 'number' ? TEST.clock : Date.now() / 1000);
+//
+// #clock= and a number of seconds after the address, and a reload, makes the clock read that as the page opens and run
+// on from there, for this visitor only: the sheet, the sphere and which phrase of the chant is sung all go by it. It is
+// for seeing what the clock brings round seldom. The song begins again when the clock reads 1 (and every 1440 after),
+// so #clock=1410 is half a minute before the sphere's rings all lie flat and the first phrase is sung.
+const clockAsked = (hash, now) => { const asked = new URLSearchParams(hash.replace(/^#/, '')).get('clock'); return asked !== null && /^\d+(\.\d+)?$/.test(asked) ? +asked - now : 0; };
+let clockShift = clockAsked(location.hash, Date.now() / 1000);      // seconds this visitor's clock is ahead of the true one
+const liveClock = () => Date.now() / 1000 + clockShift;
+const wallClock = () => (TEST && typeof TEST.clock === 'number' ? TEST.clock : liveClock());
 
 // --- the armillary sphere keeps the song's time -------------------------------------------------------
 // Its three outer rings are a cage, fixed to one another. Each of the three inside it swings about a diameter of its

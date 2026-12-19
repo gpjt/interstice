@@ -82,7 +82,7 @@ float chance(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453
 // Chance made smooth, and three sizes of it laid together: the shape of a cloud, a bank of mist, a gust. The smooth
 // kind is read from the picture of random numbers that the ink is drawn with (uNoise, 10-ink.js), and NOT worked out
 // with chance() at the four corners round a point and mixed: that is the usual way, and on the owner's phone the mist
-// it made had a hard upright edge that no desktop showed (20 December 2026). The likely cause, which could not be
+// it made had a hard upright edge that no desktop showed (19 December 2026). The likely cause, which could not be
 // reproduced here: chance() multiplies a sine by tens of thousands, so the least difference in how a graphics chip
 // does the sum gives another number altogether, and a corner that two neighbouring squares share must come out the
 // same from both. Reading a picture has no such sum in it. chance() is still right for what is all one square (a
@@ -202,7 +202,7 @@ void main() {
   seen += uMove * low * (0.13 * ripples(g * 3.1, uTime) + 0.09 * ripples(g.yx * 5.3 + 4.0, uTime * 1.3)) * (0.35 + 0.65 * soft(g * 0.7 + uTime * 0.1)) / (1.0 + 0.08 * g.y) * vec3(0.65, 1.0, 0.92);
   // Shafts of light from the surface, fanning out from over the top of the picture and shifting. They are laid out in
   // the view (inView) and not in the picture (uv): the picture gives way toward its top and sways, and shafts laid out
-  // in it were bent by both (the owner saw them curve, 20 December 2026). Light goes straight. The point they fan from
+  // in it were bent by both (the owner saw them curve, 19 December 2026). Light goes straight. The point they fan from
   // is three picture heights up, further than anybody can look through the arch: nearer, it could be seen from close
   // under the arch, as a star with shafts going up from it as well as down.
   vec2 fromTop = (inView - vec2(uWhere[0].y, 3.0)) * vec2(1.333, 1.0); float fan = atan(fromTop.x, -fromTop.y);

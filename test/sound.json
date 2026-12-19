@@ -78,6 +78,7 @@
 "12: C B A A G# F# G# A"
 ]
 ]
-}
+},
+    {"js": "(__dbg.clockReads(1439.5), __dbg.sound.next.chant = 0, __dbg.sound.slot = null, __dbg.soundFrame(), ((before) => (__dbg.clockReads(1441.5), __dbg.sound.next.chant = 0, __dbg.soundFrame(), [\"#clock= sets this visitor's clock, and the chant goes by it: half a second before the song comes round nothing is begun (the twelfth phrase's two minutes), and half a second after its beginning the first phrase is\", __dbg.clockAsked('#clock=1410', 5000), __dbg.clockAsked('#chant=loud', 5000), before, [__dbg.sound.slot, __dbg.sound.next.chant > __dbg.sound.ctx.currentTime + 5]]))([__dbg.sound.slot, __dbg.sound.next.chant > 0]))", "expect": ["#clock= sets this visitor's clock, and the chant goes by it: half a second before the song comes round nothing is begun (the twelfth phrase's two minutes), and half a second after its beginning the first phrase is", -3590, 0, [11, false], [12, true]]}
 ]
 }

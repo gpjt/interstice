@@ -164,7 +164,7 @@ function installDebug() {
       const period = (y) => typeof y !== 'number' || (y >= 0 && y < TOWER_H);      // each is listed for the periods above and below as well: count it once
       return { within: far.map((v) => +v.toFixed(2)), floors: floors.filter((f) => period(f.y) && inIt(f)).length, solids: colliders.filter((c) => period(c.y0) && inIt(c)).length, storeyTakes: +(32 * STOREY / (looseAt(100).y - looseAt(132).y)).toFixed(3), climbedOne: +(looseY(30, 0) - looseY(30, 1)).toFixed(3), climbedTwo: +(looseY(30, 0) - looseY(30, 2)).toFixed(3), climbed: LOOSE.climbed };
     },
-    soundListen, musicHeard, chantHeard, chantWhen, chantEpisode, gloop, sound, soundStart: startSound, soundFrame: () => soundFrame(true), tread,
+    clockAsked, clockReads: (n) => { clockShift = n - Date.now() / 1000; }, soundListen, musicHeard, chantHeard, chantWhen, chantEpisode, gloop, sound, soundStart: startSound, soundFrame: () => soundFrame(true), tread,
     towers: () => lattice.map((part) => ({ tris: part.tris, cut: part.cut, copies: part.mesh.geometry.instanceCount })),
   };
 }
