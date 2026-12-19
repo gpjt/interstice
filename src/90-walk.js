@@ -44,7 +44,7 @@ const { P, keys, placeAt, resolve, goTo, closePlaces } = walker;
 // what is drawn here. Nor does the server see a jump: it measures how far a visitor moves along the ground, and this is straight down.
 function keepWithinTower() {
   const shift = P.gy >= TOWER_H - 1e-4 ? -TOWER_H : P.gy < -1e-4 ? TOWER_H : 0;
-  if (shift) { P.gy += shift; P.y += shift; camera.position.y += shift; }
+  if (shift) { P.gy += shift; P.y += shift; camera.position.y += shift; LOOSE.climbed -= shift / TOWER_H; }      // and the loose sheet goes with them (src/50-furnish.js)
 }
 const withinTower = (y) => { const w = ((y % TOWER_H) + TOWER_H) % TOWER_H; return w > TOWER_H - 0.005 ? 0 : w; };
 
@@ -136,6 +136,18 @@ function installDebug() {
     soundCheck() { startSound(); if (!sound.ctx) return 'no sound here'; for (const k of Object.keys(sound.next)) sound.next[k] = 0; sound.since = 99; P.vx = 2; soundFrame(true); P.vx = 0; if (sound.chant) sound.next.chant = chantEpisode(sound.ctx.currentTime + 0.1, 7); for (const p of sound.portals) if (p.bubbles) gloop(sound.ctx.currentTime + 0.1, p.into); return sound.ctx.state + ', ' + sound.portals.length + ' portals with a sound of their own, ' + sound.choir.length + ' voices'; },
     // What is sounding, measured, since nobody here can listen: see soundListen in 70-sound.js.
     papers: (day = DAY) => ({ day, ...papersFor(day) }),      // what the Cartographer's papers say on a day: today, if none is given
+    looseAt,
+    // The loose sheet: the furthest any part of it goes each way (x least and most, z least and most), and what there is
+    // to walk on or bump into anywhere in that, at any height. There should be nothing: it falls through all of them.
+    // And how many seconds it takes to fall a storey, measured over ten of its slides; how far it is drawn below where it
+    // was for a visitor who has climbed one period, and two (a period, and nothing); and the periods this visitor has climbed.
+    looseFalls() {
+      let far = [99, -99, 99, -99]; const reach = Math.hypot(LOOSE.w, LOOSE.h) / 2;
+      for (let t = 0; t < 4000; t += 0.05) { const p = looseAt(t); far = [Math.min(far[0], p.x - reach), Math.max(far[1], p.x + reach), Math.min(far[2], p.z - reach), Math.max(far[3], p.z + reach)]; }
+      const inIt = (c) => (c.r ? c.cx + c.r > far[0] && c.cx - c.r < far[1] && c.cz + c.r > far[2] && c.cz - c.r < far[3] : c.x1 > far[0] && c.x0 < far[1] && c.z1 > far[2] && c.z0 < far[3]);
+      const period = (y) => typeof y !== 'number' || (y >= 0 && y < TOWER_H);      // each is listed for the periods above and below as well: count it once
+      return { within: far.map((v) => +v.toFixed(2)), floors: floors.filter((f) => period(f.y) && inIt(f)).length, solids: colliders.filter((c) => period(c.y0) && inIt(c)).length, storeyTakes: +(32 * STOREY / (looseAt(100).y - looseAt(132).y)).toFixed(3), climbedOne: +(looseY(30, 0) - looseY(30, 1)).toFixed(3), climbedTwo: +(looseY(30, 0) - looseY(30, 2)).toFixed(3), climbed: LOOSE.climbed };
+    },
     soundListen, musicHeard, chantHeard, chantWhen, chantEpisode, gloop, sound, soundStart: startSound, soundFrame: () => soundFrame(true), tread,
     towers: () => lattice.map((part) => ({ tris: part.tris, cut: part.cut, copies: part.mesh.geometry.instanceCount })),
   };

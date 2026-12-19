@@ -357,6 +357,30 @@ whether there is a bot: it is furniture and paper. A bot that wants
 to stand at the desk can be told where it is; the desk is not told
 about the bot.
 
+One of his sheets has got away (19 December 2026). A loose sheet from
+an atlas, 72 cm by 50, falls down the north-east corner of the well,
+sliding from side to side and banking as a leaf does, and coming
+slowly over, so that from any floor both faces are seen: a piece of a
+map ("Sheet XIV (not lost)") and a bare back. It is the same sheet
+every time, since the tower repeats. It falls a storey in sixteen
+seconds, and there is a sheet in every other period of the tower, so
+it is 48 seconds going through a period and then for 48 seconds there
+is none (the owner's choice: with a sheet in every period it came by
+too often, and slowed to come by less it looked wrong). The page moves
+a visitor a period down when they have climbed one, and moves the
+sheets with them so that they do not jump; so two visitors who have
+climbed a different number of periods, one odd and one even, see the
+sheet 48 seconds apart though they are drawn side by side. Where it is comes from the clock, so
+everybody sees it in the same place. That corner is the one part of
+the well with nothing across it at any height, and a test says that
+the sheet stays inside it (`looseAt` in `src/50-furnish.js`,
+`__dbg.looseFalls`). It is not solid and makes no sound, and it is
+left out for a visitor who has asked for less motion. It is drawn in
+the home tower and above and below it, not in the towers round
+about. Seen in pictures from the Concourse, from above and from
+below; nobody has yet watched it fall in a browser, which is the
+only way to judge the motion.
+
 ## What has and has not been checked
 
 - **The tests** (18 December 2026, headless Chromium, drawing in

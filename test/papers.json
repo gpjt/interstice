@@ -1,9 +1,12 @@
-{"w":900,"h":600,"cfg":{"manual":true,"server":null,"day":20805},"eval":[
+{"w":900,"h":600,"cfg":{"manual":true,"server":null,"day":20805,"clock":92},"eval":[
 {"js":"['the papers on a day that is given: how far the map has got, the erratum and its number, the survey', __dbg.papers()]","expect":["the papers on a day that is given: how far the map has got, the erratum and its number, the survey",{"day":20805,"map":9,"number":"Nº 4,317","erratum":"for ‘infinite’ read ‘large’. (Reverted.)","survey":"the north gallery. Found: where it was."}]},
 {"js":"['the day after: the map one thing further on, the next erratum with the next number, the next survey', __dbg.papers(20806)]","expect":["the day after: the map one thing further on, the next erratum with the next number, the next survey",{"day":20806,"map":10,"number":"Nº 4,318","erratum":"for ‘the end of the bridge’ read ‘the bridge, so far’.","survey":"the stairs. Found: one more than yesterday, or one fewer."}]},
-{"js":"['and two days after that the map is a clean sheet again', __dbg.papers(20808).map]","expect":["and two days after that the map is a clean sheet again",0]}
+{"js":"['and two days after that the map is a clean sheet again', __dbg.papers(20808).map]","expect":["and two days after that the map is a clean sheet again",0]},
+{"js":"['the loose sheet: how far any part of it goes (x least and most, z least and most), nothing to walk on or bump into anywhere in that, how many seconds it takes to fall a storey, and how far it moves for a visitor who is moved one period and two', __dbg.looseFalls()]","expect":["the loose sheet: how far any part of it goes (x least and most, z least and most), nothing to walk on or bump into anywhere in that, how many seconds it takes to fall a storey, and how far it moves for a visitor who is moved one period and two",{"within":[6.27,8.63,-11.7,-7.29],"floors":0,"solids":0,"storeyTakes":16,"climbedOne":21,"climbedTwo":0,"climbed":0}]},
+{"js":"['the sheet is moved with a visitor who goes through the seam between two periods: down the flight from the east bridge, a period down; and back up it, none', (() => { __dbg.walk([10.2, 0],[10.2, -16], undefined, 0.4); const down = __dbg.looseFalls().climbed; __dbg.walk([10.2, -16],[10.2, 0]); return [down, __dbg.looseFalls().climbed]; })()]","expect":["the sheet is moved with a visitor who goes through the seam between two periods: down the flight from the east bridge, a period down; and back up it, none",[-1,0]]}
 ],"shots":[
 {"out":"shots/desk.jpg","ui":0,"pos":[2.45,15.7,-17.55],"look":[2.45,15.2,-18.7]},
 {"out":"shots/desk_far.jpg","walk":[-1.5,-15.2],"yaw":-35},
-{"out":"shots/note_arriving.jpg","place":0}
+{"out":"shots/note_arriving.jpg","place":0},
+{"out":"shots/loose.jpg","ui":0,"pos":[6.2,1.9,-7.6],"look":[7.3,2.2,-9.6]}
 ]}

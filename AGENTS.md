@@ -147,7 +147,7 @@ npm run test:page        # the page as published, by keyboard, mouse and touch, 
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the pictures in the portals: there when their files come, and the place all right when they do not
 npm run test:sound       # every sound is made without falling over, and the chant sings the notes it should
-npm run test:papers      # what the Cartographer's papers say on a given day and the day after
+npm run test:papers      # what the Cartographer's papers say on a given day and the day after, and that the loose sheet falls clear
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 ```
@@ -326,8 +326,8 @@ uses what an earlier one defines.
   (drawings made on a canvas as the page opens, and every word that is
   written on them), the Cartographer's papers (the notes he has
   pinned about the tower and the map on his desk, three of which are
-  different every day), the colour spilt in front of each portal, and
-  the armillary sphere. The desk itself is in `src/40-scene.js`.
+  different every day), the loose sheet that falls down the well, the
+  colour spilt in front of each portal, and the armillary sphere. The desk itself is in `src/40-scene.js`.
 - `src/60-portal.js` the portals: where each leads, which arch it is
   in, what is seen through it, and when a visitor is in one. Its top
   says how to add a destination.
@@ -473,6 +473,16 @@ their own). Read the whole of the one they choose before starting.
   `test/papers.json` does. To see another day in a browser, put
   `#day=` and the number of days since 1 January 1970 after the
   address and reload; `__dbg.papers()` says what today's are.
+- **The loose sheet is where the clock says it is** (`looseAt` in
+  `src/50-furnish.js`), so two pictures of the north-east corner of
+  the well taken a second apart differ. For a picture or a test that
+  must not change, or to catch the sheet in view, give the time in
+  seconds: `"cfg":{"clock":92}` in the spec, as `test/papers.json`
+  does (it is level with the Concourse at about 92, and comes round
+  every 96, in sight for half of that and a period away for the
+  rest). `__dbg.looseAt(t)` says where it is. Keep its path clear:
+  it falls through the one part of the well that nothing crosses, and
+  `npm run test:papers` fails if a floor or a solid is put there.
 - **The lists of what the papers say are counted on.** The erratum is
   chosen by the day's number over the length of `ERRATA`, and the
   survey likewise, so a line added or taken out changes what every

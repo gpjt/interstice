@@ -229,6 +229,55 @@ function drawDeskMap(g, W, H, r) {
   g.beginPath(); g.arc(gx + 23, gy + 3, 7, PI * 1.15, PI * 1.85); g.stroke(); stroke(g, r, gx - 17, gy - 2, gx - 40, gy - 20, 1.6, 0.4); stroke(g, r, gx + 63, gy - 2, gx + 92, gy - 16, 1.6, 0.4);
 }
 
+// --- a loose sheet, falling ----------------------------------------------------------------------------
+// One sheet from an atlas drifts down the north-east corner of the well, swaying and turning over as a leaf does. It
+// is the same sheet every time: the tower repeats, so the one that drops out of sight below is the one that appears
+// above. Where it is comes from the clock, as the chant's phrase does, so that everybody sees it in the same place.
+//
+// There is a sheet in every other period of the tower, not in every one (the owner, 19 December 2026: it came by too
+// often, and falling more slowly it looked wrong). So it is 48 seconds passing through a period and then 48 seconds
+// are empty. The page keeps a visitor's height within one period (keepWithinTower), and when it moves them a period
+// the sheets must be moved with them or they would jump: `climbed` counts the periods. Two visitors who have climbed
+// a different number, one odd and one even, see the sheet 48 seconds apart, though they are drawn standing together.
+//
+// That corner of the well is a clear shaft from x = 6 to 9 and z = -12.5 to -6.45: the Concourse on one side, the flight
+// from the east bridge on another, a long flight on the third and the arcade on the fourth, and nothing across it at
+// any height. The sway keeps the sheet inside it with room to spare (a test says so). It is not solid.
+const LOOSE = { x: 7.45, z: -9.5, w: 0.72, h: 0.5, every: 96, apart: 2 * TOWER_H, climbed: 0 };      // the middle of its fall; its size; seconds from one floor to the same floor again; how far one sheet is above the next; the periods this visitor has been moved down by, less those moved up
+// The height one of the sheets is drawn at, for a visitor who has climbed so many periods: within one spacing of the floor.
+const looseY = (y, climbed) => (((y - climbed * TOWER_H) % LOOSE.apart) + LOOSE.apart) % LOOSE.apart;
+// Where it is at a time by the clock (seconds): its middle, and the way it is turned, as three angles (about the
+// upright, then about its own length, then a little in its own plane). It lies nearly flat on the air and slides from
+// side to side across its length, banking into each slide as a falling leaf does, and all the while it is coming slowly
+// over, so that both its faces are seen from any floor.
+function looseAt(t) {
+  const swing = TAU * (t % 6.4) / 6.4, slow = TAU * (t % 29) / 29, yaw = TAU * (t % 76) / 76 + 0.5 * Math.sin(slow);
+  const slide = 0.62 * Math.sin(swing);
+  return {
+    x: LOOSE.x + slide * Math.sin(yaw) + 0.12 * Math.sin(slow),
+    y: LOOSE.apart * (1 - (t % LOOSE.every) / LOOSE.every) - 0.16 * Math.cos(2 * swing),      // quicker through the middle of each slide than at its ends
+    z: LOOSE.z + slide * Math.cos(yaw) + 1.15 * Math.sin(slow + 1),
+    yaw, tip: -Math.PI / 2 + 0.85 * Math.cos(swing) + TAU * (t % 38) / 38, roll: 0.22 * Math.sin(swing + 0.6),
+  };
+}
+function drawLoose(g, W, H, r) {
+  box(g, r, 4, 4, W - 8, H - 8, 7, 0.9); box(g, r, 18, 18, W - 36, H - 36, 1.6, 0.6);      // a heavy edge: it is seen small, and from far off
+  g.save(); g.beginPath(); g.rect(19, 19, W - 38, H - 38); g.clip();
+  for (let k = 0; k < 12; k++) { const a = k * TAU / 12 + 0.2; stroke(g, r, W * 0.7, H * 0.36, W * 0.7 + Math.cos(a) * W, H * 0.36 + Math.sin(a) * W, k % 3 ? 0.7 : 1.3, 0); }
+  const coast = (grow) => { g.beginPath(); for (let i = 0; i <= 60; i++) { const a = i * TAU / 60, rad = 62 + grow + 13 * Math.sin(3 * a + 1) + 8 * Math.sin(5 * a); g[i ? 'lineTo' : 'moveTo'](W * 0.3 + Math.cos(a) * rad * 1.2, H * 0.52 + Math.sin(a) * rad * 0.8); } g.closePath(); };
+  for (const [grow, weight] of [[14, 0.9], [8, 1.1], [3, 1.3]]) { coast(grow); g.lineWidth = weight; g.stroke(); }
+  coast(0); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3.4; g.stroke(); g.fillStyle = '#000';
+  for (let m = 0; m < 4; m++) { const x = W * 0.2 + m * 22, y = H * 0.5 + (m % 2) * 12; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x - 9, y + 6); g.lineTo(x, y - 7); g.lineTo(x + 9, y + 6); g.stroke(); }
+  g.restore();
+  lettering(g, 'Sheet XIV', W - 88, H - 58, 24); lettering(g, '(not lost)', W - 88, H - 34, 18);
+}
+function drawLooseBack(g, W, H, r) { box(g, r, 4, 4, W - 8, H - 8, 7, 0.9); hatch(g, r, 8, 8, W - 16, H - 16, 26, 0.5, 0.7); }      // its other side: bare, and in a little shadow
+const LOOSE_VERTEX = /* glsl */`
+attribute vec3 aOffset; attribute float aShade;
+uniform vec3 uAt; uniform mat3 uTurn;
+varying vec3 vPos; varying vec2 vUv; varying float vShade;
+void main() { vPos = uTurn * position + uAt + aOffset; vUv = uv; vShade = aShade; gl_Position = projectionMatrix * viewMatrix * vec4(vPos, 1.0); }`;
+
 // --- shelves, doors and windows -------------------------------------------------------------------
 function drawShelves(g, W, H, r) {
   const rows = 4, rh = H / rows;
@@ -350,6 +399,8 @@ function furnish() {
   sheetSlot('note-erratum', 8, 2272, 320, 224, (g, W, H, r) => slip(g, W, H, r, ['ERRATUM', papersFor(DAY).number], papersFor(DAY).erratum, false));
   sheetSlot('note-survey', 344, 2272, 320, 224, (g, W, H, r) => slip(g, W, H, r, 'SURVEYED TODAY', papersFor(DAY).survey, false));
   sheetSlot('desk-map', 1016, 2272, 640, 280, drawDeskMap);
+  sheetSlot('loose', 680, 2272, 320, 224, drawLoose);
+  sheetSlot('loose-back', 1664, 2272, 320, 224, drawLooseBack);
   paintSheet();
   // Drawn again when the lettering's typeface has come, if it comes. Nothing waits for it but the tests' pictures.
   const link = $('fell');
@@ -456,4 +507,32 @@ function furnish() {
     armillary.instanceMatrix.needsUpdate = true;
   };
   turnIt(0); if (!REDUCED) animated.push(turnIt);
+
+  // ----- the loose sheet. It is bent a little across its width, as paper is, and has two sides. Left out for a visitor
+  // who has asked for less motion: a sheet hanging still in the air would be stranger than none.
+  if (!REDUCED) {
+    const pos = [], uv = [], shade = [], idx = [], strips = 4, bend = 0.05;
+    for (const [name, side] of [['loose', 1], ['loose-back', -1]]) {
+      const sl = sheet.slots[name], u0 = sl.x / SHEET, u1 = (sl.x + sl.w) / SHEET, v0 = 1 - (sl.y + sl.h) / SHEET_H, v1 = 1 - sl.y / SHEET_H;
+      for (let k = 0; k < strips; k++) {
+        const n = pos.length / 3;
+        for (const [f, c] of [[k / strips, -1], [(k + 1) / strips, -1], [(k + 1) / strips, 1], [k / strips, 1]]) {
+          const a = f * 2 - 1;                             // across the sheet, from -1 to 1; its back is the same shape seen from behind, so its drawing runs the other way
+          pos.push(a * LOOSE.w / 2, c * LOOSE.h / 2, bend * (a * a - 0.4)); uv.push(side > 0 ? lerp(u0, u1, f) : lerp(u1, u0, f), c < 0 ? v0 : v1); shade.push(side > 0 ? 0 : 0.06);
+        }
+        idx.push(...(side > 0 ? [n, n + 1, n + 2, n, n + 2, n + 3] : [n, n + 2, n + 1, n, n + 3, n + 2]));
+      }
+    }
+    const cellList = []; for (let k = -2; k <= 2; k++) cellList.push(0, k * LOOSE.apart, 0);
+    const lg = lay(cellList);
+    lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); lg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); lg.setAttribute('aShade', new THREE.Float32BufferAttribute(shade, 1)); lg.setIndex(idx);
+    const at = new THREE.Vector3(), turn = new THREE.Matrix3(), m4 = new THREE.Matrix4(), euler = new THREE.Euler(0, 0, 0, 'YXZ');
+    const lm = new THREE.Mesh(lg, new THREE.ShaderMaterial({ vertexShader: LOOSE_VERTEX, fragmentShader: DECAL_FRAGMENT, uniforms: { uPaper: inkUniforms.uPaper, uInk: inkUniforms.uInk, uNoise: inkUniforms.uNoise, uFog: inkUniforms.uFog, uSheet: { value: sheet.texture }, uAt: { value: at }, uTurn: { value: turn } } }));
+    lm.frustumCulled = false; lm.renderOrder = 4; scene.add(lm);
+    const fall = () => {
+      const p = looseAt(TEST && typeof TEST.clock === 'number' ? TEST.clock : Date.now() / 1000);
+      at.set(p.x, looseY(p.y, LOOSE.climbed), p.z); turn.setFromMatrix4(m4.makeRotationFromEuler(euler.set(p.tip, p.yaw, p.roll)));
+    };
+    fall(); animated.push(fall);
+  }
 }
