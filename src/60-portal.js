@@ -27,10 +27,10 @@ const PORTALS = [
   // (one of that site's arrival points, by name). back: the place here to come back to when the visitor presses Back.
   // bay: [storey, side, bay], as 40-scene.js numbers them. picture: its file in static/pictures. glow: its two colours without one;
   // the first is also the colour it spills on the floor. number, motto: for the plaque over it (50-furnish.js); the numbers follow no order.
-  { key: 'palazzo', label: 'the Palazzo Lariano', href: PORTAL_HREF.palazzo || 'https://palazzo.gpjt.dev/', arrive: 'terrace', back: 'Palazzo door', bay: [0, 0, -1], number: 47, motto: 'lacus et sol', picture: 'palazzo.jpg', glow: [0xf2c46a, 0x6fb7e8] },
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'the-street', back: 'Amagasa door', bay: [0, 0, 1], number: 12, motto: 'pluvia perpetua', picture: 'amagasa.jpg', glow: [0xff3f9c, 0x35d6ff] },
-  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || 'https://hainmoor.gpjt.dev/', arrive: 'the-moor', back: 'Hainmoor door', bay: [0, 1, -1], number: 3, motto: 'saxa vetera', picture: 'hainmoor.jpg', glow: [0x7f9a55, 0xb9a6c9] },
-  { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'the-round', back: 'Nerathis door', bay: [0, 1, 1], number: 709, motto: 'sub aquis', picture: 'nerathis.jpg', glow: [0x19b9a5, 0x1c5fae] },
+  { key: 'palazzo', label: 'the Palazzo Lariano', href: PORTAL_HREF.palazzo || 'https://palazzo.gpjt.dev/', arrive: 'interstice-door', back: 'Palazzo door', bay: [0, 0, -1], number: 47, motto: 'lacus et sol', picture: 'palazzo.jpg', glow: [0xf2c46a, 0x6fb7e8] },
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'interstice-gate', back: 'Amagasa door', bay: [0, 0, 1], number: 12, motto: 'pluvia perpetua', picture: 'amagasa.jpg', glow: [0xff3f9c, 0x35d6ff] },
+  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || 'https://hainmoor.gpjt.dev/', arrive: 'interstice-gate', back: 'Hainmoor door', bay: [0, 1, -1], number: 3, motto: 'saxa vetera', picture: 'hainmoor.jpg', glow: [0x7f9a55, 0xb9a6c9] },
+  { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'interstice-door', back: 'Nerathis door', bay: [0, 1, 1], number: 709, motto: 'sub aquis', picture: 'nerathis.jpg', glow: [0x19b9a5, 0x1c5fae] },
   { key: 'tallowwick', label: 'Tallowwick', href: PORTAL_HREF.tallowwick || 'https://tallowwick.gpjt.dev/', arrive: 'interstice-door', back: 'Tallowwick door', bay: [0, 2, -1], number: 91, motto: 'forum et fumus', picture: 'tallowwick.jpg', glow: [0xd9682f, 0xe6c65a] },
 ];
 const PORTAL_FADED = 0.17;                                 // how faded what is seen through a portal is: 0 as the picture is, 1 bare paper. The owner found them too bright as they were

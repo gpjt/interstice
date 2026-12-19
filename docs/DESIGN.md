@@ -190,21 +190,22 @@ does). They go together with commas, and need a reload.
 
 | Portal | Leads to | Asks that site for | Bay |
 |---|---|---|---|
-| Palazzo Lariano | `https://palazzo.gpjt.dev/` | `terrace` | lowest storey, north wall, left of the axis |
-| Amagasa Street | `https://amagasa.gpjt.dev/` | `the-street` | lowest storey, north wall, right of the axis |
-| Hainmoor | `https://hainmoor.gpjt.dev/` | `the-moor` | lowest storey, east wall, left |
-| Nerathis | `https://nerathis.gpjt.dev/` | `the-round` | lowest storey, east wall, right |
+| Palazzo Lariano | `https://palazzo.gpjt.dev/` | `interstice-door` | lowest storey, north wall, left of the axis |
+| Amagasa Street | `https://amagasa.gpjt.dev/` | `interstice-gate` | lowest storey, north wall, right of the axis |
+| Hainmoor | `https://hainmoor.gpjt.dev/` | `interstice-gate` | lowest storey, east wall, left |
+| Nerathis | `https://nerathis.gpjt.dev/` | `interstice-door` | lowest storey, east wall, right |
 | Tallowwick | `https://tallowwick.gpjt.dev/` | `interstice-door` | lowest storey, south wall, left |
 
-Four ask for the other site's own default arrival point, by name.
-Tallowwick has a portal back to here (the owner said so on 18 December
-2026; it has not been walked through from this end), so the portal to
-it asks for the place beside that one, `interstice-door`, and a
-visitor steps out of the door they would come back through. **The
-other four sites have no portal back yet.** When one is added there,
-it should ask this site for the matching "door" place above
-(`palazzo-door` and so on), and the portal here should then ask for
-the place beside it.
+Every one of the five sites now has a portal back to here (the owner
+said so on 18 and 19 December 2026 and gave the names), so each portal
+asks for the place beside that one, and a visitor steps out of the
+door or gate they would come back through. The names are those
+sites' own and differ: a door at three, a gate at two. A name that
+is wrong does no harm (the visitor lands at that site's first place),
+so it would not be noticed here: none of the five has been walked
+through from this end since the change. The portals back should ask
+this site for the matching "door" place above (`palazzo-door` and so
+on).
 
 There are forty-eight bays that can hold a portal (four to a side on
 each of three storeys; the fifth, on the axis, is a balcony, a bridge

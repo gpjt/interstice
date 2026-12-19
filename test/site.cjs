@@ -20,10 +20,10 @@ module.exports = {
   // Each portal: where to stand to walk into it (and the heading that faces it), what the page says, the place its link asks
   // the other site for, and the place here (and where that is) that the other site's portal asks for.
   portals: [
-    door('the palazzo', 'palazzo', 'the Palazzo Lariano', 'terrace', 'palazzo-door', [-5.2, -16.4], [-5.2, -17.6, 0]),
-    door('the street', 'amagasa', 'Amagasa Street', 'the-street', 'amagasa-door', [5.2, -16.4], [5.2, -17.6, 0]),
-    door('the moor', 'hainmoor', 'Hainmoor', 'the-moor', 'hainmoor-door', [16.4, -5.2], [17.6, -5.2, 270]),
-    door('the drowned city', 'nerathis', 'Nerathis', 'the-round', 'nerathis-door', [16.4, 5.2], [17.6, 5.2, 270]),
+    door('the palazzo', 'palazzo', 'the Palazzo Lariano', 'interstice-door', 'palazzo-door', [-5.2, -16.4], [-5.2, -17.6, 0]),
+    door('the street', 'amagasa', 'Amagasa Street', 'interstice-gate', 'amagasa-door', [5.2, -16.4], [5.2, -17.6, 0]),
+    door('the moor', 'hainmoor', 'Hainmoor', 'interstice-gate', 'hainmoor-door', [16.4, -5.2], [17.6, -5.2, 270]),
+    door('the drowned city', 'nerathis', 'Nerathis', 'interstice-door', 'nerathis-door', [16.4, 5.2], [17.6, 5.2, 270]),
     door('the town', 'tallowwick', 'Tallowwick', 'interstice-door', 'tallowwick-door', [5.2, 16.4], [5.2, 17.6, 180]),
   ],
 };
