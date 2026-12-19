@@ -146,7 +146,7 @@ npm run check            # build, and check the script parses
 npm run test:page        # the page as published, by keyboard, mouse and touch, alone
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the pictures in the portals: there when their files come, and the place all right when they do not
-npm run test:sound       # every sound is made without falling over, and the chant sings the notes it should
+npm run test:sound       # every sound is made without falling over, the chant sings the notes it should, and the sphere's rings keep its time
 npm run test:papers      # what the Cartographer's papers say on a given day and the day after, and that the loose sheet falls clear
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
@@ -473,6 +473,15 @@ their own). Read the whole of the one they choose before starting.
   `test/papers.json` does. To see another day in a browser, put
   `#day=` and the number of days since 1 January 1970 after the
   address and reload; `__dbg.papers()` says what today's are.
+- **The armillary sphere's inner rings are where the clock says they
+  are** too (`sphereAt` in `src/50-furnish.js`): they lie flat
+  together as the chant's first phrase begins, once in twenty-four
+  minutes, so they depend on `CHANT.every` and the number of
+  `PHRASES` in `src/70-sound.js`, and `npm run test:sound` checks
+  them. `"cfg":{"clock":1441}` in a spec shows them in line; the
+  clock is the same one the loose sheet goes by. Put nothing through
+  the middle of the sphere but the world: the rings pass through its
+  poles, which is why it has no axis.
 - **The loose sheet is where the clock says it is** (`looseAt` in
   `src/50-furnish.js`), so two pictures of the north-east corner of
   the well taken a second apart differ. For a picture or a test that

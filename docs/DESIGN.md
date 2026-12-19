@@ -357,6 +357,34 @@ whether there is a bot: it is furniture and paper. A bot that wants
 to stand at the desk can be told where it is; the desk is not told
 about the bot.
 
+The armillary sphere keeps the song's time (19 December 2026). Its
+three outer rings are a cage that turns slowly as it always did, with
+the world inside. The three rings within swing each about a diameter
+of its own, at a rate of its own, so the sphere is always slowly
+rearranging itself. As the chant begins "Flow, my tears" again, once
+in twenty-four minutes, all three lie flat in the cage's horizon
+ring, one inside another like a target; for half a minute before they
+can be seen closing, and after, opening. As each of the other phrases
+begins, every two minutes, two of them lie flat and the third does
+not. Nothing in the place says so. It goes by the visitor's own
+clock, as the chant does. For a visitor who has asked for less motion
+the sphere is still, with its rings at the angles they used to have.
+
+It has no axis any more. There was a rod through its poles, and a
+ring that swings across the horizon passes through the poles at every
+half turn: the rings cut through the rod, and the owner saw it the
+first time he looked. Hanging the rings on the axis, to turn about it
+as a real armillary sphere's do, cured that and was dull. The owner
+chose to take the axis away: the sphere hangs on nothing in any case.
+The second of the inner rings was made smaller (1.02 m, from 1.2) so
+that the three can lie inside one another, and each keeps to a shell
+of its own size, touching nothing.
+
+Seen in pictures in line, half a minute before, and at a phrase's
+beginning; a test gives the angles (`sphereAt` in
+`src/50-furnish.js`, `__dbg.sphereOff`). Nobody has yet seen it come
+into line while hearing the chant begin.
+
 One of his sheets has got away (19 December 2026). A loose sheet from
 an atlas, 72 cm by 50, falls down the north-east corner of the well,
 sliding from side to side and banking as a leaf does, and coming

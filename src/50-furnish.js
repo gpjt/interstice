@@ -229,6 +229,31 @@ function drawDeskMap(g, W, H, r) {
   g.beginPath(); g.arc(gx + 23, gy + 3, 7, PI * 1.15, PI * 1.85); g.stroke(); stroke(g, r, gx - 17, gy - 2, gx - 40, gy - 20, 1.6, 0.4); stroke(g, r, gx + 63, gy - 2, gx + 92, gy - 16, 1.6, 0.4);
 }
 
+// The time by the clock, in seconds since 1970, which is what places the loose sheet and sets the armillary sphere's
+// rings; or the time a test or a picture has asked for, so that it sees the same thing twice ("cfg":{"clock":92}).
+const wallClock = () => (TEST && typeof TEST.clock === 'number' ? TEST.clock : Date.now() / 1000);
+
+// --- the armillary sphere keeps the song's time -------------------------------------------------------
+// Its three outer rings are a cage, fixed to one another. Each of the three inside it swings about a diameter of its
+// own, across the cage's horizon ring, at a rate of its own: so many half turns in the time the song takes to come
+// round, which is twelve phrases of two minutes (CHANT and PHRASES in src/70-sound.js). A whole number of half turns,
+// so that as the song begins again all three lie flat in the horizon ring, one inside another; and the first two have
+// a number that twelve goes into, so that those two lie flat as every phrase begins. The third does so at no other
+// phrase's beginning than the first. Nothing says any of this to the visitor.
+//
+// There is no axis through the sphere, and must not be: a ring that swings so passes through the poles at every half
+// turn, and when there was a rod there the rings cut through it (the owner saw it, 19 December 2026). Hanging the
+// rings on the axis instead was tried and was dull; the owner chose to take the axis away, since the whole thing
+// hangs on nothing in any case. Each ring keeps to a shell of its own size, so they touch neither each other, nor the
+// cage outside them, nor the world in the middle.
+const SPHERE = { turns: [24, -36, 17], pivot: [0, PI / 3, 2 * PI / 3], still: [0.41, 0.9, PI / 2] };      // half turns in a round of the song; where on the horizon each ring's pivot is; how they stand for a visitor who has asked for less motion
+// How far each inner ring has swung from flat, in radians, at `wall` (seconds since 1970). A phrase begins a second
+// into its two minutes (chantFrame), and the rings are flat then and not at the stroke of the clock.
+function sphereAt(wall) {
+  const round = CHANT.every * PHRASES.length, into = (((wall - 1) % round) + round) % round;
+  return SPHERE.turns.map((n) => PI * n * into / round);
+}
+
 // --- a loose sheet, falling ----------------------------------------------------------------------------
 // One sheet from an atlas drifts down the north-east corner of the well, swaying and turning over as a leaf does. It
 // is the same sheet every time: the tower repeats, so the one that drops out of sight below is the one that appears
@@ -481,9 +506,9 @@ function furnish() {
     transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor }));
   sm.frustumCulled = false; sm.renderOrder = 6; scene.add(sm);
 
-  // ----- the armillary sphere: rings within rings, turning in the eye of the Concourse on nothing at all
-  const b = makeBuilder(2);
-  const ring = (R, wide, thick, tiltX, tiltZ) => {
+  // ----- the armillary sphere: rings within rings, turning in the eye of the Concourse on nothing at all. A cage of three
+  // rings with the world in it, and three rings inside that, each a mesh of its own since each swings by itself.
+  const ring = (b, R, wide, thick, tiltX, tiltZ) => {
     const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(tiltX, 0, tiltZ)), v = new THREE.Vector3(), put = (x, y, z) => v.set(x, y, z).applyMatrix4(m).toArray(), n = 28;
     for (let i = 0; i < n; i++) {
       const a0 = i * TAU / n, a1 = (i + 1) * TAU / n, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1), Ro = R + thick, h = wide / 2;
@@ -494,17 +519,24 @@ function furnish() {
       face([R * c0, -h, R * s0], [R * c1, -h, R * s1], [Ro * c1, -h, Ro * s1], [Ro * c0, -h, Ro * s0], [0, -1, 0]);
     }
   };
-  ring(1.45, 0.2, 0.05, 0, 0); ring(1.45, 0.12, 0.05, PI / 2, 0); ring(1.45, 0.12, 0.05, PI / 2, PI / 2);      // horizon, and two meridians
-  ring(1.2, 0.22, 0.04, 0.41, 0); ring(1.2, 0.1, 0.04, 0, 0.9); ring(0.85, 0.09, 0.04, PI / 2, 0.3);           // the ecliptic, and two that nobody can account for
-  lathe(b, 0, 0, [[0, -0.34], [0.2, -0.27], [0.32, -0.1], [0.34, 0.05], [0.26, 0.22], [0.12, 0.32], [0, 0.34]], 12, { rings: false });      // the world in the middle, whichever it is
-  b.box(-0.025, 0.025, -1.6, 1.6, -0.025, 0.025);                                                              // and the axis through it
+  const cage = makeBuilder(2);
+  ring(cage, 1.45, 0.2, 0.05, 0, 0); ring(cage, 1.45, 0.12, 0.05, PI / 2, 0); ring(cage, 1.45, 0.12, 0.05, PI / 2, PI / 2);      // horizon, and two meridians
+  lathe(cage, 0, 0, [[0, -0.34], [0.2, -0.27], [0.32, -0.1], [0.34, 0.05], [0.26, 0.22], [0.12, 0.32], [0, 0.34]], 12, { rings: false });      // the world in the middle, whichever it is
+  // The ecliptic, and two that nobody can account for: each made lying flat, and of a size to lie inside the last.
+  const inner = [[1.2, 0.22, 0.04], [1.02, 0.1, 0.04], [0.85, 0.09, 0.04]].map(([R, wide, thick]) => { const b = makeBuilder(2); ring(b, R, wide, thick, 0, 0); return b; });
   const copies = [...Array(2 * Math.min(Q.up, 4) + 1).keys()].map((n) => n - Math.min(Q.up, 4));
-  armillary = new THREE.InstancedMesh(b.geometry(true), inkMaterial, copies.length); armillary.frustumCulled = false; armillary.renderOrder = 4; scene.add(armillary);
+  const parts = [cage, ...inner].map((b) => { const mesh = new THREE.InstancedMesh(b.geometry(true), inkMaterial, copies.length); mesh.frustumCulled = false; mesh.renderOrder = 4; scene.add(mesh); return mesh; });
+  armillary = parts[0];
   const M = new THREE.Matrix4(), q = new THREE.Quaternion(), tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.38, 0, 0.12)), spin = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+  const pivots = SPHERE.pivot.map((a) => new THREE.Vector3(Math.cos(a), 0, Math.sin(a))), swing = new THREE.Quaternion(), turned = new THREE.Quaternion();
   const turnIt = (t) => {
     spin.setFromAxisAngle(UP, t * 0.11); q.copy(spin).multiply(tilt);
-    copies.forEach((k, n) => armillary.setMatrixAt(n, M.compose(at.set(0, 2.05 + k * TOWER_H + 0.06 * Math.sin(t * 0.5), 0), q, one)));
-    armillary.instanceMatrix.needsUpdate = true;
+    const swung = REDUCED ? SPHERE.still : sphereAt(wallClock()), y = 2.05 + 0.06 * Math.sin(t * 0.5);
+    parts.forEach((mesh, i) => {
+      turned.copy(q); if (i) turned.multiply(swing.setFromAxisAngle(pivots[i - 1], swung[i - 1]));
+      copies.forEach((k, n) => mesh.setMatrixAt(n, M.compose(at.set(0, y + k * TOWER_H, 0), turned, one)));
+      mesh.instanceMatrix.needsUpdate = true;
+    });
   };
   turnIt(0); if (!REDUCED) animated.push(turnIt);
 
@@ -530,7 +562,7 @@ function furnish() {
     const lm = new THREE.Mesh(lg, new THREE.ShaderMaterial({ vertexShader: LOOSE_VERTEX, fragmentShader: DECAL_FRAGMENT, uniforms: { uPaper: inkUniforms.uPaper, uInk: inkUniforms.uInk, uNoise: inkUniforms.uNoise, uFog: inkUniforms.uFog, uSheet: { value: sheet.texture }, uAt: { value: at }, uTurn: { value: turn } } }));
     lm.frustumCulled = false; lm.renderOrder = 4; scene.add(lm);
     const fall = () => {
-      const p = looseAt(TEST && typeof TEST.clock === 'number' ? TEST.clock : Date.now() / 1000);
+      const p = looseAt(wallClock());
       at.set(p.x, looseY(p.y, LOOSE.climbed), p.z); turn.setFromMatrix4(m4.makeRotationFromEuler(euler.set(p.tip, p.yaw, p.roll)));
     };
     fall(); animated.push(fall);

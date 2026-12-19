@@ -136,6 +136,9 @@ function installDebug() {
     soundCheck() { startSound(); if (!sound.ctx) return 'no sound here'; for (const k of Object.keys(sound.next)) sound.next[k] = 0; sound.since = 99; P.vx = 2; soundFrame(true); P.vx = 0; if (sound.chant) sound.next.chant = chantEpisode(sound.ctx.currentTime + 0.1, 7); for (const p of sound.portals) if (p.bubbles) gloop(sound.ctx.currentTime + 0.1, p.into); return sound.ctx.state + ', ' + sound.portals.length + ' portals with a sound of their own, ' + sound.choir.length + ' voices'; },
     // What is sounding, measured, since nobody here can listen: see soundListen in 70-sound.js.
     papers: (day = DAY) => ({ day, ...papersFor(day) }),      // what the Cartographer's papers say on a day: today, if none is given
+    // The armillary sphere: how far each of its three inner rings is from lying flat in the horizon ring, in degrees, at a
+    // time by the clock (seconds since 1970).
+    sphereOff: (wall) => sphereAt(wall).map((a) => { const d = ((a % PI) + PI) % PI; return +(Math.min(d, PI - d) * 180 / PI).toFixed(1); }),
     looseAt,
     // The loose sheet: the furthest any part of it goes each way (x least and most, z least and most), and what there is
     // to walk on or bump into anywhere in that, at any height. There should be nothing: it falls through all of them.

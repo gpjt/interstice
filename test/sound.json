@@ -32,6 +32,34 @@
 ]
 },
 {
+"js": "['the armillary sphere keeps the song\\'s time: degrees each inner ring is from flat as the song begins again (all flat), as its sixth phrase begins (two flat), twenty seconds into a phrase (none), and half-way round the song (two flat, the third square across)', [1, 601, 21, 721].map((s) => __dbg.sphereOff(1797552000 + s))]",
+"expect": [
+"the armillary sphere keeps the song's time: degrees each inner ring is from flat as the song begins again (all flat), as its sixth phrase begins (two flat), twenty seconds into a phrase (none), and half-way round the song (two flat, the third square across)",
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+15
+],
+[
+60,
+90,
+42.5
+],
+[
+0,
+0,
+90
+]
+]
+]
+},
+{
 "js": "__dbg.chantHeard().then((lines) => ['every phrase of Flow, my tears, as sung (measured from what sounds)', lines])",
 "expect": [
 "every phrase of Flow, my tears, as sung (measured from what sounds)",
