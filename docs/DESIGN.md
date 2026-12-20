@@ -679,7 +679,17 @@ they are not lost. None is being worked on.
   thinks there may be changes to make (19 December 2026, said while
   the place's colour was being discussed: they are where the colour
   is, and moving has made it busier). Each has a `strength`, and
-  `PORTAL_FADED` fades all five.
+  `PORTAL_FADED` fades all five. **Done since, his idea:** a
+  portal's colour goes toward the paper with distance
+  (`PORTAL_WASH` in `src/60-portal.js`). As it is from the gallery
+  in front of it (within 7 m); from the far side of the place (32 m
+  and more) it is six parts paper in ten and half its colour gone,
+  a pale plate; half-way between from the middle of the Concourse.
+  The colour spilt on the floor before it pales with it. He walked
+  it and it stays (20 December 2026). He tried it more faded from
+  far off (0.9, 0.8 and 0.7 for `most`) and came back to 0.6: "You
+  can tell that there's something different there, but not quite
+  what it is." Nothing else about the portals is waiting.
 
 Looked at since and done with (the owner, 19 December 2026): the
 Cartographer's words, every one of which he read and passed, with two

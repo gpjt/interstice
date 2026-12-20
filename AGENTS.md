@@ -551,6 +551,9 @@ their own). Read the whole of the one they choose before starting.
   picture (`where`): if a picture is taken or painted again, look at
   it and find the numbers again, or the lake's glitter will be on a
   hillside. A new portal needs no `alive`; its picture is then still.
+  A portal and the colour it spills are paler the further off they
+  are seen from (`PORTAL_WASH` there), so a picture taken from across
+  the place shows them washed out, and that is meant.
   Two pictures of a portal taken at different times differ: `"t"` in
   a shot (seconds by the page's own clock) fixes it. You cannot see it
   move, only stills, and must say so; `"cfg":{"reduced":true}` in a

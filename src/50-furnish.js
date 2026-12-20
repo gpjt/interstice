@@ -523,12 +523,13 @@ varying vec3 vPos; varying vec3 vTint; varying vec2 vAt;
 void main() { vPos = position + aOffset; vTint = aTint; vAt = aAt; gl_Position = projectionMatrix * viewMatrix * vec4(vPos, 1.0); }`;
 const SPILL_FRAGMENT = /* glsl */`
 precision highp float;
-uniform float uFog, uTime;
+uniform float uFog, uTime; uniform vec3 uWash;
 varying vec3 vPos; varying vec3 vTint; varying vec2 vAt;
 void main() {
   // vAt: across the arch, -1 to 1, and out from the wall, 0 to 1. Strongest at the threshold, gone at the edges.
   float reach = max(0.0, 1.0 - length(vec2(vAt.x * (0.55 + 0.45 * vAt.y), vAt.y)));
   float amount = pow(reach, 1.5) * (0.92 + 0.08 * sin(uTime * 0.9 + vAt.y * 5.0)) * (1.0 - smoothstep(0.2, 0.8, length(vPos - cameraPosition) / uFog));
+  amount *= mix(1.0, uWash.z, smoothstep(uWash.x, uWash.y, length(vPos - cameraPosition)));      // paler from far off, as the portal is (PORTAL_WASH, 60-portal.js)
   gl_FragColor = vec4(mix(vec3(1.0), vTint, 0.42 * amount), 1.0);      // multiplied into what is already drawn: a wash over the print
 }`;
 
@@ -636,7 +637,7 @@ function furnish() {
   const home = cells.filter((v, n) => { const c = n - n % 3; return cells[c] === 0 && cells[c + 2] === 0; });      // the home tower and its copies above and below, which are the ones with portals in
   const sg = lay(home);
   sg.setAttribute('position', new THREE.Float32BufferAttribute(sp.pos, 3)); sg.setAttribute('aTint', new THREE.Float32BufferAttribute(sp.tint, 3)); sg.setAttribute('aAt', new THREE.Float32BufferAttribute(sp.at, 2)); sg.setIndex(sp.idx);
-  const sm = new THREE.Mesh(sg, new THREE.ShaderMaterial({ vertexShader: SPILL_VERTEX, fragmentShader: SPILL_FRAGMENT, uniforms: { uFog: inkUniforms.uFog, uTime: inkUniforms.uTime },
+  const sm = new THREE.Mesh(sg, new THREE.ShaderMaterial({ vertexShader: SPILL_VERTEX, fragmentShader: SPILL_FRAGMENT, uniforms: { uFog: inkUniforms.uFog, uTime: inkUniforms.uTime, uWash: { value: new THREE.Vector3(PORTAL_WASH.near, PORTAL_WASH.far, (1 - PORTAL_WASH.most) / (1 - PORTAL_FADED)) } },
     transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor }));
   sm.frustumCulled = false; sm.renderOrder = 6; scene.add(sm);
 

@@ -35,6 +35,12 @@ const PORTALS = [
   { key: 'tallowwick', label: 'Tallowwick', href: PORTAL_HREF.tallowwick || 'https://tallowwick.gpjt.dev/', arrive: 'interstice-door', back: 'Tallowwick door', bay: [0, 2, -1], number: 91, motto: 'forum et fumus', picture: 'tallowwick.jpg', glow: [0xd9682f, 0xe6c65a], alive: { kind: 'fair', where: [[0.491, 0.8155, 1.46, 0.066], [0.235, 0.335, 0.665, 0.73], [0.402, 0.673, 0.542, 0.689]] } },
 ];
 const PORTAL_FADED = 0.17;                                 // how faded what is seen through a portal is: 0 as the picture is, 1 bare paper. The owner found them too bright as they were
+// A portal is as bright as that only from near by. The colour of a portal goes toward the paper as the visitor goes
+// away from it (the owner's idea, 19 December 2026: the colour was getting the better of the ink): within `near`
+// metres, which is the gallery in front of it, it is as above; from `far` metres and beyond, which is the other side of
+// the place, it is `most` faded, on the same scale as PORTAL_FADED; and evenly between. The colour it spills on the
+// floor before it goes the same way (50-furnish.js). From the middle of the Concourse a portal is 20 metres off.
+const PORTAL_WASH = { near: 7, far: 32, most: 0.6 };
 const PORTAL_DEPTH = 4;                                    // how far behind the arch the picture seems to hang, in metres
 const PORTAL_VIEW = [10, 7.5];                             // and how wide and how high it is there. The pictures are made to fit: 4 by 3, looking level from eye height
 // What moves in a portal's picture, drawn over it by the portal's own shader: `alive` in a line of PORTALS (none, and the
@@ -74,7 +80,7 @@ void main() {
 }`;
 const PORTAL_FRAGMENT = /* glsl */`
 precision highp float;
-uniform sampler2D uMap, uNoise; uniform float uCame, uTime, uFog, uDepth, uFaded, uMove;
+uniform sampler2D uMap, uNoise; uniform float uCame, uTime, uFog, uDepth, uFaded, uMove; uniform vec3 uWash;
 uniform vec3 uA, uB, uPaper, uInto, uAcross; uniform vec2 uView; uniform vec4 uWhere[3];
 varying vec3 vPos; varying vec2 vAt;
 float chance(float n) { return fract(sin(n * 127.1) * 43758.5453); }
@@ -226,8 +232,10 @@ void main() {
   float wave = 0.5 + 0.5 * sin(uTime * 1.3 + vAt.y * 1.7 + sin(vAt.x * 2.3 + uTime * 0.7));
   vec3 colour = mix(mix(uA, uB, wave), seen, uCame);
   // A little faded, like a coloured plate in an old book: some of the colour gone, and the paper showing through the darks.
-  colour = mix(colour, vec3(dot(colour, vec3(0.3, 0.59, 0.11))), uFaded * 0.8);
-  colour = mix(colour, uPaper, uFaded);
+  // And more faded the further off the portal is (PORTAL_WASH): from across the place it is a pale plate, mostly paper.
+  float faded = mix(uFaded, uWash.z, smoothstep(uWash.x, uWash.y, dist));
+  colour = mix(colour, vec3(dot(colour, vec3(0.3, 0.59, 0.11))), faded * 0.8);
+  colour = mix(colour, uPaper, faded);
   float fade = 1.0 - smoothstep(0.3, 1.0, dist / uFog);            // colour carries further than ink, but the paper has it in the end
   gl_FragColor = vec4(mix(uPaper, colour, fade), 1.0);
   #include <colorspace_fragment>
@@ -252,7 +260,7 @@ function buildPortals() {
     geometry.setAttribute('aOffset', new THREE.InstancedBufferAttribute(new Float32Array(cells), 3));
     const alive = portal.alive || {}, where = [0, 1, 2].map((n) => new THREE.Vector4(...((alive.where || [])[n] || [2, 2, 2, 2])));
     const material = new THREE.ShaderMaterial({ vertexShader: PORTAL_VERTEX, fragmentShader: PORTAL_FRAGMENT, side: THREE.DoubleSide, defines: { ALIVE: REDUCED ? 0 : ALIVE[alive.kind] || 0 }, uniforms: {
-      uMap: { value: null }, uNoise: inkUniforms.uNoise, uCame: { value: 0 }, uTime: inkUniforms.uTime, uFog: { value: Q.fog * 1.3 }, uDepth: { value: PORTAL_DEPTH }, uFaded: { value: PORTAL_FADED }, uView: { value: new THREE.Vector2(...PORTAL_VIEW) },
+      uMap: { value: null }, uNoise: inkUniforms.uNoise, uCame: { value: 0 }, uTime: inkUniforms.uTime, uFog: { value: Q.fog * 1.3 }, uDepth: { value: PORTAL_DEPTH }, uFaded: { value: PORTAL_FADED }, uWash: { value: new THREE.Vector3(PORTAL_WASH.near, PORTAL_WASH.far, PORTAL_WASH.most) }, uView: { value: new THREE.Vector2(...PORTAL_VIEW) },
       uMove: { value: alive.strength ?? 1 }, uWhere: { value: where },
       uA: { value: new THREE.Color(portal.glow[0]) }, uB: { value: new THREE.Color(portal.glow[1]) }, uPaper: { value: new THREE.Color(PAPER) },
       uCentre: { value: new THREE.Vector3(at.x + at.nx * back, at.y, at.z + at.nz * back) }, uInto: { value: new THREE.Vector3(at.nx, 0, at.nz) }, uAcross: { value: new THREE.Vector3(ax, 0, az) },
