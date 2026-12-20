@@ -83,7 +83,8 @@ distance thins and bleaches the ink. The only colour is what is seen
 through a portal, the wash it spills on the floor in front of it, and
 the names over the visitors, who come from outside ("Decisions",
 below, has the rule). What is seen through a portal is
-a little faded, like a coloured plate in an old book.
+a little faded, like a coloured plate in an old book, and paler the
+further off it is seen from: across the place it is mostly paper.
 
 **What else is in it.** Plaques over every arch in an old printer's
 typeface: a destination's name and a catalogue number that follows no
@@ -673,35 +674,35 @@ only way to judge the motion.
 ## To come back to
 
 Things the owner has said he means to return to, kept here so that
-they are not lost. None is being worked on.
+they are not lost. As of 20 December 2026 nothing on it is his to
+look at, and the place is not being worked on. Two things wait on
+work elsewhere:
 
-- **The portals, now that they move.** He likes how they look and
-  thinks there may be changes to make (19 December 2026, said while
-  the place's colour was being discussed: they are where the colour
-  is, and moving has made it busier). Each has a `strength`, and
-  `PORTAL_FADED` fades all five. **Done since, his idea:** a
-  portal's colour goes toward the paper with distance
-  (`PORTAL_WASH` in `src/60-portal.js`). As it is from the gallery
-  in front of it (within 7 m); from the far side of the place (32 m
-  and more) it is six parts paper in ten and half its colour gone,
-  a pale plate; half-way between from the middle of the Concourse.
-  The colour spilt on the floor before it pales with it. He walked
-  it and it stays (20 December 2026). He tried it more faded from
-  far off (0.9, 0.8 and 0.7 for `most`) and came back to 0.6: "You
-  can tell that there's something different there, but not quite
-  what it is." Nothing else about the portals is waiting.
+- **The Cartographer's figure** is to move out of the site, once the
+  shared code lets each visitor, and so each bot, bring an avatar of
+  its own (`AGENTS.md`, "A site should not know about bots at all").
+- **`TEMPLATE-NOTES.md`, section 7**, has two items not yet given to
+  the template's keeper. The owner is holding them until that
+  keeper's work on voice is done.
 
-Looked at since and done with (the owner, 19 December 2026): the
-Cartographer's words, every one of which he read and passed, with two
-changes (a plaque "Elsewhen" beside "Elsewhere" in place of "Awaiting
-a world", and the nineteenth erratum's singing made eldritch
-chanting); on a
-real phone, the directory's plan, the moving portals, and the mist at
-Hainmoor, whose hard edge has gone; and the sphere and the chant
-together, which keep time: the rings come into line as the song
-begins again. That last need not be waited for: `#clock=1410` after
-the address, and a reload, puts that visitor's clock half a minute
-before it.
+Looked at since and done with (the owner, 19 and 20 December 2026):
+
+- **The portals, now that they move.** He liked how they looked and
+  thought there might be changes to make, since they are where the
+  colour is and moving had made it busier. His answer was to fade
+  them with distance ("Decisions", below), and nothing else about
+  them is waiting.
+- **The Cartographer's words**, every one of which he read and
+  passed, with two changes (a plaque "Elsewhen" beside "Elsewhere"
+  in place of "Awaiting a world", and the nineteenth erratum's
+  singing made eldritch chanting).
+- **On a real phone**: the directory's plan, the moving portals, the
+  mist at Hainmoor, whose hard edge has gone, and the portals fading
+  with distance.
+- **The sphere and the chant together**, which keep time: the rings
+  come into line as the song begins again. That need not be waited
+  for: `#clock=1410` after the address, and a reload, puts that
+  visitor's clock half a minute before it.
 
 ## Known shortcomings
 
@@ -760,6 +761,17 @@ Choices that someone might otherwise undo by accident.
 - **The portals are a little faded** (`PORTAL_FADED` in
   `src/60-portal.js`), and the colour they spill on the floor is
   light. At full strength the owner found they stood out too much.
+- **A portal's colour goes toward the paper with distance**
+  (`PORTAL_WASH` in `src/60-portal.js`; the owner's idea, 20 December
+  2026, to keep the colour from getting the better of the ink). From
+  the gallery in front of it, within 7 m, it is as above. From the
+  far side of the place, 32 m and more, it is six parts paper in ten
+  and half its colour gone, and half-way between from the middle of
+  the Concourse. The colour it spills on the floor pales with it. He
+  tried it more faded from far off (0.9, 0.8 and 0.7 for `most`) and
+  came back to 0.6: "You can tell that there's something different
+  there, but not quite what it is." He has walked it on a desktop
+  and looked at it on a phone.
 - **The sky is paper.** Fog is the paper's own colour, and the page
   behind the view is the same colour, so the place has no edge.
 - **Portals on the flanks, infinity on the axes.** From the Concourse,

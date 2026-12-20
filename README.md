@@ -127,7 +127,8 @@ where people coming from there arrive; and a picture of the place in
 the arch holds a sheet of moving colour, which also works.
 
 What is seen through a portal moves: rain falls in one, mist drifts
-in another. The picture is still, and the portal draws the movement
+in another. Its colour is full from the gallery in front of it and
+fades toward the paper with distance (`PORTAL_WASH`). The picture is still, and the portal draws the movement
 over it (`alive` in the portal's line; `docs/DESIGN.md`, "What moves
 in the portals"). A new portal's picture is still until it is given
 one.
