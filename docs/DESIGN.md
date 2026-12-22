@@ -694,27 +694,29 @@ only way to judge the motion.
 ## To come back to
 
 Things the owner has said he means to return to, kept here so that
-they are not lost. As of 20 December 2026 nothing on it is his to
-look at, and the place is not being worked on. Two things wait on
+they are not lost. As of 22 December 2026 nothing on it is his to
+look at, and the place is not being worked on. One thing waits on
 work elsewhere:
 
 - **The Cartographer's figure** is to move out of the site, once the
   shared code lets each visitor, and so each bot, bring an avatar of
   its own (`AGENTS.md`, "A site should not know about bots at all").
-- **Voice chat** (added 22 December 2026) is to be tried by the
-  owner with a second person, on the deployed site. He has done so
-  once, and gave from it how voices sound here (a long, bright echo)
-  and how the two sit together: the tower as it is made, and voices
-  at 65% of full. Both are in the site as he copied them
-  (`SOUND_SETTINGS` in `src/85-voice.js`; "Decisions", below). **To
-  listen for next, once that is deployed and he has pressed "Reset
-  the mix" in his own browser:** that a voice sits against the chant
-  as it did when he set it, with the slider for voices now reading
-  100%. Still his to settle: how far a voice carries (`"radius"` in
-  `place.json`: twenty-four metres, chosen from the plan). And one
-  thing he should hear of before it is met: the top storey and the
-  lowest hear each other as if two storeys apart, though they see
-  each other one storey apart ("Decisions", below).
+And one thing is done with, and kept here for what it leaves:
+
+- **Voice chat, and the sound** (22 December 2026). The owner tried
+  voice with a second person on the deployed site, and gave from it
+  how voices sound here (a long, bright echo) and how the two sit
+  together: the tower as it is made, and voices at 65% of full. Both
+  are in the site as he copied them (`SOUND_SETTINGS` in
+  `src/85-voice.js`; "Decisions", below). Later that day: "the sound
+  is, I think, just right on Hainmoor (and, in fact, on the
+  Interstice)." So nothing about the sound or about voice waits on
+  him, the twenty-four metres a voice carries included, and none of
+  it is to be changed without his asking. Not known here: whether he
+  said so with the mix deployed (commit `f4ef8a6`) or of the site
+  before it. If voices ever seem too quiet to him alone, his own
+  browser may still remember its slider at 65%, on top of the
+  site's: "Reset the mix" in the sound menu puts that right.
 
 Looked at since and done with (the owner, 19 and 20 December 2026):
 
