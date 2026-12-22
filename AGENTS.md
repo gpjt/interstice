@@ -26,13 +26,15 @@ whole piece of work that added to it, tell the owner what is new in it
 and ask them to share it with the template's owner.
 
 `TEMPLATE-VOICE-NOTES.md` is the same kind of thing, kept apart, for
-what is found about voice chat and the sound controls. **There is no
-such file at present.** The first set, from adding voice to this site
-by the template's steps, was given to the template's keeper on 22
-December 2026 and taken out, so that the next starts clean; it can
-be read with `git show ff9fb00:TEMPLATE-VOICE-NOTES.md`. When there
-is something more, start the file afresh with the new entries only,
-and tell the owner.
+what is found about voice chat and the sound controls. What is in it
+now is the second set, from taking the owner's mix into this site
+and into Hainmoor (22 December 2026; it holds both sites' findings,
+so that there is one file to hand over). The first set, from adding
+voice here by the template's steps, was given to the template's
+keeper the same day, answered, and taken out; it can be read with
+`git show ff9fb00:TEMPLATE-VOICE-NOTES.md`. Once the owner says a
+set has been handed over, take the file out, and start it afresh
+with new entries only when there is something more.
 
 ## What you may change freely, and what you may not
 
@@ -342,9 +344,9 @@ side" before changing anything here. What this site holds of it:
   what voice costs the server in traffic.
 - `src/85-voice.js`: tells the shared code about this place. Where
   the visitor is, where the others are, which way is the visitor's
-  right, the tower's own sound (`playSound` in `src/70-sound.js`), and,
-  when the owner has found them, the numbers for how voices sound
-  here.
+  right, the tower's own sound (`playSound` in `src/70-sound.js`), and
+  the owner's numbers for how voices sound here and how loud they are
+  (`SOUND_SETTINGS`, at its top).
 - `src/page.html`: two empty elements, `#sound` in the row of buttons
   and `#soundBox` under it, which the shared code fills; and the
   rules that keep the controls in ink (below).
@@ -391,29 +393,34 @@ touch one.
   new radius would join and what it would part before changing it.
   The server sends a listener the four nearest voices and no more
   (`"voices"` in the same entry of `place.json`).
-- How voices sound here: `tune` in `src/85-voice.js`. **You cannot
-  hear it, so these numbers are the owner's.** They move the sliders
-  under "Advanced" in the sound menu while someone talks to them,
-  press "Copy settings as JSON", and give you what it copied; you
-  write its `tune` into the file. Do not choose reverb numbers
-  yourself and call them good. The ones there are his, from the
-  deployed site with someone talking to him (22 December 2026).
-- How loud the tower's own sound is beside voices: `SOUND_OUT` in
+- How voices sound here, and how loud they and the tower's own sound
+  are for a visitor who has touched nothing: `SOUND_SETTINGS` at the
+  top of `src/85-voice.js`. **You cannot hear it, so these numbers
+  are the owner's.** He moves the sliders in the sound menu while
+  someone talks to him (the two at the top for how loud voices and
+  the tower are, the ones under "Advanced" for the echo), presses
+  "Copy settings as JSON", and gives you what it copied. You put it
+  into `SOUND_SETTINGS` whole, as it came, in place of what is
+  there: the file gives it to both pieces of shared code (`tune` for
+  the voice code, `mix` for the controls), and each takes its own
+  numbers from it. Then ask him to press "Reset the mix" and "Reset
+  advanced" in his own browser, which still remembers his sliders:
+  until he does he hears the mix twice over, his sliders on top of
+  the site's. Do not choose these numbers yourself and call them
+  good. The ones there are his, from the deployed site with someone
+  talking to him (22 December 2026): the tower as it is made, and
+  voices at 65% of full, because this is a quiet place. Both sliders
+  in the menu read 100% at that mix, and "Copy settings as JSON"
+  gives what is being heard, of full, so what he copies next time
+  replaces what is there and nothing has to be multiplied.
+- How loud the tower's own sound is as it is made: `SOUND_OUT` in
   `src/70-sound.js`, which is the owner's by ear as well, as `MIX`
-  there is. It is the only thing here that sets how the two sit
-  together: a site cannot say how loud voices are, since the shared
-  controls play them at their own slider's figure (`volume` in `tune`
-  is taken and then written over). So when the owner gives a mix as
-  two percentages, the tower's level is multiplied by the tower's
-  over the voices'. He found 100% and 65% right, and `SOUND_OUT` went
-  from 0.7 to 0.7 / 0.65. That is a way round a fault in the shared
-  code, which he has reported (section 0 of the notes named at the
-  top of this file, as they were at commit `ff9fb00`):
-  when a newer wwwad-core lets a site give the voices' level, put
-  `SOUND_OUT` back to 0.7 and give voices 0.65. Tell him what a
-  change here does to how loud the
-  tower is alone, and measure that there is room for it before
-  raising it (the comment there says how much there was).
+  there is. **Do not change it to make the tower sit differently
+  beside voices**: that is what the mix above is for. (For a day it
+  was done so, 0.7 / 0.65, because the shared code then gave a site
+  no way to say how loud voices were. The owner reported that as a
+  fault, it was mended the same day, 22 December 2026, in
+  `wwwad-core` at `2d7a06a`, and `SOUND_OUT` went back to 0.7.)
 - Where the notice and the menu sit: rules for `#soundBox` in
   `src/page.html`.
 - Whether the site has voice at all (above).
@@ -459,9 +466,11 @@ on a later visit.
 test:voice` starts the real server and two browsers, one with a sound
 file for a microphone. It shows that the loudspeaker and the slider
 work the tower's own sound, that a voice gets from one page to the
-other, is played, and comes from the correct side, and it takes two
+other, is played, and comes from the correct side, that voices are
+played at the owner's level for them (it prints 65), and it takes three
 pictures of the controls (`shots/voice_desktop_menu.jpg`,
-`shots/voice_phone.jpg`): look at them. When the place changes, the
+`shots/voice_phone.jpg`, `shots/voice_phone_menu.jpg`): look at
+them. When the place changes, the
 spots in `voice` in `test/site.cjs` must still be on open floor,
 within the radius of each other, with nothing said there about which
 way is right that is no longer true. If "which side" fails after you

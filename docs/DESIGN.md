@@ -579,7 +579,12 @@ only way to judge the motion.
   finds. **Not checked, because no test can:** how a voice sounds
   here, whether a real microphone works, how voices sit against the
   chant, and any of it on a real phone or on the deployed site.
-  Nobody has yet spoken in the place.
+  (The owner has since spoken in the place with someone, and set its
+  mix: "To come back to".) After the owner's mix went in (the same
+  day, `wwwad-core` at `2d7a06a`): the whole of `npm test` passed,
+  `test:voice` showing as well that a visitor who has moved no
+  slider is played voices at 65% of full; and the phone's menu was
+  looked at open, clear of the plaque, both sliders reading 100%.
 - **Looked at in pictures**: the arrival view at a desktop size and at
   a phone's; each kind of bay close to; a portal from in front, from
   one side and from across the well, with its picture and without; the
@@ -701,27 +706,18 @@ work elsewhere:
   keeper's work on voice is done.
 - **Voice chat** (added 22 December 2026) is to be tried by the
   owner with a second person, on the deployed site. He has done so
-  once, and gave from it how voices sound here (`tune` in
-  `src/85-voice.js`: a long, bright echo) and how the two sit
-  together: the tower's slider at 100% and the voices' at 65%. A
-  site cannot turn voices down, so the tower was raised by as much
-  instead (`SOUND_OUT` in `src/70-sound.js`, from 0.7 to 0.7 / 0.65),
-  which makes the tower 3.7 dB louder than it was for someone who
-  has not touched their device's volume. **He has not heard that
-  yet**: the tower alone, as a visitor with nobody to talk to has
-  it, is what to listen to next. Still his to settle: how far a
-  voice carries (`"radius"` in `place.json`: twenty-four metres,
-  chosen from the plan). And one thing he should hear of before it is
-  met: the top storey and the lowest hear each other as if two
-  storeys apart, though they see each other one storey apart
-  ("Decisions", below).
-- **Voices are to be given their own level, and the tower put back**,
-  once a newer `wwwad-core` lets a site say how loud voices are in
-  its mix: `SOUND_OUT` to 0.7 and voices at 0.65. The owner has
-  reported the want of it to the shared code's keeper as a fault (22
-  December 2026), with the rest of what adding voice here found
-  (`git show ff9fb00:TEMPLATE-VOICE-NOTES.md`; `AGENTS.md` says why
-  the file is gone).
+  once, and gave from it how voices sound here (a long, bright echo)
+  and how the two sit together: the tower as it is made, and voices
+  at 65% of full. Both are in the site as he copied them
+  (`SOUND_SETTINGS` in `src/85-voice.js`; "Decisions", below). **To
+  listen for next, once that is deployed and he has pressed "Reset
+  the mix" in his own browser:** that a voice sits against the chant
+  as it did when he set it, with the slider for voices now reading
+  100%. Still his to settle: how far a voice carries (`"radius"` in
+  `place.json`: twenty-four metres, chosen from the plan). And one
+  thing he should hear of before it is met: the top storey and the
+  lowest hear each other as if two storeys apart, though they see
+  each other one storey apart ("Decisions", below).
 
 Looked at since and done with (the owner, 19 and 20 December 2026):
 
@@ -881,9 +877,18 @@ Choices that someone might otherwise undo by accident.
   It does not know the join where the tower comes round: someone on
   the top storey and someone on the lowest see each other one storey
   apart and hear each other as two storeys apart, at under half of
-  full. Nobody has yet tried it in the place.
+  full.
   The tower's sound is not turned down under voices: a place keeps
-  its own loudness. The controls are drawn in the paper's colour and
+  its own loudness. Voices are turned down to it instead: the owner,
+  with someone talking to him in the place, found them right at 65%
+  of full beside the tower as it was, and that is the site's mix for
+  a visitor who has touched nothing (22 December 2026;
+  `SOUND_SETTINGS` in `src/85-voice.js`). For a day the tower was
+  made louder to meet voices at full, since the shared code gave a
+  site no way to turn them down; it was mended at his asking and the
+  tower put back, because a place meant to be nearly silent should
+  not be louder for everyone so that the few who are talking hear
+  the right balance. The controls are drawn in the paper's colour and
   not the accent's, since nothing of this place is coloured.
 - **No footsteps, and a chant.** The brief asked for footsteps and
   "probably no continuous background music". The first cut's

@@ -18,6 +18,16 @@
 // voice test looks for them there (90-walk.js).
 // ===========================================================================
 
+// How voices sound in this place, and how loud they and the tower's own sound are: the owner's numbers, found by ear on
+// the deployed site with someone talking to him (22 December 2026), and nobody else's. He moves the sliders in the sound
+// menu, opens "Advanced", presses "Copy settings as JSON", and what it copied is put here whole, in place of what is
+// here. The voice code takes its own numbers from it (`tune`: a long, bright echo, as a tall well of stone gives, and
+// how much the far ear hears of someone to one side) and the sound controls take theirs (`mix`: the tower's own sound as
+// it is made in 70-sound.js, and voices at 65% of full, since this is a quiet place). Both sliders in the menu read 100%
+// at this mix. After a change here he presses "Reset the mix" and "Reset advanced" in his own browser, which still
+// remembers his sliders, or he hears the mix twice over. Do not change these without him.
+const SOUND_SETTINGS = {"backgroundPercent":100,"voicesPercent":65,"farEar":0.3,"farDelay":true,"farDelayMs":1,"reverb":0.15,"reverbSeconds":3,"reverbBright":12000,"reverbDelayMs":25,"reverbFar":0.2};
+
 let voice = null;                                          // voice chat, once the page has a connection to ask
 let soundControls = null;                                  // the loudspeaker, the microphone and their menu
 const voiceRight = new THREE.Vector3();
@@ -31,17 +41,13 @@ function bindSound() {
     where: (id) => { const v = net.visitors.get(id); return v ? [v.x, v.y, v.z] : null; },
     // The way the right-hand side of the view points: what is on the right of the screen is heard in the right ear.
     right: () => { camera.updateMatrixWorld(); voiceRight.setFromMatrixColumn(camera.matrixWorld, 0); return [voiceRight.x, voiceRight.y, voiceRight.z]; },
-    // How this place sounds: its reverb, and how much the far ear hears of someone to one side. The numbers are the
-    // owner's, found by ear on the deployed site with someone talking to him (22 December 2026): a long, bright echo, as
-    // a tall well of stone gives. He moves the sliders under "Advanced" in the sound menu, presses "Copy settings as
-    // JSON", and what it copied is written here. Do not change them without him. With them he had the tower's slider at
-    // 100% and the voices' at 65%: see SOUND_OUT in 70-sound.js for what was done about that.
-    tune: { farEar: 0.3, farDelay: true, farDelayMs: 1, reverb: 0.15, reverbSeconds: 3, reverbBright: 12000, reverbDelayMs: 25, reverbFar: 0.2 },
+    tune: SOUND_SETTINGS,                                   // how voices sound here: the owner's numbers, above
     changed: (what) => { if (soundControls) soundControls.voiceChanged(what); },
     notice: (text) => { if (soundControls) soundControls.note(text); },
   });
   soundControls = wwwadSound({
     buttons: $('sound'), box: $('soundBox'), buttonClass: 'chip', voice,
+    mix: SOUND_SETTINGS,                                    // how loud voices and the tower's own sound are: the owner's, from the same numbers
     // The tower's own sound (70-sound.js): the loudspeaker works it and voices together, and the menu has a slider for each.
     background: (play, level) => playSound(play, level), backgroundLabel: 'The tower',
     wake: () => { wakeSound(); if (voice) voice.wake(); },

@@ -56,21 +56,18 @@ const MIX = PHONE ? { chant: 1, tread: 1.42, fx: 1.7, robe: 0.71 } : { chant: 1.
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 try { localStorage.removeItem('interstice-sound'); } catch (err) { /* what the old Sound button kept: the sound controls keep their own, and that choice is not carried over */ }
 
-// How loud everything together is played, before the visitor's own slider: the owner's, by ear (see MIX).
-// It was 0.7 until voice chat came. With someone talking to him, the owner found the two right together with the tower's
-// slider at 100% and the voices' at 65% (22 December 2026). A site cannot say how loud voices are: the shared controls
-// play them at their slider's figure and nothing of ours is in their way, so the only thing here that sets how the two
-// sit together is this number. Hence the tower is raised by as much as he turned the voices down: 0.7 / 0.65. That
-// is a way round a fault in the shared code, which he has asked its keeper to mend (22 December 2026; AGENTS.md, "Voice"):
-// when a site can give the voices' level, this goes back to 0.7 and voices are given 0.65. It
-// makes everything of the tower's 3.7 dB louder than it was for someone at the same volume on their device. There is
-// room for it: measured the same day, the tower's loudest moments (at each portal, and every sound made at once) reached
-// 0.055 of full at 0.7, and so about 0.085 now.
-const SOUND_OUT = 0.7 / 0.65;
+// How loud everything together is played, before the owner's mix and the visitor's own slider: the owner's, by ear (see
+// MIX). How it sits beside people's voices is not set here but in the owner's mix (SOUND_SETTINGS in 85-voice.js), which
+// reaches this file as `level`, below. For a day, 22 December 2026, this was 0.7 / 0.65: he had found the two right
+// together with voices at 65%, a site could not then say how loud voices were, and the tower was raised to meet them. The
+// shared code was mended the same day and this went back. Measured at 0.7 that day, the tower's loudest moments (at each
+// portal, and every sound made at once) reached 0.055 of full.
+const SOUND_OUT = 0.7;
 // What the sound controls call (`background`, in 85-voice.js), whenever the loudspeaker or the tower's slider may have
 // changed: so it is called again and again with the same values, and then does nothing. `play`: should anything be heard.
-// `level`: 1 for the mix as it is made here, and from 0 to 2 once the visitor has moved the slider. The controls first say
-// `play` at a press or a key and never before, which is when a browser will let sound start, and everything is made then.
+// `level`: what to multiply by, which is the owner's mix times the visitor's slider (1 with both at 100%; 0 to 4). The
+// controls first say `play` at a press or a key and never before, which is when a browser will let sound start, and
+// everything is made then.
 function playSound(play, level) {
   if (play && !sound.ctx) { sound.on = true; sound.level = level; startSound(); return; }
   if (play === sound.on && level === sound.level) return;
