@@ -395,6 +395,10 @@ fast as they did, and all of it now goes from the left, the west,
 where that place's wind is from (it went the other way).
 He watched it in his own browser, on a server here, and said that
 "the fog looks right now".
+Deployed the same day, picture and mist both: he reported it, and
+asked from outside afterwards, the public page was the build of
+commit `516204b` and the public picture the one in the repository,
+each byte for byte.
 
 Amagasa Street's and Nerathis's picture hooks take no `fov`. In the
 copies, one line was added to each to take it
