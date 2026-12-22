@@ -30,7 +30,7 @@ const PORTALS = [
   // the first is also the colour it spills on the floor. number, motto: for the plaque over it (50-furnish.js); the numbers follow no order.
   { key: 'palazzo', label: 'the Palazzo Lariano', href: PORTAL_HREF.palazzo || 'https://palazzo.gpjt.dev/', arrive: 'interstice-door', back: 'Palazzo door', bay: [0, 0, -1], number: 47, motto: 'lacus et sol', picture: 'palazzo.jpg', glow: [0xf2c46a, 0x6fb7e8], alive: { kind: 'lake', where: [[0.692, 0.707, 0.462, 0.495], [0.625, 0.385, 0, 0]] } },
   { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'interstice-gate', back: 'Amagasa door', bay: [0, 0, 1], number: 12, motto: 'pluvia perpetua', picture: 'amagasa.jpg', glow: [0xff3f9c, 0x35d6ff], alive: { kind: 'rain', where: [[0.613, 0.635, 0.657, 0.922]] } },
-  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || 'https://hainmoor.gpjt.dev/', arrive: 'interstice-gate', back: 'Hainmoor door', bay: [0, 1, -1], number: 3, motto: 'saxa vetera', picture: 'hainmoor.jpg', glow: [0x7e9358, 0xc5c9c0], alive: { kind: 'mist', where: [[0.44, 0.33, 0, 0], [0.93, 0.92, 0.88, 0]] } },
+  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || 'https://hainmoor.gpjt.dev/', arrive: 'interstice-gate', back: 'Hainmoor door', bay: [0, 1, -1], number: 3, motto: 'saxa vetera', picture: 'hainmoor.jpg', glow: [0x7e9358, 0xc5c9c0], alive: { kind: 'mist', where: [[0.44, 0, 0, 0], [0.93, 0.92, 0.88, 0]] } },
   { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'interstice-door', back: 'Nerathis door', bay: [0, 1, 1], number: 709, motto: 'sub aquis', picture: 'nerathis.jpg', glow: [0x19b9a5, 0x1c5fae], alive: { kind: 'sea', where: [[0.44, 0.5, 0, 0]] } },
   { key: 'tallowwick', label: 'Tallowwick', href: PORTAL_HREF.tallowwick || 'https://tallowwick.gpjt.dev/', arrive: 'interstice-door', back: 'Tallowwick door', bay: [0, 2, -1], number: 91, motto: 'forum et fumus', picture: 'tallowwick.jpg', glow: [0xd9682f, 0xe6c65a], alive: { kind: 'fair', where: [[0.491, 0.8155, 1.46, 0.066], [0.235, 0.335, 0.665, 0.73], [0.402, 0.673, 0.542, 0.689]] } },
 ];
@@ -53,9 +53,9 @@ const PORTAL_VIEW = [10, 7.5];                             // and how wide and h
 //   lake   Sunlight glittering on water, wind crossing it, the sun's haze breathing, and the light on the paving in front
 //          coming and going as if clouds were passing. where: the sun (across, up), then the water's foot and its far
 //          shore (up); and then where the water ends on the right (across) and the top of the paving (up).
-//   mist   Banks of mist drifting along the horizon and thinner wisps nearer, and the grass stirring as gusts cross it.
-//          where: the horizon and the feet of the nearest standing things (up), below which all is grass; and then the
-//          mist's colour, as red, green and blue, each from 0 to 1.
+//   mist   Mist blown from the left: banks of it along the skyline, thinner wisps nearer, and patches lying on the ground
+//          that cross quickly when near and slowly when far. where: the skyline, which is where the ground is last seen
+//          (up); and then the mist's colour, as red, green and blue, each from 0 to 1.
 //   sea    Under water: the whole view swaying a little, a web of light moving on the sea floor, shafts of light from
 //          above, weed leaning, and bubbles going up. where: the top of the sea floor (up), and where the light comes
 //          from at the top (across).
@@ -184,19 +184,20 @@ void main() {
   // And the light on the paving comes and goes, as clouds pass.
   seen *= 1.0 + uMove * (1.0 - smoothstep(paving - 0.03, paving, uv.y)) * 0.24 * (smoothstep(0.3, 0.7, cloud(ground(uv) * 0.22 + vec2(uTime * 0.09, uTime * 0.03))) - 0.5);
 #elif ALIVE == 3
-  float horizon = uWhere[0].x, feet = uWhere[0].y, grass = 1.0 - smoothstep(feet - 0.06, feet, uv.y);
-  // Gusts cross the grass, and it leans and springs back as each goes by: more, the nearer.
-  vec2 g = ground(uv);
-  float gust = smoothstep(0.35, 0.75, cloud(vec2(g.x * 0.1 + uTime * 0.3, g.y * 0.14 + uTime * 0.05)));
-  uv.x += uMove * grass * (0.3 + 0.7 * gust) * 0.035 / (2.487 * g.y) * sin(g.y * 7.0 + g.x * 2.0 + uTime * 3.1 + 2.0 * sin(uTime * 0.7 + g.x));
+  float horizon = uWhere[0].x;
   vec3 seen = texture2D(uMap, uv).rgb;
-  seen *= 1.0 + uMove * grass * 0.1 * (gust - 0.4);
-  // Mist: banks of it along the horizon, going slowly by, and thinner wisps over the nearer ground.
-  // It is placed by how far across the view it is (q.x), not across the picture (uv.x): beyond the picture's edge the picture
-  // is met again turned over, and mist placed by the picture would turn back there and drift the other way, along a line.
-  float bank = smoothstep(0.38, 0.72, cloud(vec2(q.x * 2.4 + uTime * 0.035, uv.y * 7.0 + uTime * 0.008))) * exp(-pow((uv.y - horizon - 0.02) / 0.1, 2.0));
-  float wisp = smoothstep(0.45, 0.8, cloud(vec2(q.x * 5.0 + uTime * 0.09, uv.y * 14.0))) * smoothstep(0.2, horizon, uv.y) * (1.0 - smoothstep(horizon, horizon + 0.25, uv.y));
-  seen = mix(seen, uWhere[1].rgb, uMove * min(0.8, 0.6 * bank + 0.2 * wisp));
+  // Mist, blown from the left, which in that place is the west and where its wind is from. It is placed by how far across
+  // the view it is (q.x), not across the picture (uv.x): beyond the picture's edge the picture is met again turned over,
+  // and mist placed by the picture would turn back there and drift the other way, along a line.
+  // Banks of it along the skyline, so that what stands there comes and goes, and thinner wisps a little nearer.
+  float bank = smoothstep(0.38, 0.72, cloud(vec2(q.x * 2.4 - uTime * 0.06, uv.y * 7.0 + uTime * 0.02))) * exp(-pow((uv.y - horizon - 0.02) / 0.1, 2.0));
+  float wisp = smoothstep(0.45, 0.8, cloud(vec2(q.x * 5.0 - uTime * 0.13, uv.y * 14.0 + uTime * 0.03))) * smoothstep(0.2, horizon, uv.y) * (1.0 - smoothstep(horizon, horizon + 0.25, uv.y));
+  // And mist lying on the ground, in patches some metres across that the wind carries at a walking pace: so the near ones
+  // cross the view quickly and the far ones slowly, which is what says how deep the place is. None at the visitor's feet.
+  float away = 0.911 / max(0.5 - uv.y, 0.004);
+  vec2 m = vec2(2.487 * (q.x - 0.5) * away - uTime * 1.5, away);
+  float lying = smoothstep(0.42, 0.74, cloud(vec2(m.x * 0.13 + 0.4 * sin(uTime * 0.11 + m.y * 0.3), m.y * 0.26 + uTime * 0.04))) * smoothstep(2.2, 7.0, away) * (1.0 - smoothstep(horizon - 0.03, horizon + 0.02, uv.y));
+  seen = mix(seen, uWhere[1].rgb, uMove * min(0.8, 0.6 * bank + 0.2 * wisp + 0.5 * lying));
 #elif ALIVE == 4
   float bed = uWhere[0].x;
   // Everything seen through moving water sways a little, and the weed on the sea floor leans one way and the other.

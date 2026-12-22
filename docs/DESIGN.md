@@ -373,11 +373,28 @@ the fog where it is after a hundred seconds of wind, so that the
 same picture comes each time but for the paper's grain. The old
 view was `"walk":[0,24],"yaw":0,"pitch":0`, with the log on the
 black screen hidden first. Its numbers in `src/60-portal.js` were
-found again with it: the horizon and the nearest stone's foot (0.44
-and 0.33 of the way up), the mist's colour, which is that
+found again with it: the skyline (0.44 of the way up), the mist's colour, which is that
 picture's fog (read from the page at a spot of sky), and the second
 of its two colours without a picture, which was a lilac grey for the
 old sky and is the new one's pale fog.
+
+What moves in it was made again too, the same day. With the new
+picture deployed the owner said: "The mist is moving really slowly,
+and the grass effect is more like a ripple in the bottom two thirds
+of the grass below the neared stone." Both had been made for the old
+picture. Its grass was drawn in tufts, which a sideways push made
+lean; the new ground is a soft wash with nothing upright in it, and
+the same push only makes it wobble like water. And pale mist shows
+against the old grey sky and stones but hardly against the new pale
+fog, so that little of its movement was seen. So the grass's leaning
+is taken out, and in its place mist lies on the ground in patches
+that the wind carries at a metre and a half a second, as that
+place's own wind does: near ones cross the view in a few seconds
+and far ones slowly. The banks on the skyline go nearly twice as
+fast as they did, and all of it now goes from the left, the west,
+where that place's wind is from (it went the other way).
+He watched it in his own browser, on a server here, and said that
+"the fog looks right now".
 
 Amagasa Street's and Nerathis's picture hooks take no `fov`. In the
 copies, one line was added to each to take it
@@ -434,7 +451,7 @@ comment above `ALIVE` there says what each number is.
 |---|---|---|
 | Palazzo Lariano | `lake` | sunlight glittering on the lake, more of it toward the sun; lighter patches where wind crosses the water; the haze round the sun brightening and fading; the light on the paving coming and going as if clouds were passing |
 | Amagasa Street | `rain` | rain falling, near, further and far; the reflections in the wet road shivering; drops landing on it; the hotel sign going bad for a few seconds now and then |
-| Hainmoor | `mist` | banks of mist drifting along the horizon, so that the stones' feet come and go, and thinner wisps nearer; gusts crossing the grass, which leans as each passes |
+| Hainmoor | `mist` | mist blown from the left, which there is the west: banks of it along the skyline, so that the far stones come and go, and thinner wisps nearer; patches of it lying on the ground, crossing quickly when near and slowly when far (until 22 December 2026 the mist went more slowly and the other way, there was none on the ground, and gusts crossed the grass, which leaned: below) |
 | Nerathis | `sea` | the whole view swaying slightly, as through water; a web of light moving on the sea floor; shafts of light from above; the weed leaning; bubbles rising |
 | Tallowwick | `fair` | the string of pennants over the street fluttering; smoke from the two chimneys by the clock |
 
