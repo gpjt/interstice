@@ -337,7 +337,8 @@ that it is this site's idea of the other place, as other sites'
 portals are theirs, and that it should give the feel of a quite
 different world, in colour, and not be in this site's ink.
 
-Each of the four is 896 by 672, taken on 17 December 2026 from that site's own
+Each of the four is 896 by 672, taken on 17 December 2026 (Hainmoor's
+again on 22 December 2026, below) from that site's own
 scene with its own picture tool, looking level from eye height with a
 field of view of 86 degrees top to bottom, which is what the numbers in
 `src/60-portal.js` (`PORTAL_DEPTH`, `PORTAL_VIEW`) assume. A picture
@@ -354,14 +355,35 @@ and for two of them something other than `"place":0`:
 | Picture | View |
 |---|---|
 | `palazzo.jpg`, `tallowwick.jpg` (and `amagasa.jpg` until it was painted) | `"place":0,"pitch":0`: where a visitor arrives |
-| `hainmoor.jpg` | `"walk":[0,24],"yaw":0,"pitch":0`, nearer the stones than the arrival point, and with the log on the black screen hidden first (`"eval":["document.getElementById(\"boot\").style.display=\"none\""]`) |
+| `hainmoor.jpg` | `"walk":[0.6,21],"yaw":2,"pitch":0,"part":0,"house":0,"t":100`, with `"cfg":{"clock":1205}` beside `"shots"`: on the path between two of the tall stones, the low ring ahead, the fog shut (below) |
 | `nerathis.jpg` | `"at":[0,6,30],"yaw":0`, with the log hidden as for Hainmoor. It was first taken without, and had that site's start-up log written across its top corner, still fading: the owner saw it in the portal. Retaken 18 December 2026 |
+
+**Hainmoor's was taken again on 22 December 2026**, because that
+place had been remade (21 December 2026) and the picture was still
+of the old one, with its trilithons. The owner was shown three views
+of the place as it is (where this site's portal puts a visitor; on
+the path between the tall stones; the ring with the fog parted) and
+chose the second. Of the third it was said to him, and he agreed,
+that it gives away the parting, which a visitor is meant to come
+upon, and that mist drifting over it would fight it. It was taken
+in that site's own repository, not a copy, at its commit `ed5df1a`,
+with nothing there changed: its tool takes a field of view, and
+`part`, `house` and `t` hold the fog shut, the far house away and
+the fog where it is after a hundred seconds of wind, so that the
+same picture comes each time but for the paper's grain. The old
+view was `"walk":[0,24],"yaw":0,"pitch":0`, with the log on the
+black screen hidden first. Its numbers in `src/60-portal.js` were
+found again with it: the horizon and the nearest stone's foot (0.44
+and 0.33 of the way up), the mist's colour, which is that
+picture's fog (read from the page at a spot of sky), and the second
+of its two colours without a picture, which was a lilac grey for the
+old sky and is the new one's pale fog.
 
 Amagasa Street's and Nerathis's picture hooks take no `fov`. In the
 copies, one line was added to each to take it
 (`if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); }`
 before the frame is drawn). Nothing remakes a picture when its site
-changes. Together the five are 434 kB (540 before the painted one, which is smaller).
+changes. Together the five are 421 kB (434 before Hainmoor's was retaken, and 540 before the painted one, which is smaller).
 
 Those two sites' pages fade their start-up log out, and the view in,
 over their first moments, and the picture tool they had drew its frame
