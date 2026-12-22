@@ -712,9 +712,10 @@ And one thing is done with, and kept here for what it leaves:
   is, I think, just right on Hainmoor (and, in fact, on the
   Interstice)." So nothing about the sound or about voice waits on
   him, the twenty-four metres a voice carries included, and none of
-  it is to be changed without his asking. Not known here: whether he
-  said so with the mix deployed (commit `f4ef8a6`) or of the site
-  before it. If voices ever seem too quiet to him alone, his own
+  it is to be changed without his asking. The mix (commit `f4ef8a6`)
+  was deployed at some time before that night's update, which his
+  pull showed starting from it; whether before or after he said
+  this is not known here. If voices ever seem too quiet to him alone, his own
   browser may still remember its slider at 65%, on top of the
   site's: "Reset the mix" in the sound menu puts that right.
 
