@@ -26,15 +26,16 @@ whole piece of work that added to it, tell the owner what is new in it
 and ask them to share it with the template's owner.
 
 `TEMPLATE-VOICE-NOTES.md` is the same kind of thing, kept apart, for
-what is found about voice chat and the sound controls. What is in it
-now is the second set, from taking the owner's mix into this site
-and into Hainmoor (22 December 2026; it holds both sites' findings,
-so that there is one file to hand over). The first set, from adding
-voice here by the template's steps, was given to the template's
-keeper the same day, answered, and taken out; it can be read with
-`git show ff9fb00:TEMPLATE-VOICE-NOTES.md`. Once the owner says a
-set has been handed over, take the file out, and start it afresh
-with new entries only when there is something more.
+what is found about voice chat and the sound controls. **There is no
+such file at present.** Two sets have been given to the template's
+keeper, both on 22 December 2026, and each was taken out afterwards
+so that the next starts clean. The first, from adding voice here by
+the template's steps, can be read with
+`git show ff9fb00:TEMPLATE-VOICE-NOTES.md`; the second, from taking
+the owner's mix into this site and into Hainmoor, with
+`git show aecb748:TEMPLATE-VOICE-NOTES.md`. When there is something
+more, start the file afresh with the new entries only, and tell the
+owner.
 
 ## What you may change freely, and what you may not
 

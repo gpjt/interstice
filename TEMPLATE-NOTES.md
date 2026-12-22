@@ -393,6 +393,11 @@ room ran into them.
 
 ## 7. Since the reply of 18 December 2026
 
+(Both items below were given to the template's keeper on 22 December
+2026, with the second set of notes on voice: section 5 of
+`git show aecb748:TEMPLATE-VOICE-NOTES.md`. Anything newer goes
+after them.)
+
 ### A test that listens must not set its timers in the turn that makes the sound
 
 For the `AGENTS.md` section on sound. This site's test of the chant
