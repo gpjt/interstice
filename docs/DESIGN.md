@@ -701,9 +701,11 @@ work elsewhere:
 - **The Cartographer's figure** is to move out of the site, once the
   shared code lets each visitor, and so each bot, bring an avatar of
   its own (`AGENTS.md`, "A site should not know about bots at all").
-- **`TEMPLATE-NOTES.md`, section 7**, has two items not yet given to
-  the template's keeper. The owner is holding them until that
-  keeper's work on voice is done.
+- **`TEMPLATE-NOTES.md`, section 7**, has two items that the owner
+  held back until the template's keeper had done with voice. They
+  are repeated in `TEMPLATE-VOICE-NOTES.md`, section 5, so as to go
+  with the second set of voice notes (22 December 2026). When he
+  says that set has been handed over, this entry can go.
 - **Voice chat** (added 22 December 2026) is to be tried by the
   owner with a second person, on the deployed site. He has done so
   once, and gave from it how voices sound here (a long, bright echo)

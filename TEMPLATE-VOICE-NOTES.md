@@ -28,6 +28,8 @@ can be read with `git show ff9fb00:TEMPLATE-VOICE-NOTES.md`.
 
 **In one line: it worked on both, and nothing here is a fault.**
 Sections 1 and 2 are refinements to words; section 3 is small.
+Section 5 is not about voice: two older notes from this site that
+its owner was holding until the work on voice was done.
 
 ## 0. What happened
 
@@ -157,6 +159,17 @@ the visitor left moved): make the sound at that level."
   200. Read in `wwwad-sound.js` (`heardAt`); the comment there says
   so, the menu does not. It will be rare. A notice when the figure
   was held back would be enough.
+- **A number in `tune` that does not fit is dropped without a
+  word**, where one in `mix` now stops the page. Read in
+  `wwwad-voice.js` at `2d7a06a` (`if (o.tune && fits(def, ...))`):
+  a `reverbSeconds` out of range, or `"farDelay": "true"`, leaves
+  the shared code's own number in place and nothing says so. With
+  the JSON pasted whole it is unlikely today. It becomes likely the
+  day a range is narrowed, when settings copied under the old range
+  stop fitting on a site that moves its pin. The reason given for
+  refusing a bad `mix` ("dropped without a word would be the same
+  trap again") holds here too: a warning in the console, at least,
+  naming the key.
 - **The voice test says how loud voices are for a new visitor, and
   nothing of the site's own sound.** With `ownSound` it measures
   everything against the first reading, so a `backgroundPercent`
@@ -194,3 +207,56 @@ the visitor left moved): make the sound at that level."
   the likely cause.
 - **Step 3 of the entry** named the Interstice's case exactly,
   including what to tell the owner.
+
+## 5. Two older notes, not about voice
+
+These are section 7 of this site's `TEMPLATE-NOTES.md`, written on
+19 and 20 December 2026, after the keeper's reply to the rest of
+that file. The owner held them back so as not to cross the work on
+voice. Checked against the template at `38cd362` and `wwwad-core` at
+`2d7a06a`: neither has been met since.
+
+### 5.1 A test that listens must not set its timers in the turn that makes the sound
+
+For the template's `AGENTS.md`, "Sound". This site's test of its
+chant sings twelve phrases at once on voices made for the test and
+reads the pitch of each note at its moment. It began to fail about
+one run in three, always the same way: the first note of four
+phrases was heard as their second. Measured: those listenings came
+0.5 to 1.7 seconds after their moment, and the rest within a few
+milliseconds.
+
+Making the voices and giving them their notes takes the tests'
+browser the best part of a second, and the moments to listen at were
+reckoned in that same turn, from `currentTime`, and set with
+`setTimeout`. What fits the measurements, and is not proved, is that
+`currentTime` as the page reads it does not move during one turn of
+script, so every timer was late by however long the turn took.
+
+What cured it (six runs of six afterwards, and each of the runs made
+on 22 December 2026): make everything first; start the sound a second or two ahead, in a
+turn of its own; arrange the listening in the turn after that; have
+each listener wait by the sound's clock, checking again when its
+timer fires, not trusting one `setTimeout`; and mark a reading that
+still came too late as late, not as a wrong note. The fault was in
+this site's test, not in the shared code.
+
+*Suggestion:* those five points, as a short paragraph where the
+template's notes on sound speak of testing it.
+
+### 5.2 The picture tool cannot be a visitor who has asked for less motion
+
+For `shot.cjs` in `wwwad-core`. This site leaves things out, or
+holds them still, for a visitor whose device asks for less motion
+(`prefers-reduced-motion`): a falling sheet, a turning sphere, what
+moves in its portals. Nothing in a spec asks the tests' browser to
+be such a visitor, so none of that could be pictured or tested. This
+site added a switch of its own (`"cfg":{"reduced":true}`, read where
+the page reads the media query), which tests the page's own flag and
+not the query.
+
+Playwright can set it for real: `reducedMotion: 'reduce'` among the
+options to `newContext`. *Suggestion:* a word in the spec that
+passes it through (`"reduced": true`, say), so that any site can
+test this with no switch in its page. Not tried here, since the tool
+is not this site's to change.
