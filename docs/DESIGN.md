@@ -700,14 +700,18 @@ work elsewhere:
   the template's keeper. The owner is holding them until that
   keeper's work on voice is done.
 - **Voice chat** (added 22 December 2026) is to be tried by the
-  owner with a second person, on the deployed site. Three things
-  are his and are not yet chosen for this place: how far a voice
-  carries (`"radius"` in `place.json`: twenty-four metres, his
-  first choice for this place, made from the plan and not yet from
-  hearing it), how voices sound here (`tune` in
-  `src/85-voice.js`, by ear, from the sound menu's "Advanced"), and
-  how loud the tower is beside them (`SOUND_OUT` in
-  `src/70-sound.js`). And one thing he should hear of before it is
+  owner with a second person, on the deployed site. He has done so
+  once, and gave from it how voices sound here (`tune` in
+  `src/85-voice.js`: a long, bright echo) and how the two sit
+  together: the tower's slider at 100% and the voices' at 65%. A
+  site cannot turn voices down, so the tower was raised by as much
+  instead (`SOUND_OUT` in `src/70-sound.js`, from 0.7 to 0.7 / 0.65),
+  which makes the tower 3.7 dB louder than it was for someone who
+  has not touched their device's volume. **He has not heard that
+  yet**: the tower alone, as a visitor with nobody to talk to has
+  it, is what to listen to next. Still his to settle: how far a
+  voice carries (`"radius"` in `place.json`: twenty-four metres,
+  chosen from the plan). And one thing he should hear of before it is
   met: the top storey and the lowest hear each other as if two
   storeys apart, though they see each other one storey apart
   ("Decisions", below).

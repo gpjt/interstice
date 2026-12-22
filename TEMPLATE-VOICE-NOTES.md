@@ -31,6 +31,92 @@ voice and the sound controls only.
 Each item says what happened, what it rests on, and one thing that
 would have prevented it.
 
+**Read section 0 first.** It is the one thing here that the owner
+calls a bug to be fixed, and it was found after the rest was written.
+
+## 0. To fix first: a site cannot set how loud voices are
+
+**The owner's verdict (22 December 2026): a must-fix bug.** It is in
+`wwwad-core`, in the page-side files, and it was met at the first use
+of voice here by two people.
+
+**What happened.** The owner tuned the place by ear in the sound menu
+with someone talking to him, pressed "Copy settings as JSON", and gave
+the agent what it copied, as `docs/VOICE.md` and the template's
+`AGENTS.md` say to:
+
+```
+{"backgroundPercent":100,"voicesPercent":65,"farEar":0.3,"farDelay":true,"farDelayMs":1,"reverb":0.15,"reverbSeconds":3,"reverbBright":12000,"reverbDelayMs":25,"reverbFar":0.2}
+```
+
+Eight of those ten numbers have somewhere to go: `tune`. The two
+that say how the place's sound and people's voices sit together have
+not. `backgroundPercent` can be had by multiplying the site's own
+loudness, which is the site's code. `voicesPercent` cannot be had at
+all: nothing a site can write makes voices play at 65% for a visitor
+who has not moved the slider.
+
+**Why it matters here.** This place is quiet on purpose: its loudest
+moments are under a tenth of full, and most of the time it makes no
+sound. A voice at full is far too loud beside it, so the owner turned
+voices down. `docs/VOICE.md`, "How loud to make it", gives a site one
+thing to set, the loudness of its own sound, which suits a loud place
+(the sound comes down, as on the first site, where the owner's figure
+was `backgroundPercent: 75`). For a quiet place it means turning the
+place up to meet the voices. That is what was done here, since there
+was nothing else: the tower's sound is multiplied by 1 / 0.65, after
+measuring that there was room. So a place meant to be nearly silent
+is 3.7 dB louder for every visitor, those with nobody to talk to
+included, in order that the few who are talking hear the balance the
+owner chose. In a place with less room above its own sound the same
+step would have distorted it, and there would have been no way at
+all.
+
+**The trap beside it.** There is something that looks like the way
+and is not. Read in the source at `9ea1d72`, not tried:
+
+- `wwwad-voice.js` has `volume` in `TUNE` ("every voice, times
+  this"), and `wwwadVoice` takes it from a site's `tune` like the
+  rest (`if (o.tune && fits(def, o.tune[def.key])) def.value = ...`).
+- `wwwad-sound.js` then writes over it every time it applies the
+  settings: `voice.setTune('volume', voices / 100)`, where `voices`
+  is the slider's figure, 100 unless the visitor moved it.
+
+So `tune: { volume: 0.65 }` is accepted without a word and has no
+effect once the controls are there, which is on every site that
+follows the guide. An agent handed the JSON above would reasonably
+write `volume: 0.65` into `tune` beside the others, see every test
+pass, and tell its owner it was done.
+
+**What is wanted.** That an owner's by-ear mix can be written into
+the site as it was copied, both halves of it:
+
+- The site gives the voices' level in its own mix, and the slider's
+  percentage multiplies it, as `background`'s `level` multiplies the
+  site's own loudness. Either the controls multiply the site's
+  `tune.volume` where they now replace it, or `wwwadSound` takes a
+  figure of its own (`voicesLevel: 0.65`, say).
+- "Voices 100%" in the menu then means the site's mix, as "100%" does
+  for the site's own sound, and "Reset the mix" goes back to it.
+- What a visitor's browser remembers stays a percentage of the
+  site's mix, so that a visitor who never touched the slider follows
+  the site when the site changes it, as the controls already promise.
+- `docs/VOICE.md`, "How loud to make it" and "How the place sounds",
+  and the template's `AGENTS.md` ("you write its `tune` into the
+  file") say where each of the two percentages in the copied JSON
+  goes. At present they say where the `tune` numbers go and nothing
+  of the other two.
+- A test in core that a site's figure is what a new visitor hears
+  voices at, and in `voice.cjs` if a site gives one.
+
+**Until it is fixed**, one line in "How loud to make it" would stop
+the trap: "a site's `volume` in `tune` is not used; the only thing a
+site can set is its own sound's loudness."
+
+**What this site will do when it is fixed:** put `SOUND_OUT` in
+`src/70-sound.js` back to 0.7 and give voices 0.65, which is what
+the owner asked for.
+
 ## 1. How the first round's suggestions were taken up
 
 All of them that were accepted are in, and none is wrong. Read in the
@@ -248,8 +334,8 @@ way round.
 
 ### 4.2 Nothing else
 
-No change to the protocol, the server or the page-side files was
-wanted here. The whole of the work on this site's side was: three
+Section 0 apart, no change to the protocol, the server or the
+page-side files was wanted here. The whole of the work on this site's side was: three
 names in the build, two elements and four rules in the page, one
 join file, a few lines in the walking file, one line in `place.json`,
 one entry in `test/site.cjs`, and the site's own sound given a

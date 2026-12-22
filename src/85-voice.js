@@ -31,11 +31,12 @@ function bindSound() {
     where: (id) => { const v = net.visitors.get(id); return v ? [v.x, v.y, v.z] : null; },
     // The way the right-hand side of the view points: what is on the right of the screen is heard in the right ear.
     right: () => { camera.updateMatrixWorld(); voiceRight.setFromMatrixColumn(camera.matrixWorld, 0); return [voiceRight.x, voiceRight.y, voiceRight.z]; },
-    // How this place sounds: its reverb, and how much the far ear hears of someone to one side. Without `tune` the shared
-    // code's own numbers are used, which suit a small open space, and this is a tall stone well. The numbers are the
-    // owner's, found by ear: he moves the sliders under "Advanced" in the sound menu while someone talks to him, presses
-    // "Copy settings as JSON", and what it copied is written here. Nobody has done that yet.
-    //   tune: { reverb: 0.15, reverbSeconds: 1.1, reverbBright: 2200, reverbDelayMs: 15, reverbFar: 0.25 },
+    // How this place sounds: its reverb, and how much the far ear hears of someone to one side. The numbers are the
+    // owner's, found by ear on the deployed site with someone talking to him (22 December 2026): a long, bright echo, as
+    // a tall well of stone gives. He moves the sliders under "Advanced" in the sound menu, presses "Copy settings as
+    // JSON", and what it copied is written here. Do not change them without him. With them he had the tower's slider at
+    // 100% and the voices' at 65%: see SOUND_OUT in 70-sound.js for what was done about that.
+    tune: { farEar: 0.3, farDelay: true, farDelayMs: 1, reverb: 0.15, reverbSeconds: 3, reverbBright: 12000, reverbDelayMs: 25, reverbFar: 0.2 },
     changed: (what) => { if (soundControls) soundControls.voiceChanged(what); },
     notice: (text) => { if (soundControls) soundControls.note(text); },
   });

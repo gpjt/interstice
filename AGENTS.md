@@ -392,11 +392,23 @@ touch one.
   under "Advanced" in the sound menu while someone talks to them,
   press "Copy settings as JSON", and give you what it copied; you
   write its `tune` into the file. Do not choose reverb numbers
-  yourself and call them good. Until they have, the shared code's own
-  numbers are used.
+  yourself and call them good. The ones there are his, from the
+  deployed site with someone talking to him (22 December 2026).
 - How loud the tower's own sound is beside voices: `SOUND_OUT` in
   `src/70-sound.js`, which is the owner's by ear as well, as `MIX`
-  there is.
+  there is. It is the only thing here that sets how the two sit
+  together: a site cannot say how loud voices are, since the shared
+  controls play them at their own slider's figure (`volume` in `tune`
+  is taken and then written over). So when the owner gives a mix as
+  two percentages, the tower's level is multiplied by the tower's
+  over the voices'. He found 100% and 65% right, and `SOUND_OUT` went
+  from 0.7 to 0.7 / 0.65. That is a way round a fault in the shared
+  code, which he has reported (`TEMPLATE-VOICE-NOTES.md`, section 0):
+  when a newer wwwad-core lets a site give the voices' level, put
+  `SOUND_OUT` back to 0.7 and give voices 0.65. Tell him what a
+  change here does to how loud the
+  tower is alone, and measure that there is room for it before
+  raising it (the comment there says how much there was).
 - Where the notice and the menu sit: rules for `#soundBox` in
   `src/page.html`.
 - Whether the site has voice at all (above).
