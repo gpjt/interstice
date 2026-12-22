@@ -69,10 +69,23 @@ body[data-mode="walk"] .hud { display: flex; }
 @media (max-width: 460px) { #mark { top: 58px; font-size: 1.2rem; } }      /* on a narrow screen the title drops below the buttons */
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); font-weight: 600; font-size: 14px; }
 #fsBtn[aria-pressed="true"] { border-color: var(--accent); }
-#soundBtn[aria-pressed="false"] { color: var(--dim); }
+/* The buttons at the top are round pictures: a loudspeaker with an arrow beside it and a microphone (the sound controls, made
+   in #sound by wwwad-core's wwwad-sound.js, with their notice and menu in #soundBox), then Places and Full screen, which are
+   this page's own and are given their pictures by wwwad-core's wwwad-icons.js (src/90-walk.js). Only while walking.
+   The shared code would draw a loudspeaker or a microphone that is on, and the names beside the sliders, in the accent colour.
+   Nothing of this place is coloured (AGENTS.md), so here they are the paper's: one that is on has a rim as bright as its
+   picture, and one that is off has a line through its picture and a faint rim.
+   On a narrow screen the plaque has dropped below the row of buttons, which is where the notice and the menu would open:
+   there they open below the plaque, and below the portal's sign beside it. */
+body:not([data-mode="walk"]) #soundBox { display: none; }
+#tools, #soundBox { --wwwad-accent: var(--paper); }
+@media (max-width: 460px) { #soundBox { top: 106px; } }
 @media (max-width: 460px) { .chip { padding: 8px 11px; font-size: 13px; } }
 /* The Places menu, the hint, the fade and the joystick are laid out by wwwad-walk.js. The hint moves up to clear the chat box. */
 body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
+/* On a narrow screen the hint, in the middle, and the chat's newest lines, at the left, want the same strip above the chat's
+   buttons: there the hint sits higher, clear of two lines. */
+@media (max-width: 700px) { body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 126px; } }
 /* Names over heads and the chat box come from wwwad-core with their own layout. Here: the colours of what is said, and only while walking. */
 #labels { display: none; --wwwad-bubble: rgba(236, 224, 194, 0.95); --wwwad-bubble-text: var(--ink); }
 /* A visitor's colour is shown here and nowhere else: their figure is ink on paper (src/80-visitors.js). So the line round a name is
@@ -93,10 +106,11 @@ body:not([data-mode="walk"]) #door { display: none; }
 <!-- The curl in each corner of the plaque: a line in from each side, meeting in a spiral. Drawn once, for the top left, and turned over for the others. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="curl"><path d="M18 1.6 H9 C4.5 1.6 1.6 4.5 1.6 9 V18"/><path d="M5 12.5 C5 8 8 5 12.5 5 C15.6 5 17 7 17 9 C17 11.2 15.4 12.6 13.4 12.6 C11.6 12.6 10.4 11.4 10.4 9.9 C10.4 8.7 11.3 7.9 12.4 7.9 C13.3 7.9 13.9 8.5 13.9 9.3"/></g></defs></svg>
 <div id="tools" class="hud ui">
+  <span id="sound"></span>
   <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>
-  <button id="soundBtn" class="chip" type="button" aria-pressed="true">Sound on</button>
   <button id="fsBtn" class="chip" type="button">Full screen</button>
 </div>
+<div id="soundBox" class="ui"></div>
 <nav id="places" class="ui" aria-label="Jump to a place" hidden></nav>
 <div id="hint" class="hud ui"></div>
 <div id="door" class="ui" aria-live="polite"></div>

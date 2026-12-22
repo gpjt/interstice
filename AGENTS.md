@@ -25,6 +25,11 @@ only of the owner's own machines. After a deployment, or any other
 whole piece of work that added to it, tell the owner what is new in it
 and ask them to share it with the template's owner.
 
+`TEMPLATE-VOICE-NOTES.md` is the same kind of thing, kept apart: what
+adding voice chat to this site by the template's steps found (22
+December 2026), about the template and the two shared libraries.
+What is found about voice and the sound controls goes there.
+
 ## What you may change freely, and what you may not
 
 - **Yours to change:** everything in `src/`, `static/`, `place.json`,
@@ -147,7 +152,7 @@ and ask them to share it with the template's owner.
 npm install
 npx playwright install chromium     # once, for the tests' browser
 npm run serve                       # the site at http://localhost:8780/ (needs `uv`)
-npm test                            # everything; several minutes
+npm test                            # everything; about nine minutes
 ```
 
 One part at a time:
@@ -161,6 +166,7 @@ npm run test:sound       # every sound is made without falling over, the chant s
 npm run test:papers      # what the Cartographer's papers say on a given day and the day after, that the loose sheet falls clear, and that the directory's plan has every portal on it, where the portal is
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
+npm run test:voice       # two browsers and the real server: the loudspeaker works the tower's own sound, and a voice gets from one to the other, from the correct side
 ```
 
 Run browser tests one at a time. Several at once, drawing without a
@@ -317,6 +323,148 @@ is
   without them. A new file in a folder that is already there needs
   nothing but the pull.
 
+## Voice
+
+People who have joined in can talk: each hears the others nearby,
+quieter with distance and from the side they are on. It is
+`wwwad-core`'s shared code, and
+`node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The page's
+side" before changing anything here. What this site holds of it:
+
+- `place.json`: `"voice": {"radius": 12}` turns it on, and says how
+  many metres a voice carries. Take the entry out and there is no
+  voice: the microphone is then not shown, and the loudspeaker stays,
+  for the tower's own sound. The guide lists the other settings and
+  what voice costs the server in traffic.
+- `src/85-voice.js`: tells the shared code about this place. Where
+  the visitor is, where the others are, which way is the visitor's
+  right, the tower's own sound (`playSound` in `src/70-sound.js`), and,
+  when the owner has found them, the numbers for how voices sound
+  here.
+- `src/page.html`: two empty elements, `#sound` in the row of buttons
+  and `#soundBox` under it, which the shared code fills; and the
+  rules that keep the controls in ink (below).
+- `build.mjs`: lists `wwwad-icons.js`, `wwwad-voice.js` and
+  `wwwad-sound.js`, in that order.
+- `test/site.cjs`: `voice`, where the test's two visitors stand, and
+  how the test asks what the tower's own sound is doing.
+
+**Rules for voice.** These are about people's microphones, so they are
+not the owner's to waive lightly: raise it with them if a change would
+touch one.
+
+- **Only the visitor turns their microphone on, by pressing its
+  button, in this visit.** Never from a setting remembered from last
+  time, never from anything in a link, never from your own code. The
+  shared code keeps to this; do not write anything that presses the
+  button for them or calls `soundControls.microphone(true)` or
+  `voice.speak(true)` unasked.
+- **Nothing a microphone picks up is kept, logged or sent anywhere
+  but to the people nearby.** Do not add code that records, measures
+  or forwards it. (`soundListen` in `src/70-sound.js` measures the
+  tower's own sound, which is another thing: voices are played by the
+  shared code, apart from it, and nothing here can reach them.)
+- **Do not change how the buttons and the menu behave**, and do not
+  patch the shared files. If something about them seems wrong, tell
+  the owner, and note it in `TEMPLATE-VOICE-NOTES.md`.
+- **Do not turn the tower's sound down when someone speaks** (the
+  owner, 22 December 2026). A place keeps its own loudness, and where
+  it is loud people come close together to talk, as they would there.
+
+**What is yours to change:**
+
+- The radius, in `place.json`. A visitor hears a voice at full within
+  a metre and a half, fading evenly to nothing at the radius. The
+  distance is a straight line and knows nothing of walls or floors,
+  and here that matters: the storeys are seven metres apart, so at
+  twelve metres someone on the gallery straight overhead is heard,
+  faintly, and someone on the far side of the well on the same storey
+  is not. It knows nothing of the
+  tower coming round, either (below). Tell the owner what a new
+  radius would join and what it would part before changing it.
+- How voices sound here: `tune` in `src/85-voice.js`. **You cannot
+  hear it, so these numbers are the owner's.** They move the sliders
+  under "Advanced" in the sound menu while someone talks to them,
+  press "Copy settings as JSON", and give you what it copied; you
+  write its `tune` into the file. Do not choose reverb numbers
+  yourself and call them good. Until they have, the shared code's own
+  numbers are used.
+- How loud the tower's own sound is beside voices: `SOUND_OUT` in
+  `src/70-sound.js`, which is the owner's by ear as well, as `MIX`
+  there is.
+- Where the notice and the menu sit: rules for `#soundBox` in
+  `src/page.html`.
+- Whether the site has voice at all (above).
+
+**The controls are in ink, like the rest of the page's buttons.** The
+shared code would draw a loudspeaker or a microphone that is on, and
+the names beside the sliders, in the page's accent colour. Here they
+are given the paper's colour instead (`--wwwad-accent` on `#tools`
+and `#soundBox`, in `src/page.html`), because nothing of this place
+is coloured: a button that is on has a rim as bright as its picture,
+and one that is off has a line through its picture and a faint rim.
+The rule about colour, above, covers these too. On a narrow screen
+the notice and the menu open below the plaque, which has dropped to
+where they would otherwise be (`#soundBox`, in the same file).
+
+**The buttons at the top are pictures.** The sound controls draw
+theirs. Places and Full screen are this page's own buttons, written
+in `src/page.html` as buttons of words, and `src/90-walk.js` gives
+each its picture with `wwwadIcon` (from `wwwad-core`'s
+`wwwad-icons.js`; its top lists the pictures there are). The words
+become the button's name for a screen reader. A button of your own in
+that row wants a picture too, or it will look odd beside the rest: if
+none of the pictures fits, tell the owner, and keep words for now.
+Code that changes what such a button says must set its `aria-label`,
+not its text, or the picture is wiped. For someone who has joined in
+the row is five buttons, about 235 px wide: on a narrow phone the
+plaque at the top left moves down out of its way (the rule for
+`#mark` in `src/page.html`); `shots/voice_phone.jpg` shows the row at
+its widest.
+
+**The tower's own sound is worked by the same loudspeaker.** There is
+no Sound button of this site's own any more. The shared controls call
+`playSound(play, level)` in `src/70-sound.js`, over and over with the
+same values, and first with `play` true at a press or a key. Three
+things follow, which are the shared controls' and not to be worked
+round here: someone who has never been to the site finds the sound
+off; their choice is remembered by their browser (in
+`localStorage['wwwad.sound']`, which is the shared code's to write);
+and for someone who left it on, it starts at their first press or key
+on a later visit.
+
+**Testing it, and what the test cannot tell you.** `npm run
+test:voice` starts the real server and two browsers, one with a sound
+file for a microphone. It shows that the loudspeaker and the slider
+work the tower's own sound, that a voice gets from one page to the
+other, is played, and comes from the correct side, and it takes two
+pictures of the controls (`shots/voice_desktop_menu.jpg`,
+`shots/voice_phone.jpg`): look at them. When the place changes, the
+spots in `voice` in `test/site.cjs` must still be on open floor,
+within the radius of each other, with nothing said there about which
+way is right that is no longer true. If "which side" fails after you
+changed the camera, `right` in `src/85-voice.js` is the place to
+look.
+
+**It cannot tell you how anything sounds, or that a real microphone
+works.** Say so to the owner, and ask them to try it:
+
+- on a server with sign-in set up, since only someone who has joined
+  in can speak or hear. On `npm run serve` with no sign-in settings
+  everyone is a watcher: there is a loudspeaker, for the tower's own
+  sound, and no microphone, and that is not a fault.
+- at an `https` address (or `localhost`). A browser gives a microphone
+  to no other kind of page.
+- with a second person, or a second device in another room. Two
+  devices in one room hear each other through the air as well, which
+  muddles what is being judged.
+- on a phone as well as a desktop.
+
+Ask what they heard by name: the other voice at all; quieter as they
+walked away, and gone by the radius; from the left when the other
+person was on their left; and how the voice sat against the chant,
+the robe and what comes through a portal.
+
 ## How the code is laid out
 
 `build.mjs` joins the shared code and `src/*.js`, in name order, into
@@ -355,8 +503,12 @@ uses what an earlier one defines.
   and must say so. `__dbg.soundListen` measures how loud a part of it
   is and what pitch is strongest in it, which is how its levels were
   set; the owner's ears are the only test of whether it is any good.
+  It has no button: the shared loudspeaker turns it on and off
+  (`playSound`; "Voice", above).
 - `src/80-visitors.js` how other people, the visitor's own copies and
   the Cartographer are drawn, and the join to the shared visitors code.
+- `src/85-voice.js` the join to the shared voice chat and sound
+  controls: "Voice", above.
 - `src/90-walk.js` the places, the join to the walking library,
   `keepWithinTower` (which is what makes the climb come round), the
   frame loop, and the hooks the tests use.
@@ -441,6 +593,29 @@ their own). Read the whole of the one they choose before starting.
 
 ## Things that are easy to get wrong
 
+- **`sound` is the tower's own sound, and the shared sound controls
+  are `soundControls`.** The template and wwwad-core's guide call the
+  controls `sound`; that name was taken here before they came
+  (`src/70-sound.js`). For the tests it is the other way about,
+  because the shared voice test looks for the controls at
+  `__dbg.sound`: that is the controls, `__dbg.voice` is voice chat,
+  and the tower's own sound is `__dbg.ownSound`. A line copied from
+  the guide needs the name changed.
+- **Under test the tower makes no sound unless the test asks**
+  (`"sound"` in a spec's `cfg`), and then only once the loudspeaker
+  has been pressed, as for a visitor. A test that measures the sound
+  calls a hook that presses it (`soundAsked` in `src/70-sound.js`,
+  which `__dbg.soundCheck`, `musicHeard` and `chantHeard` begin
+  with); a new one must do the same, or it measures silence.
+- **Earshot does not know that the tower comes round.** Everyone is
+  drawn again in the towers above, below and beside, and the server
+  measures how far apart two people are in the one tower. So someone
+  on the top storey and someone on the lowest see each other one
+  storey apart, through the join, and are fourteen metres apart to
+  the server: at a radius of twelve they do not hear each other.
+  Nothing in this page can mend that, since the server decides whose
+  voice is sent to whom. The owner was told when voice was added (22
+  December 2026).
 - Drawing a thing does not make it solid, and does not make it a floor.
   `b.box` is neither unless told `{ solid: true }`; `archedWall` and
   `rail` are solid unless told `{ solid: false }`; only `b.floor` and

@@ -515,6 +515,59 @@ is missing in between.
 Which way is the owner's decision, and depends on what is in front of
 the site: ask before choosing.
 
+## Voice
+
+`place.json` turns voice chat on (`"voice": {"radius": 12}`);
+wwwad-core's `docs/VOICE.md` (`node_modules/wwwad-core/docs/VOICE.md`)
+is the owner's guide, with what it costs in traffic and what each
+setting does. To turn it off, take that entry out of `place.json` in
+the repository and update: the microphone goes, the loudspeaker stays
+for the tower's own sound, and the server hands out no voice
+connections.
+
+It comes with the update above, in full: the shared code is newer
+(`npm ci`), and so is the server's (`uv sync` and the restart). The
+shorter update, with no restart, is not enough for it.
+
+A page that listens or speaks opens a second WebSocket, at `/voice`,
+beside the ordinary one at `/ws`. `location /` in `deploy/nginx.conf`
+covers both, and how a WebSocket is passed on is set once for every
+site on the machine, so nginx needs nothing more. (Sites built on
+wwwad-core have run voice behind nginx set up this way since December
+2026. This site has not yet been deployed with voice: when it has,
+say here what was seen.)
+
+After the restart the service's log should say that voice is on:
+
+```
+sudo journalctl -u interstice -n 30 --no-pager | grep -i voice
+```
+
+It should read `voice is on: heard within 12 m, at most 4 voices to a
+listener`. Then, in two browsers signed in as two people, standing
+near each other, both joined in:
+
+1. Each has a loudspeaker and a microphone at the top right, the
+   microphone with a line through it.
+2. In both, press the loudspeaker. In one, press the microphone and
+   say yes when the browser asks. Speak: the other should hear it.
+   Use headphones on at least one if they are in the same room.
+3. Walk one of them away: the voice should fade, and be gone by
+   twelve metres.
+
+Someone who has not joined in has the loudspeaker, for the tower's
+own sound, and no microphone: that is as it should be, since only
+people who have joined in can speak or hear.
+
+**If the sound and a microphone are on and nothing is heard**, open
+the browser's developer tools on the listening page, on its Network
+tab, filtered to WebSockets (`WS`), and press the loudspeaker off and
+on. There should be a second connection, to `/voice?ticket=...`, that
+stays open. If it fails or closes at once, the trouble is between the
+browser and the site's server, and `/voice` not being passed on as a
+WebSocket is the first thing to suspect. If it stays open, the
+trouble is in the page.
+
 ## Bots
 
 A bot is a separate program that joins in as a visitor: a character

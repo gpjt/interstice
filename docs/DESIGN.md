@@ -207,8 +207,9 @@ octaves at once, fading out above and below: so climbing carries the
 chant up and it is never any higher, as the stairs are.
 
 All of it is made by the page from noise and a few tones: nothing is
-downloaded. It starts at the visitor's first key or touch, and the
-Sound button turns it off. Switches after the address are for trying
+downloaded. The loudspeaker at the top of the page turns it on and
+off, and it is off until a visitor first presses that ("Decisions",
+below, says why that changed). Switches after the address are for trying
 the chant: `#chant=start` sings the song from its beginning, a phrase
 every ten seconds or so, whatever the clock says; `#chant=plain`
 leaves out the part under the tune; and `#chant=loud`,
@@ -565,6 +566,20 @@ only way to judge the motion.
   `test:portal`. The thirty-nine walking routes were recorded once, and
   each result was compared with a figure worked out beforehand from the
   plan (the figure is in each route's name).
+- **Voice, and the sound under the shared loudspeaker** (22 December
+  2026, the same browser): `npm run test:voice` passed, in two
+  browsers against the real server. It shows that the loudspeaker
+  and its slider work the tower's own sound (off for a new visitor,
+  on at a press, half at 50%, off again), and that a voice from a
+  sound file gets from one page to the other, is played, and comes
+  from the side its speaker is on. `npm run test:sound` passed with
+  the sound turned on through the loudspeaker. Looked at in
+  pictures: the row of buttons for someone who has joined in, on a
+  desktop and a phone; the menu open on each; what a new visitor
+  finds. **Not checked, because no test can:** how a voice sounds
+  here, whether a real microphone works, how voices sit against the
+  chant, and any of it on a real phone or on the deployed site.
+  Nobody has yet spoken in the place.
 - **Looked at in pictures**: the arrival view at a desktop size and at
   a phone's; each kind of bay close to; a portal from in front, from
   one side and from across the well, with its picture and without; the
@@ -684,6 +699,18 @@ work elsewhere:
 - **`TEMPLATE-NOTES.md`, section 7**, has two items not yet given to
   the template's keeper. The owner is holding them until that
   keeper's work on voice is done.
+- **Voice chat** (added 22 December 2026) is to be tried by the
+  owner with a second person, on the deployed site. Three things
+  are his and are not yet chosen for this place: how far a voice
+  carries (`"radius"` in `place.json`, twelve metres as the
+  template has it), how voices sound here (`tune` in
+  `src/85-voice.js`, by ear, from the sound menu's "Advanced"), and
+  how loud the tower is beside them (`SOUND_OUT` in
+  `src/70-sound.js`). And one thing he should hear of before it is
+  met: the top storey and the lowest do not hear each other, though
+  they see each other a storey apart ("Decisions", below).
+- **`TEMPLATE-VOICE-NOTES.md`** is for the template's keeper: what
+  adding voice here found.
 
 Looked at since and done with (the owner, 19 and 20 December 2026):
 
@@ -819,9 +846,29 @@ Choices that someone might otherwise undo by accident.
   `src/80-visitors.js` are the two settings.
 - **A visitor's own figure in the other towers is white too**,
   whether or not they have joined in.
-- **Sound is on unless turned off**, and the choice is kept in the
-  browser. A browser plays nothing before the first key or touch in
-  any case.
+- **Sound is off until the visitor turns it on**, and the choice is
+  kept in the browser (22 December 2026). Until then it was the other
+  way about: on unless turned off, beginning at the first key or
+  touch, with a Sound button of this site's own. That button went
+  when voice chat came, because one loudspeaker now works everything
+  a visitor hears, the tower's sound and people's voices, and it is
+  the shared one that every site has. How it behaves was settled for
+  all the sites together and is not this site's to change: off for
+  someone who has never been here, so that a link makes no noise, and
+  after that as they left it. What a visitor chose under the old
+  button is not carried over. So the chant, the robe and what comes
+  through a portal are heard only by someone who has pressed the
+  loudspeaker, which a first-time visitor has not.
+- **People who have joined in can talk** (22 December 2026): the
+  shared voice chat, with a voice carrying twelve metres in a
+  straight line. That reaches the gallery overhead and not the one
+  across the well, and not through the join where the tower comes
+  round: someone on the top storey and someone on the lowest see each
+  other a storey apart and do not hear each other. The radius is the
+  template's and nobody has chosen it for this place by trying it.
+  The tower's sound is not turned down under voices: a place keeps
+  its own loudness. The controls are drawn in the paper's colour and
+  not the accent's, since nothing of this place is coloured.
 - **No footsteps, and a chant.** The brief asked for footsteps and
   "probably no continuous background music". The first cut's
   footsteps did not work. The owner chose a robe and the building's

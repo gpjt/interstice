@@ -47,8 +47,10 @@ npm run serve -- --port 8790
 Then open `http://localhost:8780/`. You are standing at the mouth of
 a bridge, facing the Concourse: W A S D or the arrow keys walk,
 dragging looks around. On a phone, the left thumb walks and the right
-looks. Sound begins at your first key or touch; the Sound button turns
-it off.
+looks. The loudspeaker at the top right turns the tower's sound on: it
+is off until you press it, and your browser remembers what you chose.
+The arrow beside it opens a menu with how loud the tower is and, once
+you have joined in, how loud other people's voices are.
 
 **There is no sign-in button yet, and that is as it should be.**
 Without sign-in set up, everyone is a watcher: you can walk, but nobody
@@ -164,8 +166,10 @@ Two ways, both with Google sign-in so that you choose who may join in:
 
 - `src/` the site: `page.html` and the script, in parts that
   `build.mjs` joins into one page, `dist/index.html`.
-- `place.json` what the server is told about the place, and which
-  folders of files it serves beside the page.
+- `place.json` what the server is told about the place, which
+  folders of files it serves beside the page, and that it has voice
+  chat and how far a voice carries (take `"voice"` out and it has
+  none).
 - `static/` those files: a picture for each portal, of the place it
   leads to.
 - `test/` what the shared tests need to know about this site, and its
@@ -176,7 +180,7 @@ Two ways, both with Google sign-in so that you choose who may join in:
 - `AGENTS.md` instructions for a coding agent; `CLAUDE.md` only points
   to it.
 
-The code for presence, chat, sign-in and the server is
+The code for presence, chat, voice, sign-in and the server is
 [wwwad-core](https://github.com/gpjt/wwwad-core), and for walking
 [wwwad-walk](https://github.com/gpjt/wwwad-walk). Both are fetched by
 `npm install`, pinned to a commit in `package.json`. To take a newer

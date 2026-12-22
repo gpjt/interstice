@@ -15,9 +15,13 @@
 // And a chant, far away, which comes and goes: see "The chant", below.
 //
 // Nothing is downloaded: every sound is made here, from noise and a few tones,
-// when the page opens. A browser lets a page make no sound until the visitor
-// has touched it, so the sound begins at their first key or touch. The Sound
-// button turns it off and on, and the choice is remembered in this browser.
+// when the sound is first turned on. The loudspeaker at the top of the page
+// turns it on and off, and it is off for someone who has never been here: a
+// link should not make a noise. That button, the menu beside it and the
+// remembering of the choice are wwwad-core's sound controls, which work
+// people's voices too (85-voice.js); they call playSound, below, and this
+// file has no button of its own. (Until 22 December 2026 it had: "Sound on",
+// with the sound on unless turned off, beginning at the first key or touch.)
 // Under test there is no sound unless the test asks (TEST.sound).
 //
 // Nobody who wrote this could hear it. To try things from the address bar:
@@ -32,7 +36,7 @@
 // (together with a comma: #chant=start,still). Reload after changing it.
 // ===========================================================================
 
-const sound = { on: true, ctx: null, out: null, hall: null, far: null, portals: [], next: {}, since: 0, at: null, choir: [], key: 0, opt: null, phrase: 0, slot: null };
+const sound = { on: false, level: 1, ctx: null, out: null, hall: null, far: null, portals: [], next: {}, since: 0, at: null, choir: [], key: 0, opt: null, phrase: 0, slot: null };
 {
   const asked = (new URLSearchParams(location.hash.replace(/^#/, '')).get('chant') || '').split(',');
   // u: the length of a crotchet of the chant, in seconds (forty to the minute). A test may ask for it quicker.
@@ -50,21 +54,31 @@ const sound = { on: true, ctx: null, out: null, hall: null, far: null, portals: 
 // far below a desktop's as its chant is: 5 dB, all three.
 const MIX = PHONE ? { chant: 1, tread: 1.42, fx: 1.7, robe: 0.71 } : { chant: 1.76, tread: 2.5, fx: 3, robe: 1 };
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-try { sound.on = localStorage.getItem('interstice-sound') !== 'off'; } catch (err) { /* a browser that keeps nothing: sound stays on */ }
+try { localStorage.removeItem('interstice-sound'); } catch (err) { /* what the old Sound button kept: the sound controls keep their own, and that choice is not carried over */ }
 
-function soundButton() {
-  const b = $('soundBtn');
-  const show = () => { b.setAttribute('aria-pressed', String(sound.on)); b.textContent = sound.on ? 'Sound on' : 'Sound off'; };
-  b.addEventListener('click', () => {
-    sound.on = !sound.on; show();
-    try { localStorage.setItem('interstice-sound', sound.on ? 'on' : 'off'); } catch (err) { /* not kept */ }
-    if (sound.on) startSound(); else if (sound.ctx) sound.out.gain.setTargetAtTime(0, sound.ctx.currentTime, 0.08);
-  });
-  show();
-  // The first key or touch anywhere is leave to begin.
-  const first = () => { if (sound.on) startSound(); };
-  for (const type of ['pointerdown', 'keydown']) addEventListener(type, first, { passive: true });
+// How loud everything together is played, before the visitor's own slider: the owner's, by ear (see MIX).
+const SOUND_OUT = 0.7;
+// What the sound controls call (`background`, in 85-voice.js), whenever the loudspeaker or the tower's slider may have
+// changed: so it is called again and again with the same values, and then does nothing. `play`: should anything be heard.
+// `level`: 1 for the mix as it is made here, and from 0 to 2 once the visitor has moved the slider. The controls first say
+// `play` at a press or a key and never before, which is when a browser will let sound start, and everything is made then.
+function playSound(play, level) {
+  if (play && !sound.ctx) { sound.on = true; sound.level = level; startSound(); return; }
+  if (play === sound.on && level === sound.level) return;
+  const was = sound.on;
+  sound.on = play; sound.level = level;
+  if (!sound.ctx) return;
+  if (play && !was) sound.ctx.resume();
+  sound.out.gain.setTargetAtTime(play ? SOUND_OUT * level : 0, sound.ctx.currentTime, !play ? 0.08 : was ? 0.1 : 0.3);
 }
+// At a later press or key while the sound is on: a browser may have held the sound back until one.
+function wakeSound() { if (sound.on && sound.ctx && sound.ctx.state !== 'running') sound.ctx.resume(); }
+// How loud the tower's sound is being played, as a part of its own mix: 1 as it is made, 0.5 with the slider at half, 0 when
+// it is off or has never been started. Read from what is set on the sound itself, not from what was asked for. For the tests.
+function soundPlaying() { return sound.ctx && sound.on ? +(sound.out.gain.value / SOUND_OUT).toFixed(3) : 0; }
+// For a test or a measurement, which presses nothing: the sound turned on as a visitor turns it on, by the loudspeaker.
+// The controls count nobody as having pressed anything until something like a press reaches the window.
+function soundAsked() { if (sound.ctx || !soundControls) return; dispatchEvent(new PointerEvent('pointerup')); if (!soundControls.on) document.querySelector('.wwwad-sound-on').click(); }
 
 // Music that is a file beside the page (static/sounds; AGENTS.md, "Pictures, models and sounds"): what a portal lets
 // through when its world has music of its own. It is asked for as the page starts, like the pictures, and is not needed:
@@ -77,13 +91,13 @@ for (const music of Object.values(MUSIC)) {
   arriving.push(got.then(() => true, () => false));
   music.bytes = got.catch(() => null);
 }
+// Everything that sounds, made once: when the sound is first turned on (playSound).
 function startSound() {
-  if (TEST && !TEST.sound) return;
+  if (sound.ctx || (TEST && !TEST.sound)) return;
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return;
-  if (sound.ctx) { sound.ctx.resume(); sound.out.gain.setTargetAtTime(0.7, sound.ctx.currentTime, 0.3); return; }
   const ctx = sound.ctx = new Ctx(), rate = ctx.sampleRate, r = seeded(99);
-  sound.out = ctx.createGain(); sound.out.gain.value = 0.7; sound.out.connect(ctx.destination);
+  sound.out = ctx.createGain(); sound.out.gain.value = SOUND_OUT * sound.level; sound.out.connect(ctx.destination);
   // The building: what a sound comes back as. Five seconds of noise dying away, duller as it goes; nothing arrives in the first
   // twentieth of a second, because the nearest wall is that far off.
   const tail = ctx.createBuffer(2, rate * 5, rate);
@@ -402,7 +416,7 @@ function soundRead(an) {
 // Whether a portal's music is heard where it should be and not elsewhere: for a test. The visitor is stood at each
 // portal that has music and then far from it, and what comes through that portal is measured both times.
 async function musicHeard() {
-  startSound();
+  soundAsked();
   if (!sound.ctx) return 'no sound here';
   const wait = (ms) => new Promise((done) => setTimeout(done, ms)), was = [P.x, P.z, P.gy], said = [];
   const tick = setInterval(() => soundFrame(true), 30);
@@ -420,7 +434,7 @@ async function musicHeard() {
 // is given a voice of its own and all are sung at once, so that it takes as long as the longest and no longer. Nothing
 // of them reaches the visitor.
 function chantHeard() {
-  startSound();
+  soundAsked();
   const ctx = sound.ctx, u = sound.opt.u, mine = sound.choir.length;
   sound.next.chant = Infinity;
   const tick = setInterval(() => soundFrame(true), 30);

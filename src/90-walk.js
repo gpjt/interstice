@@ -26,6 +26,11 @@ const PLACES = [
 // the other end asks for it by name.
 const OFF_MENU = PLACES.filter((p) => / door$/.test(p[0])).map((p) => p[0]);
 
+// Places and Full screen are this page's own buttons, written in src/page.html as buttons of words. Beside the sound controls,
+// which are round pictures, they are given pictures too (wwwad-core's wwwad-icons.js): the words become each button's name
+// for a screen reader. Before the walking library, which works the buttons.
+wwwadIcon($('placesBtn'), 'places'); wwwadIcon($('fsBtn'), 'fullscreen');
+
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 },       // run must not be more than max_speed in place.json
@@ -33,7 +38,6 @@ const walker = wwwadWalk({
   ground: (x, z, y) => groundAt(x, z, y),
   places: PLACES, offMenu: OFF_MENU,
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
-  alsoButtons: [$('soundBtn')],
   canChat: () => net.present, openChat: () => net.chat.open(),
   onPlace() { standAside(); net.enter(); },                 // step aside from anyone already there, and tell the server
 });
@@ -92,7 +96,7 @@ async function main() {
   await stage('opening the portals', () => buildPortals());
   await stage('making room for visitors', () => buildVisitors());
   scene.updateMatrixWorld(true);
-  walker.bind(); net.bind(); soundButton();
+  walker.bind(); net.bind(); bindSound();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
@@ -143,7 +147,7 @@ function installDebug() {
       clock = was; return moved;
     },
     // Make every sound once, whether or not the browser will play it, and say what state the sound is in: a test that nothing in it falls over.
-    soundCheck() { startSound(); if (!sound.ctx) return 'no sound here'; for (const k of Object.keys(sound.next)) sound.next[k] = 0; sound.since = 99; P.vx = 2; soundFrame(true); P.vx = 0; if (sound.chant) sound.next.chant = chantEpisode(sound.ctx.currentTime + 0.1, 7); for (const p of sound.portals) if (p.bubbles) gloop(sound.ctx.currentTime + 0.1, p.into); return sound.ctx.state + ', ' + sound.portals.length + ' portals with a sound of their own, ' + sound.choir.length + ' voices'; },
+    soundCheck() { soundAsked(); if (!sound.ctx) return 'no sound here'; for (const k of Object.keys(sound.next)) sound.next[k] = 0; sound.since = 99; P.vx = 2; soundFrame(true); P.vx = 0; if (sound.chant) sound.next.chant = chantEpisode(sound.ctx.currentTime + 0.1, 7); for (const p of sound.portals) if (p.bubbles) gloop(sound.ctx.currentTime + 0.1, p.into); return sound.ctx.state + ', ' + sound.portals.length + ' portals with a sound of their own, ' + sound.choir.length + ' voices'; },
     // What is sounding, measured, since nobody here can listen: see soundListen in 70-sound.js.
     papers: (day = DAY) => ({ day, ...papersFor(day) }),      // what the Cartographer's papers say on a day: today, if none is given
     // The armillary sphere: how far each of its three inner rings is from lying flat in the horizon ring, in degrees, at a
@@ -164,7 +168,10 @@ function installDebug() {
       const period = (y) => typeof y !== 'number' || (y >= 0 && y < TOWER_H);      // each is listed for the periods above and below as well: count it once
       return { within: far.map((v) => +v.toFixed(2)), floors: floors.filter((f) => period(f.y) && inIt(f)).length, solids: colliders.filter((c) => period(c.y0) && inIt(c)).length, storeyTakes: +(32 * STOREY / (looseAt(100).y - looseAt(132).y)).toFixed(3), climbedOne: +(looseY(30, 0) - looseY(30, 1)).toFixed(3), climbedTwo: +(looseY(30, 0) - looseY(30, 2)).toFixed(3), climbed: LOOSE.climbed };
     },
-    clockAsked, clockReads: (n) => { clockShift = n - Date.now() / 1000; }, soundListen, musicHeard, chantHeard, chantWhen, chantEpisode, gloop, sound, soundStart: startSound, soundFrame: () => soundFrame(true), tread,
+    clockAsked, clockReads: (n) => { clockShift = n - Date.now() / 1000; }, soundListen, musicHeard, chantHeard, chantWhen, chantEpisode, gloop, ownSound: sound, soundStart: soundAsked, soundPlaying, soundFrame: () => soundFrame(true), tread,
+    // Voice chat and the sound controls (85-voice.js), for the shared voice test, which looks for them under these names: read
+    // when asked for, since they are made after these hooks could be. The tower's own sound is `ownSound`, above.
+    get voice() { return voice; }, get sound() { return soundControls; },
     towers: () => lattice.map((part) => ({ tris: part.tris, cut: part.cut, copies: part.mesh.geometry.instanceCount })),
   };
 }

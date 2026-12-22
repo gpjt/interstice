@@ -14,6 +14,15 @@ module.exports = {
   // visitor stands on the upper one.
   presence: { front: [0.6, -18], behind: [1.0, -14.5], third: ['the belvedere', [0, -21.6]], phoneDensity: 1, cfg: { q: { whole: 1, up: 2, out: 0, fog: 70 } } },
 
+  // Voice: where the one who speaks stands, where the one who listens stands (a few metres off, well within the radius in
+  // place.json), and the listener at that same spot turned so the speaker is square on their right, then on their left.
+  // They are the two spots of `presence`, above: the speaker is north of the listener, so facing west (90) puts her on the
+  // right and facing east (270) on the left. Two copies of the place run at once here too, so it is thinned out as there.
+  // `sound` in cfg: the tower makes no sound under test unless a test asks (src/70-sound.js), and this one checks that the
+  // loudspeaker and the slider work it, by `ownSound`: how loud the tower's sound is being played, by the page's own account.
+  voice: { speaker: { walk: [0.6, -18] }, listener: { walk: [1.0, -14.5] }, onRight: { walk: [1.0, -14.5], yaw: 90 }, onLeft: { walk: [1.0, -14.5], yaw: 270 },
+    ownSound: '__dbg.soundPlaying()', phoneDensity: 1, cfg: { sound: true, q: { whole: 1, up: 2, out: 0, fog: 70 } } },
+
   // Where a visitor with no link starts, and one place by the name a link would use.
   spots: { start: [0, 7.5], named: ['belvedere', [0, -21.6]] },
 
