@@ -715,8 +715,13 @@ work elsewhere:
   met: the top storey and the lowest hear each other as if two
   storeys apart, though they see each other one storey apart
   ("Decisions", below).
-- **`TEMPLATE-VOICE-NOTES.md`** is for the template's keeper: what
-  adding voice here found.
+- **Voices are to be given their own level, and the tower put back**,
+  once a newer `wwwad-core` lets a site say how loud voices are in
+  its mix: `SOUND_OUT` to 0.7 and voices at 0.65. The owner has
+  reported the want of it to the shared code's keeper as a fault (22
+  December 2026), with the rest of what adding voice here found
+  (`git show ff9fb00:TEMPLATE-VOICE-NOTES.md`; `AGENTS.md` says why
+  the file is gone).
 
 Looked at since and done with (the owner, 19 and 20 December 2026):
 

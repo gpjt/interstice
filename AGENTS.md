@@ -25,10 +25,14 @@ only of the owner's own machines. After a deployment, or any other
 whole piece of work that added to it, tell the owner what is new in it
 and ask them to share it with the template's owner.
 
-`TEMPLATE-VOICE-NOTES.md` is the same kind of thing, kept apart: what
-adding voice chat to this site by the template's steps found (22
-December 2026), about the template and the two shared libraries.
-What is found about voice and the sound controls goes there.
+`TEMPLATE-VOICE-NOTES.md` is the same kind of thing, kept apart, for
+what is found about voice chat and the sound controls. **There is no
+such file at present.** The first set, from adding voice to this site
+by the template's steps, was given to the template's keeper on 22
+December 2026 and taken out, so that the next starts clean; it can
+be read with `git show ff9fb00:TEMPLATE-VOICE-NOTES.md`. When there
+is something more, start the file afresh with the new entries only,
+and tell the owner.
 
 ## What you may change freely, and what you may not
 
@@ -403,7 +407,8 @@ touch one.
   two percentages, the tower's level is multiplied by the tower's
   over the voices'. He found 100% and 65% right, and `SOUND_OUT` went
   from 0.7 to 0.7 / 0.65. That is a way round a fault in the shared
-  code, which he has reported (`TEMPLATE-VOICE-NOTES.md`, section 0):
+  code, which he has reported (section 0 of the notes named at the
+  top of this file, as they were at commit `ff9fb00`):
   when a newer wwwad-core lets a site give the voices' level, put
   `SOUND_OUT` back to 0.7 and give voices 0.65. Tell him what a
   change here does to how loud the

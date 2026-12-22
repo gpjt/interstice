@@ -61,7 +61,7 @@ try { localStorage.removeItem('interstice-sound'); } catch (err) { /* what the o
 // slider at 100% and the voices' at 65% (22 December 2026). A site cannot say how loud voices are: the shared controls
 // play them at their slider's figure and nothing of ours is in their way, so the only thing here that sets how the two
 // sit together is this number. Hence the tower is raised by as much as he turned the voices down: 0.7 / 0.65. That
-// is a way round a fault in the shared code, which he has asked its keeper to mend (TEMPLATE-VOICE-NOTES.md, section 0):
+// is a way round a fault in the shared code, which he has asked its keeper to mend (22 December 2026; AGENTS.md, "Voice"):
 // when a site can give the voices' level, this goes back to 0.7 and voices are given 0.65. It
 // makes everything of the tower's 3.7 dB louder than it was for someone at the same volume on their device. There is
 // room for it: measured the same day, the tower's loudest moments (at each portal, and every sound made at once) reached
