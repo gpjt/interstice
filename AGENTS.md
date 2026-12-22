@@ -331,7 +331,7 @@ quieter with distance and from the side they are on. It is
 `node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The page's
 side" before changing anything here. What this site holds of it:
 
-- `place.json`: `"voice": {"radius": 12}` turns it on, and says how
+- `place.json`: `"voice": {"radius": 24}` turns it on, and says how
   many metres a voice carries. Take the entry out and there is no
   voice: the microphone is then not shown, and the loudspeaker stays,
   for the tower's own sound. The guide lists the other settings and
@@ -376,12 +376,17 @@ touch one.
 - The radius, in `place.json`. A visitor hears a voice at full within
   a metre and a half, fading evenly to nothing at the radius. The
   distance is a straight line and knows nothing of walls or floors,
-  and here that matters: the storeys are seven metres apart, so at
-  twelve metres someone on the gallery straight overhead is heard,
-  faintly, and someone on the far side of the well on the same storey
-  is not. It knows nothing of the
-  tower coming round, either (below). Tell the owner what a new
-  radius would join and what it would part before changing it.
+  and here that matters. It is twenty-four metres (the owner, 22
+  December 2026; it was the template's twelve for an hour), which
+  from the middle of the Concourse reaches the whole of that storey,
+  and from a gallery reaches the Concourse and not the gallery
+  opposite, thirty-two metres off. The storeys are seven metres
+  apart, so someone straight overhead is heard at three quarters of
+  full, and someone two storeys off at under half. It knows nothing
+  of the tower coming round, either (below). Tell the owner what a
+  new radius would join and what it would part before changing it.
+  The server sends a listener the four nearest voices and no more
+  (`"voices"` in the same entry of `place.json`).
 - How voices sound here: `tune` in `src/85-voice.js`. **You cannot
   hear it, so these numbers are the owner's.** They move the sliders
   under "Advanced" in the sound menu while someone talks to them,
@@ -612,10 +617,13 @@ their own). Read the whole of the one they choose before starting.
   measures how far apart two people are in the one tower. So someone
   on the top storey and someone on the lowest see each other one
   storey apart, through the join, and are fourteen metres apart to
-  the server: at a radius of twelve they do not hear each other.
-  Nothing in this page can mend that, since the server decides whose
-  voice is sent to whom. The owner was told when voice was added (22
-  December 2026).
+  the server. At the radius of twenty-four they do hear each other,
+  as loud as fourteen metres makes them and not as loud as seven
+  would: under half of full, where the storey between is at three
+  quarters. At a radius under fourteen they would not hear each
+  other at all. Nothing in this page can mend that, since the server
+  decides whose voice is sent to whom. The owner was told when voice
+  was added (22 December 2026).
 - Drawing a thing does not make it solid, and does not make it a floor.
   `b.box` is neither unless told `{ solid: true }`; `archedWall` and
   `rail` are solid unless told `{ solid: false }`; only `b.floor` and

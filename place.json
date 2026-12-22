@@ -2,7 +2,7 @@
   "name": "The Interstice",
   "bounds": {"min": [-28, -2, -28], "max": [28, 24, 28]},
   "max_speed": 5.6,
-  "voice": {"radius": 12},
+  "voice": {"radius": 24},
   "arrivals": [
     {"name": "Concourse", "p": [0, 0, 7.5], "yaw": 0},
     {"name": "Upper gallery", "p": [-15.4, 7, 0], "yaw": 270},

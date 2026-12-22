@@ -702,13 +702,15 @@ work elsewhere:
 - **Voice chat** (added 22 December 2026) is to be tried by the
   owner with a second person, on the deployed site. Three things
   are his and are not yet chosen for this place: how far a voice
-  carries (`"radius"` in `place.json`, twelve metres as the
-  template has it), how voices sound here (`tune` in
+  carries (`"radius"` in `place.json`: twenty-four metres, his
+  first choice for this place, made from the plan and not yet from
+  hearing it), how voices sound here (`tune` in
   `src/85-voice.js`, by ear, from the sound menu's "Advanced"), and
   how loud the tower is beside them (`SOUND_OUT` in
   `src/70-sound.js`). And one thing he should hear of before it is
-  met: the top storey and the lowest do not hear each other, though
-  they see each other a storey apart ("Decisions", below).
+  met: the top storey and the lowest hear each other as if two
+  storeys apart, though they see each other one storey apart
+  ("Decisions", below).
 - **`TEMPLATE-VOICE-NOTES.md`** is for the template's keeper: what
   adding voice here found.
 
@@ -860,12 +862,17 @@ Choices that someone might otherwise undo by accident.
   through a portal are heard only by someone who has pressed the
   loudspeaker, which a first-time visitor has not.
 - **People who have joined in can talk** (22 December 2026): the
-  shared voice chat, with a voice carrying twelve metres in a
-  straight line. That reaches the gallery overhead and not the one
-  across the well, and not through the join where the tower comes
-  round: someone on the top storey and someone on the lowest see each
-  other a storey apart and do not hear each other. The radius is the
-  template's and nobody has chosen it for this place by trying it.
+  shared voice chat, with a voice carrying twenty-four metres in a
+  straight line, falling evenly from full close by to nothing at
+  that distance. The owner chose it the same day, in place of the
+  template's twelve, because the place is large and a listener is
+  sent only the four nearest voices: from the middle of the Concourse
+  it reaches the whole storey, and from a gallery it reaches the
+  Concourse and the storeys overhead, and not the gallery opposite.
+  It does not know the join where the tower comes round: someone on
+  the top storey and someone on the lowest see each other one storey
+  apart and hear each other as two storeys apart, at under half of
+  full. Nobody has yet tried it in the place.
   The tower's sound is not turned down under voices: a place keeps
   its own loudness. The controls are drawn in the paper's colour and
   not the accent's, since nothing of this place is coloured.

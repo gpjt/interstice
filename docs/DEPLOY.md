@@ -517,7 +517,7 @@ the site: ask before choosing.
 
 ## Voice
 
-`place.json` turns voice chat on (`"voice": {"radius": 12}`);
+`place.json` turns voice chat on (`"voice": {"radius": 24}`);
 wwwad-core's `docs/VOICE.md` (`node_modules/wwwad-core/docs/VOICE.md`)
 is the owner's guide, with what it costs in traffic and what each
 setting does. To turn it off, take that entry out of `place.json` in
@@ -543,7 +543,7 @@ After the restart the service's log should say that voice is on:
 sudo journalctl -u interstice -n 30 --no-pager | grep -i voice
 ```
 
-It should read `voice is on: heard within 12 m, at most 4 voices to a
+It should read `voice is on: heard within 24 m, at most 4 voices to a
 listener`. Then, in two browsers signed in as two people, standing
 near each other, both joined in:
 
@@ -553,7 +553,8 @@ near each other, both joined in:
    say yes when the browser asks. Speak: the other should hear it.
    Use headphones on at least one if they are in the same room.
 3. Walk one of them away: the voice should fade, and be gone by
-   twelve metres.
+   twenty-four metres, which is further than the middle of the
+   Concourse is from any gallery.
 
 Someone who has not joined in has the loudspeaker, for the tower's
 own sound, and no microphone: that is as it should be, since only
