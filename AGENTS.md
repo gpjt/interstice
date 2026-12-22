@@ -48,6 +48,19 @@ owner.
   do not patch a copy. Their documentation is the comment at the top of
   each file, and `node_modules/wwwad-core/docs/` and
   `node_modules/wwwad-walk/docs/`.
+  - Since 22 December 2026 (`wwwad-walk` at `ebac33f`, by the
+    template's entry "the view no longer takes hold of the mouse") a
+    click on the view does not take hold of the mouse: it looks
+    around only while a button is held, and the hint no longer says
+    "(or click to hold the view)". The owner had only ever set the
+    hold off by accident. The two calls that let the mouse go, on
+    leaving by a portal and on opening the chat, are out of this
+    site's code: nothing holds it.
+  - The same move of the pins brought `wwwad-core` at `97a417a`: a
+    number in `SOUND_SETTINGS` that does not fit its range is named
+    in a console warning, on which the voice test fails; and that
+    test prints the tower's share of the owner's mix beside the
+    voices'.
 
 ## Rules
 
