@@ -20,10 +20,19 @@ here.
 template this site began as, and not instructions for this site. If
 you find something in the template's part of this site (the guides,
 the tests, the shared tools) that is wrong, misleading or missing, add
-it there as you meet it, in that file's form, leaving out what is true
-only of the owner's own machines. After a deployment, or any other
-whole piece of work that added to it, tell the owner what is new in it
-and ask them to share it with the template's owner.
+it there as you meet it, leaving out what is true only of the owner's
+own machines. After a deployment, or any other whole piece of work
+that added to it, tell the owner what is new in it and ask them to
+share it with the template's owner. **There is no such file at
+present.** Everything in it had been given to the template's keeper
+(its first six sections on 18 December 2026, which were answered that
+day, and the two later items on 22 December 2026, with the second set
+of voice notes), and on 22 December 2026 the owner had it taken out,
+so that nothing is sent twice. It can be read with
+`git show 2b5c011:TEMPLATE-NOTES.md`, which is also the form to
+follow: each item says what happened, what it rests on, and one thing
+that would have prevented it. When there is something new, start the
+file afresh with the new entries only, and tell the owner.
 
 `TEMPLATE-VOICE-NOTES.md` is the same kind of thing, kept apart, for
 what is found about voice chat and the sound controls. **There is no
