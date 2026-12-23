@@ -742,7 +742,7 @@ only way to judge the motion.
 
 Things the owner has said he means to return to, kept here so that
 they are not lost. As of 23 December 2026 nothing on it is his to
-look at. One thing is to be passed on, and one waits on
+look at. One thing is to be passed on, later, and one waits on
 work elsewhere:
 
 - **Sliders for a site's own sound, under "Advanced" in the sound
@@ -752,7 +752,9 @@ work elsewhere:
   taking the trial switches out of this site and Hainmoor; the whole
   of it, with his words, is in Hainmoor's repository
   (`docs/REMAKE.md`, "The list"). Here the chant's loudness is
-  perhaps the one number worth a slider. Not yet passed on.
+  perhaps the one number worth a slider. Reminded once that update
+  was in, he logged it for later: "there may be other stuff we
+  should do first." Not yet passed on.
 
 - **The Cartographer's figure** is to move out of the site, once the
   shared code lets each visitor, and so each bot, bring an avatar of
