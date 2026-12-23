@@ -209,12 +209,16 @@ chant up and it is never any higher, as the stairs are.
 All of it is made by the page from noise and a few tones: nothing is
 downloaded. The loudspeaker at the top of the page turns it on and
 off, and it is off until a visitor first presses that ("Decisions",
-below, says why that changed). Switches after the address are for trying
+below, says why that changed). One switch after the address is for hearing
 the chant: `#chant=start` sings the song from its beginning, a phrase
-every ten seconds or so, whatever the clock says; `#chant=plain`
-leaves out the part under the tune; and `#chant=loud`,
-`#chant=still` and `#chant=off` (`src/70-sound.js` says what each
-does). They go together with commas, and need a reload.
+every ten seconds or so, whatever the clock says. It needs a reload.
+(Until 23 December 2026 there were four more, for trying it:
+`#chant=plain`, which left out the part under the tune, and
+`#chant=loud`, `#chant=still` and `#chant=off`. Shown every switch
+the two sites still read, the owner had those that were for trying
+something taken out, and kept `#clock=`, `#day=` and
+`#chant=start`, which are for seeing and hearing what comes
+seldom. They can be read at `git show 999c80b:src/70-sound.js`.)
 
 ## Places
 
@@ -737,9 +741,18 @@ only way to judge the motion.
 ## To come back to
 
 Things the owner has said he means to return to, kept here so that
-they are not lost. As of 22 December 2026 nothing on it is his to
-look at, and the place is not being worked on. One thing waits on
+they are not lost. As of 23 December 2026 nothing on it is his to
+look at. One thing is to be passed on, and one waits on
 work elsewhere:
+
+- **Sliders for a site's own sound, under "Advanced" in the sound
+  menu**: a suggestion for whoever keeps the template and core,
+  which the owner asked to be reminded of once the template update
+  then on its way had been taken in (23 December 2026). It came of
+  taking the trial switches out of this site and Hainmoor; the whole
+  of it, with his words, is in Hainmoor's repository
+  (`docs/REMAKE.md`, "The list"). Here the chant's loudness is
+  perhaps the one number worth a slider. Not yet passed on.
 
 - **The Cartographer's figure** is to move out of the site, once the
   shared code lets each visitor, and so each bot, bring an avatar of
@@ -945,7 +958,7 @@ Choices that someone might otherwise undo by accident.
   with the long silences between, and liked the agent's suggestion
   that the clock choose the phrase so that everybody hears the same
   one. The score it was read from is not in the repository. Tying its pitch to height was the
-  agent's suggestion; `#chant=still` is how to hear it without.
+  agent's suggestion; `#chant=still` was how to hear it without, until 23 December 2026.
 - **The sideways repeat is not walkable**, because the server would
   refuse the jump. If `wwwad-core` ever lets a place declare itself
   periodic, the broken bridges could be finished.

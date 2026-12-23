@@ -27,20 +27,17 @@
 // Nobody who wrote this could hear it. To try things from the address bar:
 //   #chant=start   the song from its beginning, phrase after phrase with ten seconds between, and not the phrase the
 //                  clock gives: for hearing the whole of it, which takes about eleven minutes
-//   #chant=plain   the tune and nothing under it, until it comes to rest
-//   #chant=loud    the chant several times louder
-//   #chant=still   the chant keeps one pitch, whatever storey the visitor is on
-//   #chant=off     no chant
 //   #clock=1410    the clock reads half a minute before the song begins again (50-furnish.js): the sphere's rings come
 //                  flat together and the first phrase is sung. Not with #chant=start, which does not go by the clock.
-// (together with a comma: #chant=start,still). Reload after changing it.
+// Reload after changing it. (Until 23 December 2026 there were four more for trying the chant: #chant=plain, the tune
+// with nothing under it; loud; still, one pitch on every storey; and off. The owner had them taken out.)
 // ===========================================================================
 
 const sound = { on: false, level: 1, ctx: null, out: null, hall: null, far: null, portals: [], next: {}, since: 0, at: null, choir: [], key: 0, opt: null, phrase: 0, slot: null };
 {
-  const asked = (new URLSearchParams(location.hash.replace(/^#/, '')).get('chant') || '').split(',');
+  const asked = new URLSearchParams(location.hash.replace(/^#/, '')).get('chant');
   // u: the length of a crotchet of the chant, in seconds (forty to the minute). A test may ask for it quicker.
-  sound.opt = Object.assign({ loud: asked.includes('loud'), still: asked.includes('still'), off: asked.includes('off'), start: asked.includes('start'), plain: asked.includes('plain'), u: 1.5 }, (TEST && typeof TEST.sound === 'object' && TEST.sound) || {});
+  sound.opt = Object.assign({ start: asked === 'start', u: 1.5 }, (TEST && typeof TEST.sound === 'object' && TEST.sound) || {});
 }
 // How loud each kind of sound is, for the kind of device. The numbers for a phone are the ones the owner found right on
 // a phone, through its own speaker; a desktop's are those raised by what he found wanting on a desktop, with the two
@@ -162,7 +159,7 @@ function startSound() {
     src.connect(hiss); hiss.connect(thin); thin.connect(sound.cloth); src.connect(body); body.connect(weight); weight.connect(sound.cloth);
     sound.cloth.connect(sound.out); sound.cloth.connect(away); away.connect(sound.hall); src.start();
   }
-  if (!sound.opt.off) raiseChoir();
+  raiseChoir();
   const now = ctx.currentTime;
   sound.next = { steps: now + 25 + 30 * Math.random(), pen: now + 8 + 10 * Math.random(), page: now + 30 + 20 * Math.random(), creak: now + 40 + 40 * Math.random(), chant: now + (sound.opt.start ? 2 : 0) };
 }
@@ -314,15 +311,14 @@ function chantEpisode(at, index) {
   // The singer goes to whichever of the two resting notes is nearer where the tune stopped (G sharp up to A; a G stays), and the other side takes the other.
   const ended = phrase.tune[phrase.tune.length - 1][0], near = (note) => ended + ((((note - ended + 6) % 12) + 12) % 12) - 6;
   const [root, fifth] = phrase.rest, [mine, theirs] = Math.abs(near(root) - ended) <= Math.abs(near(fifth) - ended) ? [near(root), fifth] : [near(fifth), root];
-  const under = sound.opt.plain ? null : phrase.bass.map(([semi, beats], i, all) => [semi, beats + (i ? 0 : 2) + (i === all.length - 1 ? 1 : 0)]);
-  if (under) { sing(lowA, at, [...under, [root, 8]], u); sing(lowE, at, [...under, [fifth, 8]], u); }
-  else { sing(lowA, t - u, [[root, 8]], u); sing(lowE, t - u, [[fifth, 8]], u); }
+  const under = phrase.bass.map(([semi, beats], i, all) => [semi, beats + (i ? 0 : 2) + (i === all.length - 1 ? 1 : 0)]);
+  sing(lowA, at, [...under, [root, 8]], u); sing(lowE, at, [...under, [fifth, 8]], u);
   sing(singer, t, [[mine, 7]], u); sing(other, t + 0.5 * u, [[theirs, 6.5]], u);
   return t + 9 * u;
 }
 // Every frame: where each voice is in its octaves, for the height the visitor is at; and how much of the chant reaches them.
 function chantFrame(now) {
-  const turn = sound.opt.still ? 0 : withinTower(P.gy) / TOWER_H, key = 1200 * turn, jump = Math.abs(key - sound.key) > 600;      // at the seam the key drops an octave at once
+  const turn = withinTower(P.gy) / TOWER_H, key = 1200 * turn, jump = Math.abs(key - sound.key) > 600;      // at the seam the key drops an octave at once
   sound.key = key;
   for (const v of sound.choir) {
     let semi = v.notes[0].semi;
@@ -336,7 +332,7 @@ function chantFrame(now) {
     }
   }
   const d = Math.max(Math.abs(P.x), Math.abs(P.z)), well = 1 - 0.55 * ease(10.5, 15, d) - 0.2 * ease(19.5, 21.5, d);      // out over the well; in a gallery; out on a balcony
-  sound.chant.gain.setTargetAtTime(CHANT_LOUD * MIX.chant * well * (sound.opt.loud ? 3.5 : 1), now, 0.4);
+  sound.chant.gain.setTargetAtTime(CHANT_LOUD * MIX.chant * well, now, 0.4);
   if (now < sound.next.chant) return;                                         // one is being sung, or a test has asked for quiet
   if (sound.opt.start) { sound.next.chant = chantEpisode(now + 0.1, sound.phrase++) + 10; return; }      // from the beginning, whatever the clock says, and ten seconds between
   // By the clock. A phrase begins a second into its two minutes, and somebody who comes up to `late` seconds after
