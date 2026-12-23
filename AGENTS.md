@@ -70,6 +70,21 @@ owner.
     in a console warning, on which the voice test fails; and that
     test prints the tower's share of the owner's mix beside the
     voices'.
+  - Since 23 December 2026 `wwwad-core` is at `39b4d7e`, by the
+    template's entry "a microphone turned off and on is heard
+    again". Until then someone who turned their microphone off and
+    on was not heard again by anyone who had heard them before, for
+    up to some twenty-two minutes after they first turned it on: the
+    count in each message of sound begins again when the microphone
+    is opened again, and the listening page took that for a very
+    long pause. The fix is one line of the shared voice code; what
+    is sent and the server are as they were, and nothing of this
+    site's own changed but the pin. No test here shows it (the voice
+    test's one speaker presses the microphone once): it rests on
+    core's own test of four people speaking, and is to be tried with
+    two devices. Core also notes that nothing holds down how loud
+    several voices are together, and that nobody has yet heard
+    whether that matters.
 
 ## Rules
 
