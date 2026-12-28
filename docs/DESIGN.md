@@ -313,7 +313,13 @@ asked this one for `concourse`, so a visitor coming from there
 arrives at the mouth of the south bridge and not by the arch. It
 should ask for `vaporum-door`, once this portal is deployed; that is
 a change in that site's repository, and the owner has been told.
-Nobody has yet walked either way.
+**This portal was deployed on 28 December 2026** (commit `ad1a04e`):
+the owner reported "Deployed and confirmed working", and asked from
+outside afterwards the public page was that commit's build, and the
+picture and the radio's file those in the repository, each byte for
+byte. That site's page still asked for `concourse` then; the owner
+says that site's agent has the change on its own list, so it is not
+kept on this site's ("To come back to").
 
 The plaque over an arch that leads nowhere takes its words in turn
 from a list, so a portal put in such an arch would have moved every
@@ -856,9 +862,9 @@ only way to judge the motion.
 ## To come back to
 
 Things the owner has said he means to return to, kept here so that
-they are not lost. As of 23 December 2026 nothing on it is his to
-look at. One thing is to be passed on, later, and one waits on
-work elsewhere:
+they are not lost. As of 28 December 2026 nothing on it is his to
+look at here. One thing is to be passed on, later; one waits on
+work elsewhere; and one is to be tried by people:
 
 - **Sliders for a site's own sound, under "Advanced" in the sound
   menu**: a suggestion for whoever keeps the template and core,
@@ -870,6 +876,12 @@ work elsewhere:
   perhaps the one number worth a slider. Reminded once that update
   was in, he logged it for later: "there may be other stuff we
   should do first." Not yet passed on.
+
+- **Someone who turns their microphone off and on is heard again**
+  (`wwwad-core` `39b4d7e`, deployed here and at Hainmoor by 28
+  December 2026: both public pages were the builds that have it).
+  No test in either site shows it; it is to be tried with two
+  devices.
 
 - **The Cartographer's figure** is to move out of the site, once the
   shared code lets each visitor, and so each bot, bring an avatar of
