@@ -21,6 +21,7 @@ const PLACES = [
   ['Hainmoor door', 16.4, -5.2, 90, 0, 0.4],
   ['Nerathis door', 16.4, 5.2, 90, 0, 0.4],
   ['Tallowwick door', 5.2, 16.4, 0, 0, 0.4],
+  ['Vaporum door', -10.4, 16.4, 0, 0, 0.4],
 ];
 // A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at
 // the other end asks for it by name.

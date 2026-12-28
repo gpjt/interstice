@@ -34,5 +34,6 @@ module.exports = {
     door('the moor', 'hainmoor', 'Hainmoor', 'interstice-gate', 'hainmoor-door', [16.4, -5.2], [17.6, -5.2, 270]),
     door('the drowned city', 'nerathis', 'Nerathis', 'interstice-door', 'nerathis-door', [16.4, 5.2], [17.6, 5.2, 270]),
     door('the town', 'tallowwick', 'Tallowwick', 'interstice-door', 'tallowwick-door', [5.2, 16.4], [5.2, 17.6, 180]),
+    door('the moon base', 'vaporum', 'Vaporum Base', 'interstice-door', 'vaporum-door', [-10.4, 16.4], [-10.4, 17.6, 180]),
   ],
 };

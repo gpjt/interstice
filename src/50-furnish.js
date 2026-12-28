@@ -422,7 +422,11 @@ function drawDirectory(g, W, H, r) {
   for (const e of entries) {
     const [px, py] = at(e.x + e.nx, e.z + e.nz);            // its arch, on the wall's outer face
     if (e.nz) {                                            // in the north wall or the south: the name runs away from the middle
-      const out = e.nz < 0 ? -1 : 1, far = Math.abs(Math.round(e.x / BAY)) > 1 ? 50 : 0, y = py + out * (out < 0 ? 62 + far : 36 + far), o = { align: e.x < 0 ? 'right' : 'left' }, x = px + (e.x < 0 ? 12 : -12);
+      // A name by an arch at the end of the wall is set further out only if the arch next to it on its way to the middle is a
+      // portal too, whose name would run into it. Under the south wall there is no room for that second row: it would be off
+      // the sheet (docs/DESIGN.md, "Known shortcomings").
+      const beside = entries.some((o) => o.nz === e.nz && Math.abs(o.x - e.x * 0.5) < 0.1);
+      const out = e.nz < 0 ? -1 : 1, far = Math.abs(Math.round(e.x / BAY)) > 1 && beside ? 50 : 0, y = py + out * (out < 0 ? 62 + far : 36 + far), o = { align: e.x < 0 ? 'right' : 'left' }, x = px + (e.x < 0 ? 12 : -12);
       lettering(g, e.name, x, y, 30, { ...o, fit: 236 }); lettering(g, e.number, x, y + 24, 16, { ...o, upright: true, spaced: 1 });
       stroke(g, r, px, py + out * 3, px, py + out * 22, 1, 0.3);
     } else {
@@ -435,8 +439,11 @@ function drawDirectory(g, W, H, r) {
   // Where the reader is: at the stand. And, the tower being what it is, elsewhere.
   const [hx, hy] = at((STAND.x0 + STAND.x1) / 2, (STAND.back + STAND.front) / 2 + 0.4);
   g.beginPath(); g.moveTo(hx, hy - 6); g.lineTo(hx + 5, hy + 3); g.lineTo(hx - 5, hy + 3); g.closePath(); g.fill();
-  g.setLineDash([3, 5]); g.lineWidth = 1.1; g.beginPath(); g.moveTo(hx - 5, hy + 7); g.lineTo(152, 562); g.stroke(); g.setLineDash([]);
-  lettering(g, 'You are here.', 34, 578, 26, { align: 'left' }); lettering(g, '(Also there.)', 34, 606, 19, { align: 'left' });
+  // It is written under the plan's south-west corner, unless a portal's name is there (the last arch of the south wall on
+  // that side), and then under the south-east one.
+  const taken = entries.some((e) => e.nz > 0 && e.x < -1.5 * BAY), hereX = taken ? 524 : 34;
+  g.setLineDash([3, 5]); g.lineWidth = 1.1; g.beginPath(); g.moveTo(hx + (taken ? 5 : -5), hy + 7); g.lineTo(taken ? 548 : 152, 562); g.stroke(); g.setLineDash([]);
+  lettering(g, 'You are here.', hereX, 578, 26, { align: 'left' }); lettering(g, '(Also there.)', hereX, 606, 19, { align: 'left' });
   turned('More of the same', 40, cy, 17);
 
   // Down the right-hand side: what it is, which way is north, its scale, the other floors, what the marks mean, and his word for it.
@@ -581,6 +588,9 @@ function furnish() {
       // quarter turn out: what is North down there is East up here.
       if (bay === 0) { decal('bearing-' + (storey < 2 ? storey * 4 + side : (side + 1) % 4), side, 0, y + STOREY - SLAB / 2, -ARC0 + 0.03, 2.2, 0.55); continue; }
       // Over each arch of the wall, its plaque; and in each arch that is not a portal, shelves, a map, or the dark.
+      // The arches that lead nowhere take the words of WAITING in turn. A portal put in an arch whose plaque people have
+      // read takes that plaque's turn with it (`was` in its line of PORTALS), so that every other arch keeps its words.
+      if (portal && portal.was) { if (WAITING[waiting % WAITING.length] !== portal.was) throw new Error('the plaque over the arch of ' + portal.key + ' was not "' + portal.was + '"'); waiting++; }
       decal(portal ? 'to-' + portal.key : 'waiting-' + (waiting++ % WAITING.length), side, at, y + 5.3, -WALL0 + 0.03, 2.3, 0.575, 'S', 0, 0.1);
       if (portal) continue;
       const back = -WALL1 + 0.15, what = storey === 2 ? ((side * 3 + bay + 8) % 5 === 0 ? 1 : (side + bay + 8) % 7 === 0 ? 2 : 0) : (storey * 3 + side * 5 + bay + 9) % 3;      // the top storey is the stacks: nearly all shelves

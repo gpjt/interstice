@@ -115,8 +115,8 @@ after the address: `http://localhost:8780/#position=on`.
 
 ## Portals
 
-There are five: to the Palazzo Lariano, Amagasa Street, Hainmoor,
-Nerathis and Tallowwick. A portal is only a link. Forty-eight arches in
+There are six: to the Palazzo Lariano, Amagasa Street, Hainmoor,
+Nerathis, Tallowwick and Vaporum Base. A portal is only a link. Forty-eight arches in
 the tower can hold one, and the rest wear plaques saying "Reserved" or
 "Not yet".
 
@@ -143,7 +143,8 @@ placed by rule (`docs/DESIGN.md`, "The directory").
 A portal back to here has to be added to the other site by its owner.
 It should lead to this site's address and ask for the place made for
 it: `palazzo-door`, `amagasa-door`, `hainmoor-door`, `nerathis-door`,
-`tallowwick-door`. None of the five has one yet.
+`tallowwick-door`, `vaporum-door`. `docs/DESIGN.md`, "Destinations",
+says which of them do.
 
 ## The Cartographer
 

@@ -299,9 +299,10 @@ A line at the top gives `x, y, z yaw degrees`.
 
 The page is one file, and what would make it heavy is kept out of it:
 a picture, a model or a sound is an ordinary file beside the page,
-which the page asks for once it has started. This site has six: a
-picture for each of its five portals, of the place it leads to, and
-the music that comes through one of them. The whole account
+which the page asks for once it has started. This site has eight: a
+picture for each of its six portals, of the place it leads to, and
+what comes through two of them, music at one and voices on a radio
+at another. The whole account
 is
 `node_modules/wwwad-core/docs/STATIC.md`. In short:
 
@@ -348,16 +349,20 @@ is
   seconds to go, which suits pictures and small models and not big
   files (`STATIC.md`, "What the server is not good at"). Say so to the
   owner before adding anything of more than a megabyte or two.
-- **What is already there.** Five pictures in `static/pictures/`, one
+- **What is already there.** Six pictures in `static/pictures/`, one
   for each portal, named for its site (`palazzo.jpg` and so on). Each
   was made from that site's own scene, but for Amagasa Street's,
   which is painted by `tools/amagasa-picture.cjs`; `docs/DESIGN.md`
   says how ("The portal pictures"). A picture of someone else's place is
-  theirs: ask before using one. And one sound, in `static/sounds/`:
+  theirs: ask before using one. And two sounds, in `static/sounds/`:
   `tallowwick.mp3`, fifteen seconds of a lute, which that site's owner
   gave for its portal (`MUSIC` in `src/70-sound.js`, which is the
   pattern for another: the file is fetched as the page starts, read
-  when the sound starts, and the portal is silent without it).
+  when the sound starts, and the portal is silent without it); and
+  `vaporum.mp3`, three minutes of people talking by radio, copied
+  from that site, which is the pattern for a large one: marked
+  `late`, it is fetched only when a visitor first turns the sound
+  on, so it is not among the files `__dbg.loaded()` counts.
 - **A new folder needs a block in the web server's file too**, where
   a web server and not the site's own serves the files, as on this
   site's machine: `deploy/nginx.conf` has one for each folder, and
@@ -784,7 +789,7 @@ their own). Read the whole of the one they choose before starting.
   portal, look at the plan (`shots/directory.jpg` from
   `npm run test:papers`): the name is placed by rule, and may sit on
   another (`docs/DESIGN.md`, "Known shortcomings"). The test names
-  the five there are and must be changed with them. To move the
+  the six there are and must be changed with them. To move the
   stand, change `STAND` in `src/40-scene.js`, and the routes in
   `test/walk.json` that are stopped by it; the plan and its "You are
   here" go with it. Nothing on the plan may say that the tower comes
@@ -806,6 +811,22 @@ their own). Read the whole of the one they choose before starting.
   move, only stills, and must say so; `"cfg":{"reduced":true}` in a
   spec shows the place as a visitor who has asked for less motion
   gets it, with the pictures alone.
+- **Adding a portal touches more than its line** (learnt adding
+  Vaporum Base's, 28 December 2026). Besides what the top of
+  `src/60-portal.js` lists: the tests name the portals there are
+  (`test/door.json` and `test/door-still.json`, and the first also
+  counts the files that arrive; `test/papers.json`, the directory;
+  `test/sound.json`, how many portals have a sound, if it is given
+  one in `src/70-sound.js`, and what is heard at each that has a
+  file). The plaques over the arches that lead
+  nowhere take their words in turn, so a portal in an arch whose
+  plaque has been read says what that plaque was (`was` in its
+  line), or every later plaque moves along by one; the page will
+  not start if the word is not the one that was there. And
+  `npm run check` does not find a mistake in a shader: the page
+  starts, the console says "Shader Error", and that portal is not
+  drawn. A picture finds it, and so does `npm run test:pictures`.
+  (`out` is a word the shader language keeps for itself.)
 - **A shader that looks right here may not on a phone**, and the
   tests' browser, which draws in software, will not show it. One
   cause met: random numbers made from a sine multiplied by a large

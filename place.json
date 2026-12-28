@@ -12,7 +12,8 @@
     {"name": "Amagasa door", "p": [5.2, 0, -16.4], "yaw": 180},
     {"name": "Hainmoor door", "p": [16.4, 0, -5.2], "yaw": 90},
     {"name": "Nerathis door", "p": [16.4, 0, 5.2], "yaw": 90},
-    {"name": "Tallowwick door", "p": [5.2, 0, 16.4], "yaw": 0}
+    {"name": "Tallowwick door", "p": [5.2, 0, 16.4], "yaw": 0},
+    {"name": "Vaporum door", "p": [-10.4, 0, 16.4], "yaw": 0}
   ],
   "static": [
     {"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"},

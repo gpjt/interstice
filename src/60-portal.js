@@ -12,7 +12,8 @@
 // in static/pictures (docs/DESIGN.md says how they are made). Nothing else in
 // the scene changes: every niche is a portal waiting to happen. There are
 // forty-eight. The new one is on the directory's plan on the Concourse without
-// being drawn there (50-furnish.js): look at it, since its name is placed by rule.
+// being drawn there (50-furnish.js): look at it, since its name is placed by rule. The tests name the portals there
+// are, and must be told of it; AGENTS.md says which ("Adding a portal touches more than its line").
 //
 // What is seen through a portal is the one thing here in colour. It is a
 // picture of the place it leads to, a file beside the page, shown as if it
@@ -33,6 +34,8 @@ const PORTALS = [
   { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || 'https://hainmoor.gpjt.dev/', arrive: 'interstice-gate', back: 'Hainmoor door', bay: [0, 1, -1], number: 3, motto: 'saxa vetera', picture: 'hainmoor.jpg', glow: [0x7e9358, 0xc5c9c0], alive: { kind: 'mist', where: [[0.44, 0, 0, 0], [0.93, 0.92, 0.88, 0]] } },
   { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'interstice-door', back: 'Nerathis door', bay: [0, 1, 1], number: 709, motto: 'sub aquis', picture: 'nerathis.jpg', glow: [0x19b9a5, 0x1c5fae], alive: { kind: 'sea', where: [[0.44, 0.5, 0, 0]] } },
   { key: 'tallowwick', label: 'Tallowwick', href: PORTAL_HREF.tallowwick || 'https://tallowwick.gpjt.dev/', arrive: 'interstice-door', back: 'Tallowwick door', bay: [0, 2, -1], number: 91, motto: 'forum et fumus', picture: 'tallowwick.jpg', glow: [0xd9682f, 0xe6c65a], alive: { kind: 'fair', where: [[0.491, 0.8155, 1.46, 0.066], [0.235, 0.335, 0.665, 0.73], [0.402, 0.673, 0.542, 0.689]] } },
+  // was: what the plaque over this arch said while it led nowhere, for a portal put in after the plaques had been read (50-furnish.js).
+  { key: 'vaporum', label: 'Vaporum Base', href: PORTAL_HREF.vaporum || 'https://vaporum.gpjt.dev/', arrive: 'interstice-door', back: 'Vaporum door', bay: [0, 2, 2], number: 2000, motto: 'cras hesternum', picture: 'vaporum.jpg', glow: [0xf2b45e, 0x226581], was: 'Mislaid', alive: { kind: 'moon', where: [[0.498, 0.392, 0.915, 0.429], [0.459, 0.494, 0.484, 0], [0.512, 0.543, 0.9, 0.54]] } },
 ];
 const PORTAL_FADED = 0.17;                                 // how faded what is seen through a portal is: 0 as the picture is, 1 bare paper. The owner found them too bright as they were
 // A portal is as bright as that only from near by. The colour of a portal goes toward the paper as the visitor goes
@@ -64,9 +67,14 @@ const PORTAL_VIEW = [10, 7.5];                             // and how wide and h
 //          string and, between them, the two ends of the stretch that has clear sky behind it (all across), since the
 //          pennants in front of a building are moved less, so as not to bend the building; and then the two chimney
 //          tops (across, up, across, up).
+//   moon   A base on the Moon, seen from indoors: steam off the cups on two tables, a puff of gas let off now and then by
+//          a ship standing outside, and two lamps far off, one flashing twice and waiting, one coming and going slowly.
+//          where: the two lots of cups (across, up, across, up); then where the gas comes out (across, up) and the left
+//          edge of the window post in front of the ship (across), right of which none of it is drawn; and then the two
+//          lamps (across, up, across, up).
 // A picture that is taken or painted again needs its `where` looked at again. A visitor who has asked for less motion
 // gets every picture alone (ALIVE is 0). `npm run test:pictures` checks that each one moves, and that none does then.
-const ALIVE = { rain: 1, lake: 2, mist: 3, sea: 4, fair: 5 };
+const ALIVE = { rain: 1, lake: 2, mist: 3, sea: 4, fair: 5, moon: 6 };
 const portalViews = [];                                    // one a portal: { portal, material, came }
 
 const PORTAL_VERTEX = /* glsl */`
@@ -132,6 +140,16 @@ float smoke(vec2 p, vec2 from) {
   float body = exp(-pow((q.x - mid) / wide, 2.0)) * smoothstep(0.0, 0.01, h) * (1.0 - smoothstep(0.04, 0.11, h));
   return body * (0.3 + 0.7 * cloud(vec2(q.x * 55.0 + uTime * 0.2, h * 42.0 - uTime * 1.3)));
 }
+#elif ALIVE == 6
+// Steam off a cup, indoors, where the air is still: straight up, wavering a little, widening, and gone a hand's height up.
+float steam(vec2 p, vec2 from) {
+  vec2 d = (p - from) * vec2(1.333, 1.0); float h = d.y;
+  float mid = 0.003 * sin(h * 110.0 - uTime * 1.6 + from.x * 40.0) * smoothstep(0.0, 0.02, h), wide = 0.003 + 0.075 * h;
+  float body = exp(-pow((d.x - mid) / wide, 2.0)) * smoothstep(0.0, 0.006, h) * (1.0 - smoothstep(0.018, 0.055, h));
+  return body * smoothstep(0.25, 0.75, cloud(vec2(d.x * 80.0 + from.x * 9.0, h * 70.0 - uTime)));
+}
+// A lamp a long way off: a point of light, and a little glow round it.
+float lamp(vec2 p, vec2 at) { vec2 d = (p - at) * vec2(1.333, 1.0); float r = dot(d, d); return exp(-r / 0.00001) + 0.22 * exp(-r / 0.00007); }
 #endif
 void main() {
   vec3 ray = vPos - cameraPosition;
@@ -227,6 +245,23 @@ void main() {
   uv += uMove * hang * clear * tied * (0.6 + 0.4 * sin(uTime * 0.6 + uv.x * 5.0)) * vec2(0.0045 * sin(uv.x * 46.0 - uTime * 5.2 + 1.5 * sin(uTime * 1.3)), 0.002 * sin(uv.x * 71.0 - uTime * 7.0));
   vec3 seen = texture2D(uMap, uv).rgb;
   seen = mix(seen, vec3(0.97, 0.97, 0.95), uMove * 0.5 * min(1.0, smoke(uv, uWhere[2].xy) + smoke(uv, uWhere[2].zw)));
+#elif ALIVE == 6
+  vec3 seen = texture2D(uMap, uv).rgb;
+  // Steam off the cups.
+  seen = mix(seen, vec3(1.0, 0.98, 0.95), uMove * 0.55 * min(1.0, steam(uv, uWhere[0].xy) + steam(uv, uWhere[0].zw)));
+  // The ship outside lets off gas from a tank, every eleven seconds: a jet that shoots out to the left, widening as it
+  // goes, and is gone in about three seconds, as it would be with no air to hold it up. Each leans a little differently.
+  float turn = uTime / 11.0, which = floor(turn), age = fract(turn) * 11.0 / (2.5 + chance(which));
+  vec2 from = (uv - uWhere[1].xy) * vec2(1.333, 1.0), way = normalize(vec2(-1.0, 0.2 + 0.3 * chance(which + 0.5)));
+  float along = dot(from, way), across = dot(from, vec2(-way.y, way.x)), reach = 0.055 * sqrt(min(age * 3.0, 1.0));
+  float jet = exp(-pow(across / (0.0015 + 0.2 * max(along, 0.0)), 2.0)) * smoothstep(0.0, 0.004, along) * (1.0 - smoothstep(reach * 0.5, reach, along));
+  jet *= smoothstep(0.0, 0.05, age) * (1.0 - smoothstep(0.3, 1.0, age)) * (0.35 + 0.65 * smoothstep(0.3, 0.7, cloud(vec2(along * 150.0 - uTime * 2.5, across * 200.0 + which * 3.7))));
+  jet *= 1.0 - smoothstep(uWhere[1].z - 0.006, uWhere[1].z, uv.x);       // not over the window post, which is nearer than the ship
+  seen = mix(seen, vec3(0.95, 0.97, 1.0), uMove * 0.75 * jet);
+  // And the two lamps: the nearer flashes twice and waits, the further comes and goes slowly.
+  float beat = fract(uTime / 2.6);
+  float flash = smoothstep(0.0, 0.015, beat) * (1.0 - smoothstep(0.05, 0.08, beat)) + smoothstep(0.13, 0.145, beat) * (1.0 - smoothstep(0.18, 0.21, beat));
+  seen += uMove * (0.9 * flash * lamp(uv, uWhere[2].xy) * vec3(1.0, 0.32, 0.2) + 0.8 * pow(0.5 + 0.5 * sin(uTime * 1.7), 6.0) * lamp(uv, uWhere[2].zw) * vec3(1.0, 0.75, 0.35));
 #else
   vec3 seen = texture2D(uMap, uv).rgb;
 #endif

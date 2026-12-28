@@ -88,9 +88,19 @@ function soundAsked() { if (sound.ctx || !soundControls) return; dispatchEvent(n
 // until it has come, and if it never does, that portal is silent. Tallowwick's is a lute, from that site's owner, made
 // to be played round and round: its end runs straight into its beginning, with nothing laid over the join (the owner,
 // 18 December 2026: it did not click when that site's builder looped it).
-const MUSIC = { tallowwick: { file: 'tallowwick.mp3', loud: 1.1 } };       // loud: as for the portals' other sounds, below
+// Vaporum Base's (28 December 2026) is not music but is worked the same way: people out on the Moon's surface talking
+// to each other by radio, a beep after each has spoken. It is that site's own sound, heard there by a visitor who goes
+// outside (its static/sounds/radio-english.mp3, copied; its docs/sound says what is said and when). The owner suggested
+// it in place of a chime that did not work. It differs from the lute in three ways. It is a large file (564 kB), so it
+// is asked for only when the sound is first turned on (`late`), and not by everybody as the page starts. It is three
+// minutes long and mostly silence, so each time a visitor comes near it begins at one of its five conversations, by
+// chance, half a second before the first word (`from`, in seconds), and not always at the first. And the silences are
+// not left empty: that portal has a sound of the made kind under it as well (below).
+const MUSIC = { tallowwick: { file: 'tallowwick.mp3', loud: 1.1 }, vaporum: { file: 'vaporum.mp3', loud: 7.7, late: true, from: [1.5, 40.5, 72.5, 113.5, 164.5] } };       // loud: as for the portals' other sounds, below
+const musicAsked = (music) => fetch(wwwadStatic('sounds', music.file)).then((reply) => { if (!reply.ok) throw new Error('no ' + music.file); return reply.arrayBuffer(); });
 for (const music of Object.values(MUSIC)) {
-  const got = fetch(wwwadStatic('sounds', music.file)).then((reply) => { if (!reply.ok) throw new Error('no ' + music.file); return reply.arrayBuffer(); });
+  if (music.late) continue;
+  const got = musicAsked(music);
   arriving.push(got.then(() => true, () => false));
   music.bytes = got.catch(() => null);
 }
@@ -122,27 +132,32 @@ function startSound() {
   // their fullest), and could still hear nothing of Nerathis's through speakers: so bubbles rise there as well (gloop).
   // A portal with no line here has no noise. Tallowwick's has music instead (MUSIC, above), which he brought from that
   // site: a lute, played over and over while a visitor is near, and from its beginning when they come near again.
-  const voice = { palazzo: [520, 0.7, 0.22, 1.26], amagasa: [5200, 0.6, 0, 1], hainmoor: [320, 1.6, 0.11, 3.8], nerathis: [240, 2.2, 0.07, 3.67] };      // band, sharpness, how fast it swells and falls, how loud
+  // Vaporum Base's (28 December 2026) is the air being moved round a sealed building, steady, under the voices on its
+  // radio (MUSIC, above): the one portal with both. Its loudness was set by measuring, the air some 5 dB under the voices.
+  const voice = { palazzo: [520, 0.7, 0.22, 1.26], amagasa: [5200, 0.6, 0, 1], hainmoor: [320, 1.6, 0.11, 3.8], nerathis: [240, 2.2, 0.07, 3.67], vaporum: [380, 0.9, 0, 1.5] };      // band, sharpness, how fast it swells and falls, how loud
   for (const view of portalViews) {
-    const music = MUSIC[view.portal.key];
+    const key = view.portal.key, music = MUSIC[key], made = voice[key];
+    if (!music && !made) continue;
+    // What it lets through is as loud as `loud` says: the made sound's, where there is one. Music goes in by `into`, as
+    // does anything else that comes through (a bubble), and fades with distance as the rest does; where there is a made
+    // sound as well, `into` makes up the difference between the two loudnesses.
+    const gain = ctx.createGain(); gain.gain.value = 0; gain.connect(sound.out); gain.connect(sound.hall);
+    const loud = made ? made[3] : music.loud, into = ctx.createGain(); into.connect(gain);
+    const portal = { view, gain, loud, into, bubbles: key === 'nerathis', next: 0, music: null, playing: null, quiet: 0 };
+    sound.portals.push(portal);
     if (music) {
-      const gain = ctx.createGain(); gain.gain.value = 0; gain.connect(sound.out); gain.connect(sound.hall);
-      const into = ctx.createGain(); into.connect(gain);
-      const portal = { view, gain, loud: music.loud, into, music: null, playing: null, quiet: 0 };
-      sound.portals.push(portal);
+      into.gain.value = music.loud / loud; portal.from = music.from;
       // The file may not have come yet, or may never; and a browser that cannot read it says so here. Either way: silence.
+      if (!music.bytes) music.bytes = musicAsked(music).catch(() => null);
       portal.ready = music.bytes.then((bytes) => bytes && ctx.decodeAudioData(bytes.slice(0))).then((buffer) => { portal.music = buffer || null; }, () => {});
-      continue;
     }
-    if (!voice[view.portal.key]) continue;
-    const [freq, q, swell, loud] = voice[view.portal.key];
+    if (!made) continue;
+    const [freq, q, swell] = made;
     const src = ctx.createBufferSource(); src.buffer = sound.noise; src.loop = true; src.playbackRate.value = 0.6 + 0.5 * r();
     const band = ctx.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = freq; band.Q.value = q;
-    const breath = ctx.createGain(); breath.gain.value = 0.6; const gain = ctx.createGain(); gain.gain.value = 0;
+    const breath = portal.made = ctx.createGain(); breath.gain.value = 0.6;
     if (swell) { const lfo = ctx.createOscillator(); lfo.frequency.value = swell; const depth = ctx.createGain(); depth.gain.value = 0.4; lfo.connect(depth); depth.connect(breath.gain); lfo.start(); }
-    const into = ctx.createGain(); into.connect(gain);                        // for anything else that comes through it: it fades with distance as the rest does
-    src.connect(band); band.connect(breath); breath.connect(gain); gain.connect(sound.out); gain.connect(sound.hall); src.start();
-    sound.portals.push({ view, gain, loud, into, bubbles: view.portal.key === 'nerathis', next: 0 });
+    src.connect(band); band.connect(breath); breath.connect(gain); src.start();
   }
   // The robe: noise through two bands, a hiss of cloth and the weight of it, silent until the visitor moves (soundFrame).
   // A phone's own speaker is loudest just where the hiss is, and has little below it: the owner found the robe right on
@@ -366,8 +381,8 @@ function soundFrame(evenIfSilent) {
   for (const p of sound.portals) {
     const d = Math.hypot(P.x - p.view.at.x, P.z - p.view.at.z), near = Math.abs(P.gy - p.view.at.y) < 1 ? clamp(1 - (d - 1) / 6.5, 0, 1) : 0;
     p.gain.gain.setTargetAtTime(0.05 * p.loud * near * near, now, 0.25);
-    if (p.music && near > 0.01) {                          // music: round and round while someone is near, from its beginning
-      if (!p.playing) { p.playing = ctx.createBufferSource(); p.playing.buffer = p.music; p.playing.loop = true; p.playing.connect(p.into); p.playing.start(now + 0.05); }
+    if (p.music && near > 0.01) {                          // music: round and round while someone is near, from its beginning (or from one of its beginnings: `from` in MUSIC)
+      if (!p.playing) { p.playing = ctx.createBufferSource(); p.playing.buffer = p.music; p.playing.loop = true; p.playing.connect(p.into); p.playing.start(now + 0.05, p.from ? p.from[Math.floor(Math.random() * p.from.length)] : 0); }
       p.quiet = now + 2;
     } else if (p.playing && now > p.quiet) { p.playing.stop(); p.playing.disconnect(); p.playing = null; }      // and stopped a moment after they have gone, when it is no longer heard
     if (p.bubbles && near > 0.03 && now > p.next) {        // one, two or three together, and then a while with none
@@ -425,8 +440,10 @@ async function musicHeard() {
   for (const p of sound.portals.filter((portal) => portal.ready)) {
     await p.ready;
     if (!p.music) { said.push(p.view.portal.key + ': no music came'); continue; }
+    const under = p.made ? p.made.gain.value : 0; if (p.made) p.made.gain.value = 0;       // a made sound under the music would be heard in its place: hushed while this listens
     P.x = p.view.at.x; P.z = p.view.at.z; P.gy = p.view.at.y; await wait(1500); const near = (await soundListen(p.gain, 900)).db;
     P.x = 0; P.z = 0; P.gy = p.view.at.y + 7; await wait(2500); const far = (await soundListen(p.gain, 600)).db;
+    if (p.made) p.made.gain.value = under;
     said.push(p.view.portal.key + ': ' + Math.round(p.music.duration) + ' seconds of music, ' + (near > -70 ? 'heard' : 'not heard') + ' at its portal and ' + (far > -90 ? 'heard' : 'not heard') + ' away from it');
   }
   clearInterval(tick); [P.x, P.z, P.gy] = was;

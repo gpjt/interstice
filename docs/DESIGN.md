@@ -130,8 +130,8 @@ numbered).
 **The directory.** On the Concourse, in front of the balustrade round
 the eye and facing whoever arrives, is a reading stand with a plan on
 its sloping board: "A true plan of the Interstice: this floor only,
-corrected". It says which arch leads where. Each of the five portals
-is drawn in its own arch, heavier than the arches that lead nowhere,
+corrected". It says which arch leads where. Each of the portals
+(six, since 28 December 2026) is drawn in its own arch, heavier than the arches that lead nowhere,
 with its name and its number from the plaque over it beside it. The
 plan lies the way the place does: its north is north for whoever
 stands reading it, so the mark for a portal is in the direction of
@@ -139,7 +139,7 @@ the arch. A small mark says "You are here. (Also there.)".
 
 It is a plan of the one storey, and says what is on the others:
 beside it the tower is drawn from the side, a storey to a row. "This
-floor. Portals: five." "A gallery. Half a bridge. Portals: none."
+floor. Portals: six." "A gallery. Half a bridge. Portals: none."
 "The stacks. A desk. Portals: none." Those counts are true, and are
 counted from the portals there are. The owner asked for that (19
 December 2026): the plan showed one level and did not say so. Above
@@ -180,11 +180,56 @@ wind at Hainmoor's, and at Nerathis's deep water and bubbles rising.
 At Tallowwick's it is music: a lute, fifteen seconds of it, which
 that site's owner gave (18 December 2026), played over and over while
 a visitor is near and from its beginning when they come near again.
-It is the one sound here that is a file (`static/sounds/`, 124 kB);
+It was the one sound here that is a file (`static/sounds/`, 124 kB)
+until Vaporum Base's radio (below);
 the portal is silent until it has come. Its level was set by
 measurement to be as loud at its loudest as the sea at the Palazzo's,
 which the owner had found right. It was made to go round, and its end
 runs straight into its beginning with nothing laid over the join.
+At Vaporum Base's (28 December 2026) it is two things. Under
+everything, the air being moved round a sealed building, steady,
+made in the page as the others' sounds are. And over it, people out
+on the Moon's surface talking to each other by radio, a beep after
+each has spoken: that site's own sound, which a visitor there hears
+on going outside, copied from its repository
+(`static/sounds/radio-english.mp3` there at its commit `9c8ecf8`,
+`static/sounds/vaporum.mp3` here; its `docs/sound` says what is
+said and how it was made). It is a second file, 564 kB and 197
+seconds long, most of which is silence: five conversations with
+fifteen to twenty-five seconds between them.
+
+The first cut had a chime of two notes there instead, made in the
+page, and he was told it was the part least sure. The owner: "I
+agree that the two-note chime doesn't quite work" (whether he had
+listened to it on the server here, he did not say), and he
+suggested the radio, with a doubt: "it's from outside
+and the scene is inside, so maybe it doesn't work." What was said to
+him, and he agreed ("Sounds good!"): that the picture looks out
+through the glass at the ship and the far building, so the radio
+belongs to what is seen; that a portal's sound is a little of what
+is on its other side and not a recording of the spot in its
+picture; and that the voices of that place's lounge, which that
+site also has, would be the wrong choice here, since this place has
+voice chat and plain talk through an arch could be taken for
+visitors who are really there, where the radio's narrow sound and
+its beeps mark it as elsewhere. And four things about how it is
+used: the air stays under it and the chime goes, since by itself
+the radio would leave the portal silent for most people who pass;
+each time a visitor comes near it begins at one of its five
+conversations, by chance, and not always at the first; it is asked
+for only when a visitor first turns the sound on, being four and a
+half times the size of the lute, so nobody who keeps the sound off
+downloads it; and its level is set by measurement. At the arch the
+air measures -46 dB and the voices as they speak -41 to -43: under
+the rain (-40), the loudest portal, and over the sea at the
+Palazzo's (-44), which the owner found right. Like the other
+portals' sounds it also goes into the building's long echo, and he
+was told that this might blur speech. **He listened to it the same
+day, on a server here, and kept all of it:** "That works really
+well! The echo actually is quite atmospheric -- it would not make
+sense in-world on Vaporum, but it does in the context of sounds
+from it being heard in the Interstice." So the level and the echo
+are his, as the other portals' are.
 
 And a chant, far away, which comes for half a minute or a minute and
 is gone for a minute or more. It is John Dowland's "Flow, my tears"
@@ -228,7 +273,7 @@ seldom. They can be read at `git show 999c80b:src/70-sound.js`.)
 | Upper gallery | the west side of the middle gallery, looking across the well | yes |
 | Belvedere | the balcony outside the north wall, over the chasm | yes |
 | Broken bridge | on the bridge that sets out north from the middle gallery | yes |
-| Palazzo door, Amagasa door, Hainmoor door, Nerathis door, Tallowwick door | just inside each portal, back to it | no: each is where that site's portal to here should put people |
+| Palazzo door, Amagasa door, Hainmoor door, Nerathis door, Tallowwick door, Vaporum door | just inside each portal, back to it | no: each is where that site's portal to here should put people |
 
 ## Destinations
 
@@ -239,6 +284,7 @@ seldom. They can be read at `git show 999c80b:src/70-sound.js`.)
 | Hainmoor | `https://hainmoor.gpjt.dev/` | `interstice-gate` | lowest storey, east wall, left |
 | Nerathis | `https://nerathis.gpjt.dev/` | `interstice-door` | lowest storey, east wall, right |
 | Tallowwick | `https://tallowwick.gpjt.dev/` | `interstice-door` | lowest storey, south wall, left |
+| Vaporum Base | `https://vaporum.gpjt.dev/` | `interstice-door` | lowest storey, south wall, furthest right |
 
 Every one of the five sites now has a portal back to here (the owner
 said so on 18 and 19 December 2026 and gave the names), so each portal
@@ -256,9 +302,29 @@ as well, and were right there. A name that is wrong does no harm (the
 visitor lands at that site's first place), which is why it took
 walking to know.
 
+**Vaporum Base was added on 28 December 2026**, at the owner's
+asking: a base on the Moon in the year 2000, as 1979 imagined it. He
+named the arch: two to the right of Tallowwick's, whose plaque said
+"Mislaid". That site's portal to here is in its arrivals hall and
+its place beside it is "Interstice door", which is what this portal
+asks for. **Its portal does not yet ask for the place made for it
+here**: asked from outside on 28 December 2026, that site's page
+asked this one for `concourse`, so a visitor coming from there
+arrives at the mouth of the south bridge and not by the arch. It
+should ask for `vaporum-door`, once this portal is deployed; that is
+a change in that site's repository, and the owner has been told.
+Nobody has yet walked either way.
+
+The plaque over an arch that leads nowhere takes its words in turn
+from a list, so a portal put in such an arch would have moved every
+later plaque along by one: "Mislaid" to the next arch, and so on
+round the tower. So that it does not, a portal's line may say what
+its arch's plaque was (`was`), and that plaque's turn goes with it.
+The five first portals were there before the plaques, and have none.
+
 There are forty-eight bays that can hold a portal (four to a side on
 each of three storeys; the fifth, on the axis, is a balcony, a bridge
-or a window). Five are used. If there are ever more destinations than
+or a window). Six are used. If there are ever more destinations than
 bays, make the period taller (`STOREYS` in `src/40-scene.js`, and
 `TOWER_H`), and not by putting a portal where its copy can be seen. **To add a destination**, see the
 top of `src/60-portal.js`: one line there, a place by it in three
@@ -334,15 +400,16 @@ files, and a picture.
 
 ### The portal pictures
 
-Four of the five are pictures taken of the places they show; the
-fifth, Amagasa Street's, is painted here (below). A portal's picture
+Five of the six are pictures taken of the places they show; the
+other, Amagasa Street's, is painted here (below). A portal's picture
 need not be a true likeness: the owner's view (19 December 2026) is
 that it is this site's idea of the other place, as other sites'
 portals are theirs, and that it should give the feel of a quite
 different world, in colour, and not be in this site's ink.
 
-Each of the four is 896 by 672, taken on 17 December 2026 (Hainmoor's
-again on 22 December 2026, below) from that site's own
+Each of the five is 896 by 672, the first four taken on 17 December
+2026 (Hainmoor's again on 22 December 2026, and Vaporum Base's on 28
+December 2026, both below) from that site's own
 scene with its own picture tool, looking level from eye height with a
 field of view of 86 degrees top to bottom, which is what the numbers in
 `src/60-portal.js` (`PORTAL_DEPTH`, `PORTAL_VIEW`) assume. A picture
@@ -360,6 +427,7 @@ and for two of them something other than `"place":0`:
 |---|---|
 | `palazzo.jpg`, `tallowwick.jpg` (and `amagasa.jpg` until it was painted) | `"place":0,"pitch":0`: where a visitor arrives |
 | `hainmoor.jpg` | `"walk":[0.6,21],"yaw":2,"pitch":0,"part":0,"house":0,"t":100`, with `"cfg":{"clock":1205}` beside `"shots"`: on the path between two of the tall stones, the low ring ahead, the fog shut (below) |
+| `vaporum.jpg` | `"walk":[-8.92,-48.24],"yaw":62,"pitch":0,"under":15.4`: in the lounge at the top of that place's tower, looking west over a table and four chairs to the windows and the ship on its pad (below) |
 | `nerathis.jpg` | `"at":[0,6,30],"yaw":0`, with the log hidden as for Hainmoor. It was first taken without, and had that site's start-up log written across its top corner, still fading: the owner saw it in the portal. Retaken 18 December 2026 |
 
 **Hainmoor's was taken again on 22 December 2026**, because that
@@ -404,11 +472,28 @@ asked from outside afterwards, the public page was the build of
 commit `516204b` and the public picture the one in the repository,
 each byte for byte.
 
+**Vaporum Base's was taken on 28 December 2026.** The owner proposed
+a view when he asked for the portal, an upright picture of that
+place's lounge: round chairs with red cushions, a table with two
+cups on it, and through the window a ship standing on its pad on
+the Moon; and said that the picture was this site's to alter. It is
+the same view in the shape an arch here needs: four by three,
+level, from eye height, 86 degrees top to bottom, which shows the
+ship smaller and more of the room, with the ribs of the glass roof
+overhead and black sky between them. It was taken from a copy of
+that site's repository at its commit `9c8ecf8`, with nothing there
+touched; that site's tool takes a field of view. Seven other views
+were looked at first (where a visitor arrives, the arrivals window,
+the concourse, the lounge's bar, two of its other windows, and the
+glasshouse from outside). The place's own figures were not in the
+view. Its two colours without a picture are the amber of that floor
+and the teal of its cups.
+
 Amagasa Street's and Nerathis's picture hooks take no `fov`. In the
 copies, one line was added to each to take it
 (`if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); }`
 before the frame is drawn). Nothing remakes a picture when its site
-changes. Together the five are 421 kB (434 before Hainmoor's was retaken, and 540 before the painted one, which is smaller).
+changes. Together the six are 562 kB (the first five 421: 434 before Hainmoor's was retaken, and 540 before the painted one, which is smaller).
 
 Those two sites' pages fade their start-up log out, and the view in,
 over their first moments, and the picture tool they had drew its frame
@@ -462,6 +547,7 @@ comment above `ALIVE` there says what each number is.
 | Hainmoor | `mist` | mist blown from the left, which there is the west: banks of it along the skyline, so that the far stones come and go, and thinner wisps nearer; patches of it lying on the ground, crossing quickly when near and slowly when far (until 22 December 2026 the mist went more slowly and the other way, there was none on the ground, and gusts crossed the grass, which leaned: below) |
 | Nerathis | `sea` | the whole view swaying slightly, as through water; a web of light moving on the sea floor; shafts of light from above; the weed leaning; bubbles rising |
 | Tallowwick | `fair` | the string of pennants over the street fluttering; smoke from the two chimneys by the clock |
+| Vaporum Base | `moon` | steam off the cups on two of the tables; the ship outside letting off a jet of gas from a tank every eleven seconds, which widens and is gone in about three; a red lamp on the ship's gantry that flashes twice and waits; an amber one on the mast of a far building that comes and goes slowly |
 
 What to know before changing any of it:
 
@@ -485,7 +571,18 @@ What to know before changing any of it:
   roof's edge would bend with them.
 - **A visitor who has asked for less motion gets the pictures alone.**
   The movement is compiled out of the shader for them, not slowed.
-- **The owner watched all five and approved them** (19 December
+- **Vaporum Base's has been seen only in stills** (28 December
+  2026): they show the steam over the cups, the jet leaving the
+  tank and thinning, and each lamp lit on its gantry or mast, and
+  nothing about how any of it moves. The owner has not yet watched
+  it. Nothing of the jet is drawn right of the window post that
+  stands in front of the ship (the third number of its second set),
+  since the post is nearer than the ship. That place has no air
+  outside, which is why the jet spreads and is gone and does not
+  drift. All of it is placed in the picture and not the view, so in
+  the mirror beyond the picture's edge it is there again, as the
+  ship and the cups are.
+- **The owner watched the first five and approved them** (19 December
   2026, on his own machine, before they were deployed), with one
   change: the lake's glitter was made 30% dimmer than first drawn.
   The agent that built them saw stills only, which show that each
@@ -632,6 +729,24 @@ only way to judge the motion.
   `test:voice` showing as well that a visitor who has moved no
   slider is played voices at 65% of full; and the phone's menu was
   looked at open, clear of the plaque, both sliders reading 100%.
+- **The portal to Vaporum Base** (28 December 2026, the same
+  browser): the whole of `npm test` passed, run by itself with the
+  code as it is committed, `test:portal` walking into the sixth
+  portal and arriving by it. Looked at in pictures: the arch from in
+  front, close to, from one side and from the Concourse, with its
+  plaque, and the next arch's, which still says "Here, formerly";
+  the arch without its picture; the middle of its picture enlarged at three moments, for
+  the steam, the jet and the lamps; the directory's plan with the
+  sixth name on it. Measured: its sound at the arch, beside the
+  other five's, the air and the radio's voices each by itself; and
+  `test:sound` stands a visitor at the arch and hears the radio
+  there and not away from it. The owner then walked up to it on a
+  server here with the sound on ("That works really well!", said of
+  the portal with its radio; of what moves in the picture he said
+  nothing by itself). **Not checked:** how
+  it looks on a phone's graphics chip (a shader that is right here
+  may not be there, as the mist once was not), and the walk through
+  it either way on the deployed sites.
 - **Looked at in pictures**: the arrival view at a desktop size and at
   a phone's; each kind of bay close to; a portal from in front, from
   one side and from across the well, with its picture and without; the
@@ -830,11 +945,23 @@ Looked at since and done with (the owner, 19 and 20 December 2026):
   points of margin for its name, which is shrunk to fit; and a portal
   on an upper storey is drawn at its arch on this plan of the lowest,
   with "one up" or "two up" after its name. None of that has been
-  seen, since no such portal exists.
+  seen, since no such portal exists. **Under the south wall there
+  is no room for the line further out**: it would be off the sheet.
+  That was seen on 28 December 2026, when Vaporum Base's portal was
+  put in the last arch of the south wall. A name at the end of a
+  wall was then set further out whatever stood beside it, and this
+  one came out half off the sheet and across "You are here.", which
+  was written under that corner. Now such a name is set further out
+  only if the arch beside it is a portal too, and "You are here." is
+  written under the plan's other southern corner when a name has
+  its usual one. Still wrong, and not seen: two portals side by side
+  on one half of the south wall; and a portal in each of the south
+  wall's two end arches, when "You are here." would be under a
+  name.
 - **On a phone held upright the plan is wider than the screen** from
   as close as a visitor can get: a step back shows all of it. The
   owner has read it on a real phone (19 December 2026).
-- The five portals are on the north, east and south walls of the
+- The six portals are on the north, east and south walls of the
   lowest storey. The west wall and the two galleries above have none
   yet. Nothing depends on which arch a portal is in.
 - The outer faces of the far towers have no doors or windows (the
