@@ -863,8 +863,8 @@ only way to judge the motion.
 
 Things the owner has said he means to return to, kept here so that
 they are not lost. As of 28 December 2026 nothing on it is his to
-look at here. One thing is to be passed on, later; one waits on
-work elsewhere; and one is to be tried by people:
+look at here. One thing is to be passed on, later, and one waits on
+work elsewhere:
 
 - **Sliders for a site's own sound, under "Advanced" in the sound
   menu**: a suggestion for whoever keeps the template and core,
@@ -877,16 +877,27 @@ work elsewhere; and one is to be tried by people:
   was in, he logged it for later: "there may be other stuff we
   should do first." Not yet passed on.
 
-- **Someone who turns their microphone off and on is heard again**
-  (`wwwad-core` `39b4d7e`, deployed here and at Hainmoor by 28
-  December 2026: both public pages were the builds that have it).
-  No test in either site shows it; it is to be tried with two
-  devices.
-
 - **The Cartographer's figure** is to move out of the site, once the
   shared code lets each visitor, and so each bot, bring an avatar of
   its own (`AGENTS.md`, "A site should not know about bots at all").
-And one thing is done with, and kept here for what it leaves:
+And two things are done with, and kept here for what they leave:
+
+- **Someone who turns their microphone off and on is heard again**
+  (`wwwad-core` `39b4d7e`, deployed here and at Hainmoor by 28
+  December 2026: both public pages were the builds that have it).
+  No test in either site shows it. **Tried by the owner with two
+  devices on 28 December 2026, on both deployed sites, and it
+  works** ("That all worked!"): one speaks and is
+  heard, turns the microphone off and on, at once and after a
+  minute or more, and is heard again, each way round. Of Hainmoor
+  he added: "it seemed to take a second or two for the mic to come
+  back after the off/on, but it did come back (and Hainmoor is
+  noisy enough on its own that it can be hard to be sure)." Read in
+  the shared code, not measured: a listener plays a voice 0.12 to
+  0.4 seconds behind, so a wait longer than that is on the
+  speaker's side, where each turning-on asks the browser for the
+  microphone afresh and starts its echo cancelling and levelling
+  again.
 
 - **Voice chat, and the sound** (22 December 2026). The owner tried
   voice with a second person on the deployed site, and gave from it

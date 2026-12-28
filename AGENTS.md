@@ -81,8 +81,10 @@ owner.
     is sent and the server are as they were, and nothing of this
     site's own changed but the pin. No test here shows it (the voice
     test's one speaker presses the microphone once): it rests on
-    core's own test of four people speaking, and is to be tried with
-    two devices. Core also notes that nothing holds down how loud
+    core's own test of four people speaking, and on the owner's
+    trying it with two devices on both deployed sites (28 December
+    2026: "That all worked!"; `docs/DESIGN.md`, "To come back to").
+    Core also notes that nothing holds down how loud
     several voices are together, and that nobody has yet heard
     whether that matters.
 
