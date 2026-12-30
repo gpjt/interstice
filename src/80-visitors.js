@@ -30,6 +30,10 @@
 // ===========================================================================
 
 const VISITOR_MAX = 32;                                    // how many visitors are drawn at once
+// Where a figure sees from, in metres above its feet at its middle size: the eyes in its shadowed face, below. The view is
+// put there (90-walk.js, and `worn` at the foot of this file), so that two people who face each other each see the other
+// looking at them. Change it if the figure changes.
+const EYES = 1.62;
 const FIGURE_BODY = '#f5f0e4';                             // what every figure is washed with: the white among the colours a visitor can choose. null for bare paper
 const FIGURE_WASH = 0;                                     // how much of a visitor's own colour is laid in its place: 0 is none, 1 is all of it (which is strong)
 // Where else each figure is drawn: [east, up, south] in towers. The first is the tower the visitor is in.
@@ -77,7 +81,8 @@ function buildVisitors() {
       if (v.bot) put(v.x, v.y, v.z, v.yaw, 1.06, 1, null, 0);       // the Cartographer does not bob, and is the same size wherever he is
       else put(v.x, v.y + v.bob, v.z, v.yaw, v.s, v.tall, wash(v.colour), 0);
     }
-    if (walker.mode === 'walk') put(P.x, P.gy, P.z, P.yaw, 1, 1, net.present && net.colour ? wash(net.colour) : body, 1);      // the visitor themselves, everywhere but where they are
+    const mine = net.present && net.drawnAs ? net.drawnAs : { s: 1, tall: 1 };       // the size the others see this visitor at, once they have joined in
+    if (walker.mode === 'walk') put(P.x, P.gy, P.z, P.yaw, mine.s, mine.tall, net.present && net.colour ? wash(net.colour) : body, 1);      // the visitor themselves, everywhere but where they are
     figures.count = n; figures.instanceMatrix.needsUpdate = true; if (n) figures.instanceColor.needsUpdate = true;
     scholars.count = m; scholars.instanceMatrix.needsUpdate = true;
     return count;
@@ -90,6 +95,10 @@ const net = wwwadVisitors({
   camera, view: canvas, headHeight: 1.98,                  // names go this far above a figure's feet
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face
   draw: (list) => { others = list; return Math.min(list.length, VISITOR_MAX); },       // kept, and drawn with everything else (90-walk.js)
+  // The view is from the eyes of the figure the others see this visitor as: each visitor's is drawn a little larger or
+  // smaller than the next one's (v.s and v.tall, in paintFigures above), and `drawn` is how theirs is. The shared code calls
+  // this each time they come in. (`figure` is a figure of their own from a file, which this place does not take: never given.)
+  worn: (figure, drawn) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : { eye: EYES * drawn.s * drawn.tall }),
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing

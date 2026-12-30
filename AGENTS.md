@@ -125,6 +125,50 @@ owner.
     nothing is coloured would be a design question. It is also what
     the Cartographer's figure waits on (`docs/DESIGN.md`, "To come
     back to").
+  - Since later on 30 December 2026 `wwwad-core` is at `55b4e5f`
+    and `wwwad-walk` at `59b59ac`, by the template's `CHANGES.md`
+    at its `839a834` (the owner: "let's get everything including
+    the eye fix"). Avatars are still off. What it brought:
+    - **The view is from the figure's eyes.** Two people facing
+      each other each seemed to the other to be looking at the
+      ground: every view was from 1.68 m, while each visitor's
+      figure is drawn a little larger or smaller than the next
+      one's (`v.s`, `v.tall`). Now `EYES` in `src/80-visitors.js`
+      (1.62 m: the eyes in the figure's shadowed face) is where the
+      figure sees from at its middle size; `src/90-walk.js` begins
+      the view there; and `worn`, where that file calls
+      `wwwadVisitors`, puts it at `EYES * drawn.s * drawn.tall` each
+      time the visitor comes in, as the shared code says their
+      figure is drawn for everyone else. **Change `EYES` if the
+      figure changes.** A visitor alone, or watching, sees from 6 cm
+      lower than before. The visitor's own figure in the other
+      copies of the tower is drawn at that size too, once they have
+      joined in (`net.drawnAs`), and no longer always at the middle
+      one. Checked with two visitors joined in, two metres apart on
+      a level gallery floor, each looking level: each one's view was
+      at the height the other's page draws their eyes (1.67 m and
+      1.56 m above their feet), and in the two pictures the taller
+      sees the other's face a little below the middle and the
+      shorter a little above. No test of this site's checks it. Not
+      seen by a person yet. The Cartographer is a bot, drawn at one
+      size, and sees nothing: he is as he was.
+    - **A change of name or colour no longer turns the microphone
+      off** (the shared code's; nothing here).
+    - **The site can be opened to everyone**: a list of those kept
+      out in place of the list of those let in, so that anyone else
+      with a Google account may join in. **Nothing opens by
+      itself**: it is two settings on the machine, after this
+      update is there, and the owner's choice (he means to open it
+      for a blog post). `docs/DEPLOY.md`, "Opening the site to
+      everyone", has the lines, how to keep someone out, and what
+      it means: strangers can chat and speak, the list is all the
+      moderation there is, and the server's log then holds
+      strangers' addresses. **Those addresses are never to be
+      pasted into a conversation with an agent**, as keys are not.
+      Whoever is turned away is told "That Google account may not
+      join in here, so you are still watching."
+    `npm test` passed whole with all of this in. **The server and
+    the page go together**: it is deployed whole, with a restart.
   - Also in core since 26 December 2026 and not used here: a site
     may tell the voice code what lies between two people
     (`between`; `node_modules/wwwad-core/docs/VOICE.md`, "What lies
@@ -180,7 +224,8 @@ owner.
   `textContent` to show them.
 - **Keys never go in the repository, in the page, or in a conversation
   with an agent**: Google's client secret, the session secret, bot
-  keys. Nor does the list of people allowed to join in. They live in
+  keys. Nor does the list of people allowed to join in, or of those
+  kept out, or any address from the server's log. They live in
   files on the machine, outside the repository (`docs/DEPLOY.md`,
   `docs/PYTHONANYWHERE.md`). The same goes for a PythonAnywhere API
   token. Do
