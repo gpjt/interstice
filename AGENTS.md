@@ -105,7 +105,14 @@ owner.
     sizes it lay behind that box before the update too (worked out,
     not seen). **The server and the page go together** in this
     update: it is deployed whole, with a restart (`docs/DEPLOY.md`,
-    "Updating").
+    "Updating"). The owner ran that on both sites on 30 December
+    2026 ("Done!"); asked from outside the same day, the public
+    page was the build of this repository's head (`203a982`) byte
+    for byte. That shows the page; that the server was restarted
+    rests on his word, since a server with avatars off says nothing
+    new to a page. The owner then looked at both deployed sites
+    himself: "the arrow key changes are confirmed, as are the
+    changes to the Join dialog."
   - **Avatars (figures of a visitor's own, from a file) are in the
     shared code and are off here**: `place.json` has no `"avatars"`
     line, `build.mjs` does not list `wwwad-avatar.js`, and there is
