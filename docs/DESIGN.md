@@ -862,10 +862,27 @@ only way to judge the motion.
 ## To come back to
 
 Things the owner has said he means to return to, kept here so that
-they are not lost. As of 30 December 2026 nothing on it is his to
-look at here. One thing may be passed on, later; one waits on
-avatars; and one is decided against for now, and may be looked at
-again:
+they are not lost. As of 30 December 2026: one thing is to be
+built, later; one may be passed on, later; one waits on avatars; and
+one is decided against for now, and may be looked at again:
+
+- **A figure's head does not show whether its visitor is looking up
+  or down.** Found by the owner on 30 December 2026, trying the eye
+  heights with two devices on the deployed sites (the view is now
+  at the figure's own eyes, so two people facing each other meet
+  each other's gaze; "Tests passed OK"): "One issue is that in
+  neither of our sites does the pitch of someone's gaze alter how
+  their head looks -- we need to address that, but not right now".
+  So it is here, and on Hainmoor's list in that repository, and
+  nothing is built. What is known, read in the code and not tried:
+  this page already tells the server which way up or down its
+  visitor looks (`me` in `src/80-visitors.js` gives `P.pitch`), and
+  the shared code hands a site each visitor's `pitch`; but a figure
+  is one shape, drawn many at once and again in each copy of the
+  tower, with no head that can turn by itself (`buildVisitors`).
+  How far a hooded head tips is a design question for him. The
+  Cartographer is a bot's figure, and is another question.
+
 
 - **Sliders for a site's own sound, under "Advanced" in the sound
   menu**: a suggestion for whoever keeps the template and core,

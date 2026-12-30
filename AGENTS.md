@@ -169,6 +169,20 @@ owner.
       join in here, so you are still watching."
     `npm test` passed whole with all of this in. **The server and
     the page go together**: it is deployed whole, with a restart.
+    **Deployed, and the site is open** (30 December 2026). The
+    owner ran the update; asked from outside, the public page was
+    the build of this repository's head (`a9e99c9`) byte for byte.
+    He then ran the lines that open the site, here and at Hainmoor
+    (the file of those kept out "already existed from the previous
+    deployments", and is shared), and the log showed that "both
+    sites were started correctly" once it was asked after a pause.
+    He was asked to sign in with an account never on the list, and
+    to stand two devices facing each other; his answer: "Tests
+    passed OK." From now on strangers may be here, and **the
+    server's log holds their addresses: nothing from it is pasted
+    into a conversation**. What he found in trying it is in
+    `docs/DESIGN.md`, "To come back to": a figure's head does not
+    show which way up or down its visitor is looking.
   - Also in core since 26 December 2026 and not used here: a site
     may tell the voice code what lies between two people
     (`between`; `node_modules/wwwad-core/docs/VOICE.md`, "What lies

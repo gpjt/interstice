@@ -485,8 +485,11 @@ sudo journalctl -u interstice -n 30 --no-pager | grep -i 'join in'
 ```
 
 It should read `anyone with a Google account may join in, but for
-those listed in /etc/wwwad/blocked.txt`. Then try it with a Google
-account that was never on the list of friends.
+those listed in /etc/wwwad/blocked.txt`. **Give the service a few
+seconds after the restart before asking**: run at once, this prints
+nothing new, because the server has not yet started (found on 30
+December 2026). Then try it with a Google account that was never on
+the list of friends.
 
 What it means:
 
