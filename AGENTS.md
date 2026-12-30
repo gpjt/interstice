@@ -87,6 +87,51 @@ owner.
     Core also notes that nothing holds down how loud
     several voices are together, and that nobody has yet heard
     whether that matters.
+  - Since 30 December 2026 `wwwad-core` is at `081245f` and
+    `wwwad-walk` at `a6aa1fd`, by the template's `CHANGES.md` at
+    its `b021204` (the owner asked for the move, "but leave avatars
+    switched off"). What a visitor meets that is new: W, A, S and D
+    walk and the four arrow keys look, as dragging does (until now
+    the up and down arrows walked), and the hint, which is the
+    walking library's, says so; the box for joining in has the tick
+    "Show my position" and a "Cancel" button, as the You panel has,
+    and the cursor goes to the name box only for someone who has
+    given no name in this browser. `README.md` said the arrow keys
+    walk, and was changed; nothing else of this site's own spoke of
+    them. `npm test` passed whole on the new pins that day, and
+    the pictures of the box for joining in, the You panel and the
+    sound menu were looked at. On a phone the hint shows faintly
+    through the box for joining in, now behind the name box; by the
+    sizes it lay behind that box before the update too (worked out,
+    not seen). **The server and the page go together** in this
+    update: it is deployed whole, with a restart (`docs/DEPLOY.md`,
+    "Updating").
+  - **Avatars (figures of a visitor's own, from a file) are in the
+    shared code and are off here**: `place.json` has no `"avatars"`
+    line, `build.mjs` does not list `wwwad-avatar.js`, and there is
+    no `test:avatar`. Read in core's own tests: a server whose place
+    does not take them says nothing of them and refuses a file. To
+    turn them on is the owner's decision and a piece of work (the
+    template's entries from 28 December 2026 on, and
+    `node_modules/wwwad-core/docs/AVATARS.md`): how a figure in
+    colours of its owner's choosing is drawn in a place where
+    nothing is coloured would be a design question. It is also what
+    the Cartographer's figure waits on (`docs/DESIGN.md`, "To come
+    back to").
+  - Also in core since 26 December 2026 and not used here: a site
+    may tell the voice code what lies between two people
+    (`between`; `node_modules/wwwad-core/docs/VOICE.md`, "What lies
+    between two people"), so that a wall or a floor makes a voice
+    quieter or duller. Here a voice carries 24 m and the storeys are
+    7 m apart, so people on different floors hear each other as if
+    no floor lay between. Told of it on 30 December 2026, the
+    owner decided against it here for now: "I think that the
+    Interstice is open enough that sound has many possible routes
+    and so should not use it. But we can revisit"
+    (`docs/DESIGN.md`, "To come back to"). Do not build it unless
+    he asks. If he does: the numbers are his by ear, and a voice
+    made quieter is not made private: never say or suggest that it
+    is.
 
 ## Rules
 

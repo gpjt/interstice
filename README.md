@@ -45,8 +45,8 @@ npm run serve -- --port 8790
 ```
 
 Then open `http://localhost:8780/`. You are standing at the mouth of
-a bridge, facing the Concourse: W A S D or the arrow keys walk,
-dragging looks around. On a phone, the left thumb walks and the right
+a bridge, facing the Concourse: W A S D walk, the arrow keys or
+dragging look around. On a phone, the left thumb walks and the right
 looks. The loudspeaker at the top right turns the tower's sound on: it
 is off until you press it, and your browser remembers what you chose.
 The arrow beside it opens a menu with how loud the tower is and, once

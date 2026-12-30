@@ -862,9 +862,10 @@ only way to judge the motion.
 ## To come back to
 
 Things the owner has said he means to return to, kept here so that
-they are not lost. As of 28 December 2026 nothing on it is his to
-look at here. One thing is to be passed on, later, and one waits on
-work elsewhere:
+they are not lost. As of 30 December 2026 nothing on it is his to
+look at here. One thing may be passed on, later; one waits on
+avatars; and one is decided against for now, and may be looked at
+again:
 
 - **Sliders for a site's own sound, under "Advanced" in the sound
   menu**: a suggestion for whoever keeps the template and core,
@@ -875,11 +876,40 @@ work elsewhere:
   (`docs/REMAKE.md`, "The list"). Here the chant's loudness is
   perhaps the one number worth a slider. Reminded once that update
   was in, he logged it for later: "there may be other stuff we
-  should do first." Not yet passed on.
+  should do first." Not yet passed on. Since then the template has
+  advice of its own (its entry of 26 December 2026, "sliders for the
+  owner to balance a place's sounds", read on 30 December 2026),
+  which goes the other way: a temporary panel of the site's own,
+  shown only when asked for, nothing remembered, and "Do not put
+  your sliders into the shared menu". Told so, the owner kept it
+  pending (30 December 2026): "I think that we should keep our
+  sliders suggestion pending. I need to decide which direction I
+  prefer." So it is not passed on and not withdrawn.
 
 - **The Cartographer's figure** is to move out of the site, once the
   shared code lets each visitor, and so each bot, bring an avatar of
   its own (`AGENTS.md`, "A site should not know about bots at all").
+  The shared code this site is pinned to since 30 December 2026
+  (`wwwad-core` `081245f`) has avatars, and its notes say a site's
+  bots may send one. They are off here at the owner's asking ("we're
+  not going to enable that yet"), so this still waits: on his
+  turning them on, and on the bot's side, which is not this site's.
+  Put to him so on 30 December 2026: "Agreed re the cartographer."
+
+- **What a floor or a wall does to a voice: not here, for now.** The
+  shared code can be told what lies between two people (`between`;
+  `AGENTS.md`, under what is not yours to change, has where its
+  guide is). Here a voice carries 24 m and the storeys are 7 m
+  apart, so people on different floors hear each other as if no
+  floor lay between. Told of it, the owner (30 December 2026):
+  "Let's put the wall-aware sound on our list. Provisionally we
+  should do it for hainmoor's barrow, but I think that the
+  Interstice is open enough that sound has many possible routes and
+  so should not use it. But we can revisit". So it is on Hainmoor's
+  list (that repository's `docs/REMAKE.md`, "The list") and not
+  built here. Do not build it here unless he asks.
+
+
 And two things are done with, and kept here for what they leave:
 
 - **Someone who turns their microphone off and on is heard again**
