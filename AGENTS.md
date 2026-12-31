@@ -201,7 +201,11 @@ owner.
     phone's width, 390 and 360 px, both ways, with a second page
     watching so that the count showed: the row is one line and
     ends at 298 px. No test of this site's checks it; `npm test`
-    passed whole with it in.
+    passed whole with it in. **Deployed and checked by the owner**
+    (31 December 2026, commit `1d5db4d`), here and at Hainmoor:
+    "the privacy link is in the right place and goes to the right
+    URL. Checked both signed in and as a watcher on both desktop
+    and mobile."
     **That page says it lists everything the site keeps, logs,
     stores in a visitor's browser or sends to anyone** (read
     against this site and the shared code on 30 December 2026,
