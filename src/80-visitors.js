@@ -99,6 +99,7 @@ const net = wwwadVisitors({
   // smaller than the next one's (v.s and v.tall, in paintFigures above), and `drawn` is how theirs is. The shared code calls
   // this each time they come in. (`figure` is a figure of their own from a file, which this place does not take: never given.)
   worn: (figure, drawn) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : { eye: EYES * drawn.s * drawn.tall }),
+  privacy: 'https://wwwad.gpjt.dev/privacy.html',         // the owner's privacy page, for all his sites: a "Privacy" link ends the row of buttons at the foot of the page
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing

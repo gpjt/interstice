@@ -183,6 +183,36 @@ owner.
     into a conversation**. What he found in trying it is in
     `docs/DESIGN.md`, "To come back to": a figure's head does not
     show which way up or down its visitor is looking.
+  - **A link to the privacy page ends the row of buttons** (31
+    December 2026: `wwwad-core` at `0ff39b7`, by the template's
+    `CHANGES.md` at its `80ed4d2`; `wwwad-walk` is as it was). The
+    owner has a privacy page for all his World-wide WAD sites,
+    https://wwwad.gpjt.dev/privacy.html, kept in a repository of
+    its own that is not this one's to change. Its address is
+    `privacy` where `src/80-visitors.js` calls `wwwadVisitors`; the
+    shared code makes the link, "Privacy", last in the row at the
+    foot of the page, for a watcher (beside "Sign in with Google")
+    and for someone who has joined in (after Chat, the count of
+    watchers and You). It opens in a tab of its own and the page it
+    opens is not told where from. It takes its colours from the
+    page's own (`--wwwad-panel`, `--wwwad-dim`), so nothing of it
+    is coloured. With no address there is no link. Only the page's
+    side of core changed: the server is as it was. Looked at on a
+    phone's width, 390 and 360 px, both ways, with a second page
+    watching so that the count showed: the row is one line and
+    ends at 298 px. No test of this site's checks it; `npm test`
+    passed whole with it in.
+    **That page says it lists everything the site keeps, logs,
+    stores in a visitor's browser or sends to anyone** (read
+    against this site and the shared code on 30 December 2026,
+    twice, at the owner's asking). So a change here that alters
+    any of that (a new host a file is fetched from, something more
+    remembered in the browser, avatars turned on, a bot let in) is
+    to be raised with the owner as a change to that page too; a
+    move of the pins likewise, and
+    `node_modules/wwwad-core/docs/PRIVACY.md` is core's own list
+    to read against. Nothing in the place may say that anything is
+    private that is not.
   - Also in core since 26 December 2026 and not used here: a site
     may tell the voice code what lies between two people
     (`between`; `node_modules/wwwad-core/docs/VOICE.md`, "What lies
