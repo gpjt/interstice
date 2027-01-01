@@ -400,7 +400,10 @@ files, and a picture.
   portals", below).
 - **Walking** is the shared library `wwwad-walk`, unchanged. Seeing
   other people, names, sign-in, chat and the server are `wwwad-core`.
-- **Visitors** are robed figures in ink, all of them white. A
+- **Visitors** are robed and cowled figures in ink, all of them
+  white. The cowl is open at the front on a face that is all
+  shadow, its point hangs behind, and it tips as its visitor looks
+  up and down ("Decisions", below). A
   visitor's colour is on the name over their head. A bot is drawn as
   the Cartographer (below).
 
@@ -749,6 +752,25 @@ only way to judge the motion.
   for the test tools alone (one site's browser tests at a time on a
   machine): `npm test` passed whole on it, and the page it builds is
   the one already deployed.
+- **The cowl, and the head that tips** (1 January 2027, the same
+  browser; "Decisions", below). `npm run test:gaze` passed, in two
+  browsers against the real server: one visitor looks twenty degrees
+  up, sixty down and level, and the other's page is told each and
+  tips her figure's head as far about a neck that stays put, and no
+  further than 34 degrees. `npm test` passed whole with it in (exit
+  0). Looked at in pictures, with three stand-in figures looking up,
+  level and down: from the front, a quarter, the side and behind at
+  two and a half metres, close to at one metre, turned eight ways,
+  from eight metres along a bridge (where the look shows little),
+  and the four stops of `?tour=gaze` at a desktop's shape and a
+  phone's. The owner looked at those stops on the working copy,
+  served to his own device: "That is just right! Let's go with
+  that." **Not checked:** the head moving, which only stills have
+  shown (it should ease to a new angle as the other person's view
+  moves); two real people on two devices; and the solid ink of the
+  shadow on a real phone's graphics chip, though it is one line of
+  the shader and uses no random numbers. Nothing about it changes
+  what a page sends: the look was already sent.
 - **Voice, and the sound under the shared loudspeaker** (22 December
   2026, the same browser): `npm run test:voice` passed, in two
   browsers against the real server. It shows that the loudspeaker
@@ -895,27 +917,10 @@ only way to judge the motion.
 ## To come back to
 
 Things the owner has said he means to return to, kept here so that
-they are not lost. As of 30 December 2026: one thing is to be
-built, later; one may be passed on, later; one waits on avatars; and
-one is decided against for now, and may be looked at again:
-
-- **A figure's head does not show whether its visitor is looking up
-  or down.** Found by the owner on 30 December 2026, trying the eye
-  heights with two devices on the deployed sites (the view is now
-  at the figure's own eyes, so two people facing each other meet
-  each other's gaze; "Tests passed OK"): "One issue is that in
-  neither of our sites does the pitch of someone's gaze alter how
-  their head looks -- we need to address that, but not right now".
-  So it is here, and on Hainmoor's own list, which its agent keeps,
-  and nothing is built. What is known, read in the code and not tried:
-  this page already tells the server which way up or down its
-  visitor looks (`me` in `src/80-visitors.js` gives `P.pitch`), and
-  the shared code hands a site each visitor's `pitch`; but a figure
-  is one shape, drawn many at once and again in each copy of the
-  tower, with no head that can turn by itself (`buildVisitors`).
-  How far a hooded head tips is a design question for him. The
-  Cartographer is a bot's figure, and is another question.
-
+they are not lost. As of 1 January 2027: one may be passed on,
+later; one waits on avatars; and one is decided against for now, and
+may be looked at again. (A fourth, a figure's head that shows where
+its visitor looks, was built on 1 January 2027: "Decisions", below.)
 
 - **Sliders for a site's own sound, under "Advanced" in the sound
   menu**: a suggestion for whoever keeps the template and core, to
@@ -1107,6 +1112,32 @@ Choices that someone might otherwise undo by accident.
   drawing of a hand as the example (18 December 2026): short strokes
   in bundles, overlapping, at angles that drift. `uStroke`, `uPatch`,
   `uLean` and `uSwerve` in `src/10-ink.js` are how loose it is.
+- **A figure's head is a cowl, and it tips with its visitor's view**
+  (1 January 2027). The owner found, with two devices on the
+  deployed site, that nobody's head showed whether they were looking
+  up or down (30 December 2026). The head was then a round hood with
+  a dark patch for a face, one shape with the robe. It was made a
+  mesh of its own that tips about the neck as far as the visitor
+  looks, to 34 degrees either way (the template's number; a visitor
+  can look 77). Shown that in views of three stand-in figures, it
+  read from the front and hardly at all from the side, since a round
+  head has no front in profile; a hood with a point behind was
+  offered beside it, and the owner saw a cowl in it: "I actually
+  read the peak as more of a cowl, and that might actually work
+  well." Of the first cut of that: "the front still looks like a
+  black square painted onto a round front to the face. Can we make
+  it clearer that it's a gap, with a face invisible due to shadows?
+  I'm thinking rounding the outline, and having some small amount of
+  'cloth' visible inside". So the cowl is built from its rim back
+  to its point: an oval opening with a drawn rim, a band of its own
+  cloth in light hatching just inside, deeper hatching behind that,
+  and then solid ink, which is the one place in the tower where the
+  paper is covered outright (hatching here never closes up). His
+  answer: "That is just right! Let's go with that." The views he
+  chose from are kept: `?tour=gaze` after the address. The round
+  head is gone. The Cartographer keeps his own head, hat and beard,
+  and does not tip: he is a bot's figure (whether a bot sends a
+  look at all was not looked into).
 - **The portals are a little faded** (`PORTAL_FADED` in
   `src/60-portal.js`), and the colour they spill on the floor is
   light. At full strength the owner found they stood out too much.

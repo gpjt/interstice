@@ -278,13 +278,11 @@ owner.
       of a visitor's own tips its head as its wearer looks up and
       down, and is shown level in the You panel's frame. The server
       is as it was, but for its checker of such files.
-    Passed over on the way, and not taken: the template's entry "31
-    December 2026: a figure's head tips with its visitor's view",
-    which is the template's own figure and its own test
-    (`test/gaze.cjs`). It is the template's answer to what is on this
-    site's list (`docs/DESIGN.md`, "To come back to": a figure's head
-    does not show whether its visitor is looking up or down), and the
-    place to start when the owner takes that up. **Nothing of all
+    Passed over on the way then: the template's entry "31 December
+    2026: a figure's head tips with its visitor's view", which is
+    the template's own figure and its own test. This site's figures
+    tip their heads since later that day, in their own way ("Show
+    where each visitor is looking", under "Rules"). **Nothing of all
     this changes what the site keeps, logs, stores in a browser or
     sends to anyone**: a tour makes no connection and remembers
     nothing, and the address is only rewritten in place.
@@ -331,6 +329,20 @@ owner.
   open the page at views of it, and not a description of it. It is
   built in for good when they have looked and said it is right.
   "Showing the owner", below, has how.
+- **Show where each visitor is looking** (the owner, 30 December
+  2026 and 1 January 2027). People read each other's gaze. A
+  figure's head is a cowl, open at the front on a face that is all
+  shadow, and it tips about the neck as far as its visitor looks up
+  or down, to 34 degrees either way (`headAt`, `NECK` and
+  `NECK_MOST` in `src/80-visitors.js`); the owner chose the cowl
+  over a round head because it shows from the side and from behind
+  as well, and it shows which way a figure faces. Keep both true if
+  the figure changes: a head with a front, that tips. `EYES` there
+  is the middle of the cowl's opening, and the view is from it.
+  `npm run test:gaze` checks that a page is told and that the head
+  tips as far; it cannot say how it looks, and `?tour=gaze` after
+  the address is the view to judge that from. The Cartographer is a
+  bot's figure and does not tip.
 - **After any change to what is solid or what can be stood on, run the
   walking routes** (`npm run test:walk`), and add a route for anything
   new that people can walk on or bump into.
@@ -451,6 +463,7 @@ npm run test:papers      # what the Cartographer's papers say on a given day and
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: the loudspeaker works the tower's own sound, and a voice gets from one to the other, from the correct side
+npm run test:gaze        # two browsers and the real server: one looks up and down, and the other's page tips the figure's cowl as far
 npm run test:tour        # the tour's bar and its stops, at a desktop's shape and a phone's; change its two specs in test/ when the tours change
 ```
 
@@ -537,7 +550,10 @@ npm run shot -- '{"cfg":{"manual":true,"server":null},"eval":["__dbg.drawVisitor
 
 An entry is what `src/80-visitors.js` draws from: where the figure
 stands, the way it faces in radians, its size, and its colour. Add
-`bot:true` to one and it is drawn as the Cartographer. Every figure
+`pitch` to one, in radians up from level, and its head tips; add
+`bot:true` and it is drawn as the Cartographer. A stop of a tour can
+draw such figures too (`figures`, at the top of `src/70-tour.js`),
+which is how the owner is shown them. Every figure
 is drawn white whatever its colour (the owner, December 2026): the
 colour shows on the name over a visitor's head, which only a server
 puts there, so it is not in such a picture.
@@ -586,7 +602,12 @@ with a bar at the foot: two arrows to the tour's other stops, the
 stop's name (press it to come back to the view, from its start), and
 a way out. The bar is in ink like the rest of the page, with no
 accent: it is not part of the place, and the rule about colour
-covers it all the same. **The tour called `tower` is two stops for
+covers it all the same. A stop can also stand figures in the view
+(`figures`): stand-ins that nobody else sees, for judging how
+visitors look without a second device. **The tour called `gaze`**
+is three of them looking up, level and down, from the front, the
+side, behind and along a bridge: the views the owner chose the cowl
+from, kept for the next change to the figure. **The tour called `tower` is two stops for
 the tests** (`npm run test:tour`), where a visitor arrives and a view
 from the middle storey. It is not a tour of the place, and the place
 needs none: the owner asked whether every site was to have one "as
@@ -605,7 +626,10 @@ In the order you will come to them:
   have just built. If their device cannot reach this machine at all,
   send pictures (`npm run shot`) and say that a link would be better.
   **For this owner it is settled** (1 January 2027): the working
-  copy is served on the site's usual port at this machine's address
+  copy is served on the site's usual port, or on another that is
+  free if a working copy of another site has it (8790 was used when
+  Tallowwick's had 8780: say which in the message, and never stop
+  another agent's server), at this machine's address
   on his private network, as his other sites' working copies are,
   and he opens the links from his own devices ("Yes, that works
   well"). Find that address on the machine (it is the one the other
@@ -985,6 +1009,8 @@ uses what an earlier one defines.
   a picture from `static/pictures/`. There are no lights: see the next.
 - `src/10-ink.js` **how everything is drawn**: one shader that lays
   down hatching and outlines in ink on paper. Its top says how.
+  Hatching never closes up; the one kind of surface that is all ink
+  (`style: 3`) is the shadow inside a figure's cowl.
 - `src/20-build.js` the shapes: `makeBuilder` and its `quad`, `box`,
   `hexa`, `solid`, `floor`, and `archedWall`, `rail`, `flight`,
   `lathe`. Read its top: it says what makes a thing solid and what
@@ -1015,7 +1041,8 @@ uses what an earlier one defines.
   the page's address ("Showing the owner", above). It must stay
   before `src/80-visitors.js` in the order of the names.
 - `src/80-visitors.js` how other people, the visitor's own copies and
-  the Cartographer are drawn, and the join to the shared visitors code.
+  the Cartographer are drawn (a body and a head that tips, two
+  meshes), and the join to the shared visitors code.
 - `src/85-voice.js` the join to the shared voice chat and sound
   controls: "Voice", above.
 - `src/90-walk.js` the places, the join to the walking library,
@@ -1141,6 +1168,15 @@ their own). Read the whole of the one they choose before starting.
   other at all. Nothing in this page can mend that, since the server
   decides whose voice is sent to whom. The owner was told when voice
   was added (22 December 2026).
+- **A curved thing made by hand must say truly which way it faces**
+  (`normals` on a `quad`). A round thing is inked where it turns
+  away from the eye, which is read from those directions: where
+  they are wrong, a patch facing the visitor is taken for the edge
+  and filled with ink. The cowl's were first guessed from its
+  rings' sizes, and it had a black patch on its back when tipped;
+  they are now worked out from where the corners are (`band` in
+  `src/80-visitors.js`). Look at such a thing turned every way, and
+  tipped, close to.
 - Drawing a thing does not make it solid, and does not make it a floor.
   `b.box` is neither unless told `{ solid: true }`; `archedWall` and
   `rail` are solid unless told `{ solid: false }`; only `b.floor` and

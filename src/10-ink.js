@@ -7,6 +7,8 @@
 //             shade the builder gives it (the underside of a gallery, the back
 //             of a niche), and from how far away it is: distance bleaches
 //             everything toward bare paper, which is all the sky there is.
+//             One kind of surface is all ink, whatever its tone (style 3):
+//             the shadow inside a figure's cowl, and nothing else.
 //   Hatching. Tone is laid down as lines: one set for light shadow, a second
 //             crossing it for deeper, a third for the darkest. The lines are
 //             fixed to the surface (they are worked out from the surface's own
@@ -67,7 +69,7 @@ const inkUniforms = {
 const INK_VERTEX = /* glsl */`
 attribute vec3 aOffset;        // which copy of the tower this is: where its corner is
 attribute vec4 aEdge;          // how far this corner is from each inked edge of its face, in metres
-attribute vec4 aParam;         // shade to add; style (0 plain, 1 balusters, 2 paving); turn of the hatching; 1 for a round thing
+attribute vec4 aParam;         // shade to add; style (0 plain, 1 balusters, 2 paving, 3 shadow so deep that it is all ink); turn of the hatching; 1 for a round thing
 varying vec3 vPos; varying vec3 vN; varying vec2 vUv; varying vec4 vEdge; varying vec4 vParam;
 varying vec3 vTint;            // a figure's own colour, washed over the paper it is drawn on; less than nothing for "none"
 void main() {
@@ -208,6 +210,7 @@ void main() {
   float h2 = lines(dot(uv, d2) + sway.y * uSwerve, dot(uv, vec2(-d2.y, d2.x)), smoothstep(0.4, 0.74, tone) * 0.44, quick.x);
   float h3 = lines(dot(uv, d3) + sway.z * uSwerve, dot(uv, vec2(-d3.y, d3.x)), smoothstep(0.66, 0.96, tone) * 0.68, quick.z);
   float hatch = 1.0 - (1.0 - h1) * (1.0 - h2) * (1.0 - h3);
+  if (style > 2.5) hatch = max(hatch, 0.97);                 // worked over until no paper is left: the inside of a hood
 
   // The outline: ink within a line's width of an inked edge, in pixels, heavier close to.
   vec4 e = vEdge / max(fwidth(vEdge), vec4(1e-6));

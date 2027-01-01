@@ -49,6 +49,9 @@
 //                                and when the words are pressed, as #clock= after the address does when the page opens, and runs on from
 //                                there. The sheet and the sphere are there at once; the chant takes it up when the phrase being sung is
 //                                over. A stop that gives none leaves that clock as it is, so it carries on from the stop before
+//   figures: [[x, z, heading, up], ...]   people who are not there: a figure is drawn at each spot, on the stop's floor, facing `heading`
+//                                and looking `up` degrees from level, for judging how figures look without a second device. They are
+//                                gone at the next stop. They are drawings only: they have no names, and nobody else sees them
 //
 // For your own pictures of a stop (`npm run shot`), a shot names it: {"out":"shots/try.jpg","tour":"tower.gallery"}. With
 // "address":"?tour=tower" beside "shots" in the spec the page is opened at that address, as a link opens it, so the tour
@@ -60,8 +63,9 @@
 // drawn) must be able to make what it would have built by then. (A spec that gives "cfg":{"clock":N} holds the time of day
 // still at N whatever a stop says: leave it out of a spec that is to show a stop's own `clock`.)
 //
-// The two stops here are for the tests, which need something to step between: where a visitor arrives, and a view from an
-// upper storey. They are not a tour of the place, and the place needs none. Make a tour when there is something to show the
+// The two stops of `tower` are for the tests, which need something to step between: where a visitor arrives, and a view from
+// an upper storey. They are not a tour of the place, and the place needs none. `gaze` is the views the owner chose the figures'
+// cowl from, kept for the next change to the figure. Make a tour when there is something to show the
 // owner, and take it out again if the trial is dropped. test/tour.json and test/tour-phone.json check these two
 // (npm run test:tour): change them if these change.
 // ===========================================================================
@@ -69,6 +73,14 @@ const TOURS = {
   tower: [
     ['arrival', 'On arriving', 0, 7.5, 0, 0, { under: 0.4 }],       // the first of PLACES: the Concourse, the directory and the sphere
     ['gallery', 'The upper gallery', -15.4, 0, 270, -8, { under: STOREY + 0.4, tall: [-14.9, 0, 270, -3] }],       // across the well from the middle storey: the long flights, and the copies of the tower above and below
+  ],
+  // A figure's cowl tips as its visitor looks up and down (80-visitors.js; the owner chose it from these views, 1 January
+  // 2027). Three stand-ins: looking up as far as a head goes, level, and down as far.
+  gaze: [
+    ['front', 'Up, level, down', 0, 6.9, 0, -2, { under: 0.4, figures: [[-0.8, 4, 180, 34], [0, 4, 180, 0], [0.8, 4, 180, -34]] }],
+    ['side', 'From the side', 0, 6.9, 0, -2, { under: 0.4, figures: [[-0.8, 4, 90, 34], [0, 4, 90, 0], [0.8, 4, 90, -34]] }],
+    ['behind', 'From behind', 0, 6.9, 0, -2, { under: 0.4, figures: [[-0.8, 4, 0, 34], [0, 4, 0, 0], [0.8, 4, 0, -34]] }],
+    ['far', 'From along a bridge', 13, 0, 90, -3, { under: 0.4, figures: [[5.2, 0.7, 180, 34], [5.2, 0, 180, 0], [5.2, -0.7, 180, -34]] }],
   ],
 };
 
@@ -89,7 +101,7 @@ const tour = (() => {
 // The shot tool's shots are the same shape, which is how one row serves a picture and a tour.
 function tourView(row) {
   const more = row[6] || {}, tall = more.tall && camera.aspect < 1, v = tall ? more.tall : row.slice(2, 6);
-  return { walk: [v[0], v[1]], yaw: v[2], pitch: v[3] || 0, under: more.under, t: more.t, clock: more.clock, zoom: (tall ? more.tall[4] : more.zoom) || 1 };
+  return { walk: [v[0], v[1]], yaw: v[2], pitch: v[3] || 0, under: more.under, t: more.t, clock: more.clock, zoom: (tall ? more.tall[4] : more.zoom) || 1, figures: more.figures || [] };
 }
 // The view of a stop named as an address names it ('tower.gallery'), or null. For the test hooks in 90-walk.js. If that
 // tour is the one open, the tour goes to the stop as it does for a visitor, so that the bar in the picture, and the address,
@@ -108,6 +120,7 @@ function tourGo(step) {
   if (v.t !== undefined) clock = v.t;
   if (v.clock !== undefined) clockReads(v.clock);
   camera.zoom = v.zoom; camera.updateProjectionMatrix();
+  others = v.figures.map(([x, z, heading, up]) => ({ x, y: groundAt(x, z, v.under), z, yaw: heading * PI / 180, pitch: (up || 0) * PI / 180, s: 1, tall: 1, bob: 0, colour: '#ffffff' }));       // the stop's stand-ins (80-visitors.js draws them)
   $('tourName').textContent = row[1]; $('tourCount').textContent = (tour.at + 1) + ' of ' + n;       // the words are this file's own, and are put in as text
   const address = new URL(location.href); address.searchParams.set('tour', tour.name + '.' + row[0]);       // only the tour's part of the address changes
   history.replaceState(null, '', address);
