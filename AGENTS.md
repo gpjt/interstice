@@ -51,16 +51,20 @@ the tests, the shared tools) that is wrong, misleading or missing, add
 it there as you meet it, leaving out what is true only of the owner's
 own machines. After a deployment, or any other whole piece of work
 that added to it, tell the owner what is new in it and ask them to
-share it with the template's owner. **There is no such file at
-present.** Everything in it had been given to the template's keeper
-(its first six sections on 18 December 2026, which were answered that
-day, and the two later items on 22 December 2026, with the second set
-of voice notes), and on 22 December 2026 the owner had it taken out,
-so that nothing is sent twice. It can be read with
+share it with the template's owner. **There is one at present, begun
+afresh on 1 January 2027**: what taking the tours into this site
+found ("Showing the owner", below). The owner has been told of it;
+when he has passed it on and says so, take it out, so that nothing
+is sent twice. The file before it had all been given to the
+template's keeper (its first six sections on 18 December 2026, which
+were answered that day, and the two later items on 22 December 2026,
+with the second set of voice notes), and on 22 December 2026 the
+owner had it taken out. That one can be read with
 `git show 2b5c011:TEMPLATE-NOTES.md`, which is also the form to
 follow: each item says what happened, what it rests on, and one thing
-that would have prevented it. When there is something new, start the
-file afresh with the new entries only, and tell the owner.
+that would have prevented it. When there is something new and no
+file, start the file afresh with the new entries only, and tell the
+owner.
 
 `TEMPLATE-VOICE-NOTES.md` is the same kind of thing, kept apart, for
 what is found about voice chat and the sound controls. **There is no
@@ -245,6 +249,40 @@ owner.
     `node_modules/wwwad-core/docs/PRIVACY.md` is core's own list
     to read against. Nothing in the place may say that anything is
     private that is not.
+  - Since 1 January 2027 `wwwad-core` is at `e7389ac` and
+    `wwwad-walk` at `6ef3ccb`, by the template's `CHANGES.md` at its
+    `42723fe` (its two newest entries, "1 January 2027" and "31
+    December 2026, last": tours, "Showing the owner", below). What
+    the pins brought besides:
+    - **The shot tool fails on an error in the page's console.**
+      three.js says there that a shader would not compile, and then
+      draws the scene without whatever wore it, so a picture with a
+      hole in it was passing. Nothing of this site's failed on it:
+      the only error its console has under test is the connection to
+      a server that is not there, which the tool leaves out.
+    - **A spec for the shot tool may give `"address"`**, what follows
+      the page's name in the address it is opened at, and
+      `{"reload": true}` among its expressions loads the page again.
+      The tour's tests use both.
+    - **A touch numbered below zero is a touch like any other** (the
+      walking library's). An iPhone's numbers for touches are
+      reported to be sometimes negative, and there a second thumb on
+      one side took over from the first. `npm run test:page` checks
+      it. Not tried on an iPhone here.
+    - In core and of no effect here while avatars are off: a figure
+      of a visitor's own tips its head as its wearer looks up and
+      down, and is shown level in the You panel's frame. The server
+      is as it was, but for its checker of such files.
+    Passed over on the way, and not taken: the template's entry "31
+    December 2026: a figure's head tips with its visitor's view",
+    which is the template's own figure and its own test
+    (`test/gaze.cjs`). It is the template's answer to what is on this
+    site's list (`docs/DESIGN.md`, "To come back to": a figure's head
+    does not show whether its visitor is looking up or down), and the
+    place to start when the owner takes that up. **Nothing of all
+    this changes what the site keeps, logs, stores in a browser or
+    sends to anyone**: a tour makes no connection and remembers
+    nothing, and the address is only rewritten in place.
   - Also in core since 26 December 2026 and not used here: a site
     may tell the voice code what lies between two people
     (`between`; `node_modules/wwwad-core/docs/VOICE.md`, "What lies
@@ -266,6 +304,11 @@ owner.
   code. After any change to how the place looks, render pictures and
   look at them (`npm run shot`, below). Say what you saw, and say so if
   you could not look.
+- **Make it easy for the owner to look too.** When they say to try
+  something that can be seen, what comes back from you is links that
+  open the page at views of it, and not a description of it. It is
+  built in for good when they have looked and said it is right.
+  "Showing the owner", below, has how.
 - **After any change to what is solid or what can be stood on, run the
   walking routes** (`npm run test:walk`), and add a route for anything
   new that people can walk on or bump into.
@@ -386,6 +429,7 @@ npm run test:papers      # what the Cartographer's papers say on a given day and
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: the loudspeaker works the tower's own sound, and a voice gets from one to the other, from the correct side
+npm run test:tour        # the tour's bar and its stops, at a desktop's shape and a phone's; change its two specs in test/ when the tours change
 ```
 
 Run browser tests one at a time. Several at once, drawing without a
@@ -422,7 +466,9 @@ npm run shot -- '{"w":1000,"h":640,"shots":[{"out":"shots/a.jpg","place":0},{"ou
 `place` is an index into `PLACES`; `walk` puts the visitor at `[x, z]`
 facing `yaw` degrees (0 north, 90 west, 180 south, 270 east); `pos` and
 `look` put a free camera anywhere: `look` is the point it looks at,
-not a direction. `"ui":0` leaves the buttons out. The
+not a direction. `"ui":0` leaves the buttons out. A shot may also
+name a stop of a tour, give a time for the page's clock, or bring the
+view nearer: the top of `src/70-tour.js` has those. The
 same tool runs expressions in the page: see the top of
 `node_modules/wwwad-core/test/tools/shot.cjs`.
 
@@ -469,6 +515,187 @@ puts there, so it is not in such a picture.
 To find the numbers for a spot, walk there in `npm run serve` with
 `#position=on` after the address (`http://localhost:8780/#position=on`).
 A line at the top gives `x, y, z yaw degrees`.
+
+## Showing the owner
+
+The owner cannot review a place by reading what you say you built,
+any more than you can by reading code. The way of working that has
+served best, in the sites made from the template this one began as
+(taken into this site on 1 January 2027, at the owner's asking):
+
+1. The owner says what they would like, or you suggest something and
+   say briefly what you would do. Once they have said to try it, or
+   to build what was their own idea, that is the go-ahead: do not ask
+   twice.
+2. **You build the least that shows it, look at it yourself, and send
+   links** that open the page at views of it, with what you make of
+   it.
+3. They look, usually on a phone, and say what they think. You change
+   it and they load the same links again, as often as it takes.
+4. When they say it is right, it is finished properly (tests, notes)
+   and it stays. Until then it is a trial. "That is right" is not
+   "commit it" ("Rules").
+
+The links are there to get the two of you standing in the same spot.
+What is said there can go anywhere. An owner who starts on another
+idea while looking at this one is doing what the views are for: go
+with them, and do not hold them to the question you asked.
+
+This is for whatever one visitor can see or hear. For sign-in,
+putting the site on the web or a fix to a test, a test's result or a
+plain account is the answer. For what visitors see and hear of each
+other (whether two figures' eyes meet, how a voice carries), give the
+owner a short script for two devices: what to do on each, in order,
+and what should then be seen or heard.
+
+**What is here for it.** A tour is a list in `src/70-tour.js` and a
+view is a row of it, a stop; the top of that file says all that a
+stop can hold. `?tour=tower.gallery` after the page's address opens
+the page there, alone (no connection for presence, chat or voice),
+with a bar at the foot: two arrows to the tour's other stops, the
+stop's name (press it to come back to the view, from its start), and
+a way out. The bar is in ink like the rest of the page, with no
+accent: it is not part of the place, and the rule about colour
+covers it all the same. **The tour called `tower` is two stops for
+the tests** (`npm run test:tour`), where a visitor arrives and a view
+from the middle storey. It is not a tour of the place, and the place
+needs none: the owner asked whether every site was to have one "as
+some kind of ritual", and the answer is no. Make a tour when there
+is something to show, and take it out if the trial is dropped.
+
+In the order you will come to them:
+
+- **How the owner will look at work in progress** is settled first.
+  Which network the machine is opened to is the owner's decision,
+  **and the address is theirs: do not write it in the repository**,
+  nor the machine's name. `README.md`, "Looking at work as it is
+  made", has how the working copy is served to another device
+  (`npm run serve -- --host` and an address). Before you send a
+  first link, check that the server answers at it, with the page you
+  have just built. If their device cannot reach this machine at all,
+  send pictures (`npm run shot`) and say that a link would be better.
+  **For this owner it is settled** (1 January 2027): the working
+  copy is served on the site's usual port at this machine's address
+  on his private network, as his other sites' working copies are,
+  and he opens the links from his own devices ("Yes, that works
+  well"). Find that address on the machine (it is the one the other
+  sites' servers listen at); do not guess it, and do not write it
+  down here. The server is one you start and so one you stop; see
+  whether it is still running before sending a link in a later
+  session.
+- **One question at a time, and the smallest thing that settles it.**
+  One lamp hung in one arch settles how a lamp looks in ink, and the
+  galleries are then lit with a lamp that is known to be right.
+  Forty lamps hung first are expensive to think again about. Small
+  is not rough: the one lamp must be finished enough to judge what
+  standing under it is like.
+- **Decide where the owner will stand as you decide what to build.**
+  Ask yourself from where the thing will be judged, and what must be
+  in view together for that. It often changes what you build.
+  Sometimes what is to be judged is going from one spot to another
+  (up a flight, through a portal's arch, round the well to where the
+  tower is seen to repeat), and no view from one spot shows it:
+  start the owner where the movement starts, and say what to do.
+- **Choose the views that help them judge it.** Every stop is there
+  because it helps the owner judge something. Sometimes that is one
+  stop; a walk through a new part of the place may be twelve. Do not
+  make a tour because this file says to: a plaque moved a little is
+  one link to a stop that is there already, and a sentence. **A
+  place in the Places menu is where a visitor is put, and often no
+  view of the thing**: choose each stop as a view, and look at its
+  picture. (A corner of the top gallery that seemed a fine place to
+  look down the well from was a pier filling the screen.) For a
+  thing nobody can walk close to, and here that is most of what is
+  across the well or in a copy of the tower, a stop can bring the
+  view nearer (`zoom`). What is far off is drawn more plainly, and
+  brought near it is still the plain drawing.
+- **Nearly every stop here needs its floor** (`under`): with none, a
+  visitor is put on the highest floor at that spot, which is the top
+  gallery or a flight passing overhead. And it must be within the
+  tower's one period: the page refuses to start with a stop above
+  it, since the climb comes round.
+- **Something that moves goes by one of two clocks here, and a stop
+  can set either.** The pictures in the portals, and the ink's own
+  slight drift, go by the page's own clock, which starts when the
+  page opens: a stop's `t` puts it a second or two before the moment
+  worth seeing, and the owner sees that at once, and again by
+  pressing the stop's name. The loose sheet, the armillary sphere's
+  rings and which phrase of the chant is sung go by the time of day,
+  so that every visitor sees them together: a stop's `clock` puts
+  this visitor's there (as `#clock=` after the address does when the
+  page opens), and the sheet and the sphere are there at once. The
+  chant takes it up only when the phrase being sung is over, and
+  nobody has listened to that. The Cartographer's papers go by the
+  date, which `#day=` in the link sets and a tour keeps. If you make
+  something new that moves, have it go by one of these two, and see
+  that all that depends on the moment agrees when it is played
+  again.
+- **Let the owner try a choice with their own hands.** Where the
+  question is which of two looks better, or how much of something is
+  right (a weight of line, a size, a speed), a switch or a slider on
+  the page, for a while, answers it faster than rounds of pictures:
+  the sliders in the sound menu do this for how loud voices and the
+  tower are ("Voice", below). Show the number it is at, so that they
+  can send it back to you. A setting in the address
+  (`?tour=tower.gallery&rail=thin`) is kept from stop to stop, so
+  two links can show the two ways. When the choice is made, write
+  the number into the code and take the control out. (This page
+  reads no such setting now: every trial switch it had was taken
+  out in December 2026, each number left as built.)
+- **Look at every stop yourself before you send it**, as the owner
+  will see it: with the bar, and at a phone's shape as well as a
+  desktop's.
+
+  ```
+  npm run shot -- '{"w":390,"h":780,"touch":true,"mobile":true,"address":"?tour=tower","shots":[{"out":"shots/try.jpg","tour":"tower.gallery"}]}'
+  ```
+
+  See that the thing is in the view at all, and not under the bar: a
+  good view of the Concourse is the wrong link if a flight of steps
+  stands between it and what you changed. Run the tests that bear on
+  the change too (`npm run test:walk` after a change to what is
+  solid). The owner should not be the first to find that a trial is
+  broken. And say what you could not judge: a still picture does not
+  show movement, and nothing here can hear.
+- **Send the links, and say what you make of it.** The owner has a
+  collaborator who has looked, and not only a builder. Say what
+  changed and what did not, give each link whole with what to look
+  for, and say what you think. If a choice is left, or you are
+  unsure of something, say what. Like this (the address and the
+  tour are made up):
+
+  > The mist in Hainmoor's portal now crosses in twelve seconds,
+  > where it took twenty. Nothing else has changed.
+  >
+  > http://192.0.2.10:8780/?tour=mist.close
+  > The portal from just inside the east gallery. Press the name to
+  > see the bank come in from the left again.
+  >
+  > http://192.0.2.10:8780/?tour=mist.concourse
+  > The same from the Concourse, which is about how far off most
+  > visitors will first see it, and where it is washed paler.
+  >
+  > Close to, I think twelve reads as weather and not as a loop.
+  > From the Concourse I am less sure that it can be seen to move at
+  > all. I have only seen stills, a second apart: does it move
+  > enough for you from there?
+
+  Do not find a doubt to fill the space. Sometimes the whole message
+  is one link and "I think we have it." For a long tour, send the
+  link to its start and perhaps two stops worth going straight to.
+- **When the owner says something is wrong, keep everything that was
+  right**: what they had agreed to, and the stop and the moment they
+  looked from, so that they compare like with like. If they tell you
+  where they stood when they saw a fault (`#position=on` after the
+  address shows it), make that the first stop of what you send back.
+- **Afterwards**, keep the tours that show something the owner
+  agreed to, and say in `docs/DESIGN.md`, with the thing itself,
+  which link shows it (`?tour=tower.gallery`). Take out those of
+  trials that were dropped, and change `test/tour.json` and
+  `test/tour-phone.json` if the stops they name have gone. **A tour
+  on the published site can be opened by anyone who has its
+  address**: it shows them the place alone, which they could see
+  anyway, and nothing more.
 
 ## Pictures, models and sounds
 
@@ -754,6 +981,9 @@ uses what an earlier one defines.
   set; the owner's ears are the only test of whether it is any good.
   It has no button: the shared loudspeaker turns it on and off
   (`playSound`; "Voice", above).
+- `src/70-tour.js` tours: views for the owner to look at, opened by
+  the page's address ("Showing the owner", above). It must stay
+  before `src/80-visitors.js` in the order of the names.
 - `src/80-visitors.js` how other people, the visitor's own copies and
   the Cartographer are drawn, and the join to the shared visitors code.
 - `src/85-voice.js` the join to the shared voice chat and sound
@@ -856,6 +1086,19 @@ their own). Read the whole of the one they choose before starting.
   calls a hook that presses it (`soundAsked` in `src/70-sound.js`,
   which `__dbg.soundCheck`, `musicHeard` and `chantHeard` begin
   with); a new one must do the same, or it measures silence.
+- **There are two clocks, and three things called `clock`.** The
+  page's own clock counts seconds since the page opened (`clock` in
+  `src/90-walk.js`; `__dbg.clock` for the tests, which is the
+  template's name for it; a shot's `"t"` and a stop's `t` set it): the portals'
+  pictures and the ink go by it. The time of day is the other
+  (`liveClock` in `src/50-furnish.js`): the loose sheet, the sphere
+  and the chant go by it, and `#clock=` in the address, `"clock"` in
+  a spec's `cfg` and a stop's `clock` all mean that one
+  (`__dbg.timeOfDay()` reads it). A spec that gives `"cfg":{"clock":N}`
+  holds the time of day still, whatever a stop says.
+- **A tour's stop with no `under` is on the top gallery**, as a
+  picture's `walk` is (above). The stop's other framing for an
+  upright screen (`tall`) is on the same floor as the stop.
 - **Earshot does not know that the tower comes round.** Everyone is
   drawn again in the towers above, below and beside, and the server
   measures how far apart two people are in the one tower. So someone

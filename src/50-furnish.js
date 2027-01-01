@@ -239,6 +239,7 @@ function drawDeskMap(g, W, H, r) {
 const clockAsked = (hash, now) => { const asked = new URLSearchParams(hash.replace(/^#/, '')).get('clock'); return asked !== null && /^\d+(\.\d+)?$/.test(asked) ? +asked - now : 0; };
 let clockShift = clockAsked(location.hash, Date.now() / 1000);      // seconds this visitor's clock is ahead of the true one
 const liveClock = () => Date.now() / 1000 + clockShift;
+const clockReads = (n) => { clockShift = n - Date.now() / 1000; };      // put this visitor's clock to n, to run on from there: what #clock= does as the page opens. For a stop of a tour (70-tour.js), and the tests
 const wallClock = () => (TEST && typeof TEST.clock === 'number' ? TEST.clock : liveClock());
 
 // --- the armillary sphere keeps the song's time -------------------------------------------------------

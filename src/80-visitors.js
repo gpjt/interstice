@@ -91,7 +91,7 @@ function buildVisitors() {
 
 // Who is here, their names and what they say, the panel that asks for a name, and the chat: the shared code.
 const net = wwwadVisitors({
-  url: TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
+  url: tour ? null : TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a tour is walked alone (70-tour.js); a test can name a server, or say there is none
   camera, view: canvas, headHeight: 1.98,                  // names go this far above a figure's feet
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face
   draw: (list) => { others = list; return Math.min(list.length, VISITOR_MAX); },       // kept, and drawn with everything else (90-walk.js)

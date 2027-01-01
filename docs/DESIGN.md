@@ -716,6 +716,33 @@ only way to judge the motion.
   `test:portal`. The thirty-nine walking routes were recorded once, and
   each result was compared with a figure worked out beforehand from the
   plan (the figure is in each route's name).
+- **Tours, for the owner to look at work as it is made** (1 January
+  2027, the same browser; `AGENTS.md`, "Showing the owner").
+  `?tour=tower` after the address opens the page alone at a view,
+  with a bar to step between views. It is the means and not a tour
+  of the place: the one list, `tower`, has two stops for the tests
+  (`?tour=tower.arrival`, where a visitor arrives, and
+  `?tour=tower.gallery`, across the well from the middle storey).
+  `npm run test:tour` passed, opened by a real address at a desktop's
+  shape and a phone's: the bar, each stop on its own storey, the
+  address following the stop with the rest of it kept, the page
+  loaded again at the stop, no connection for presence, chat or
+  voice, a shot that names a stop, a time and a nearer view asked
+  for by a shot, the top storey, the time of day set by a stop, and
+  on a phone the stop's other framing and a bar that fits. Its
+  pictures were looked at, at both shapes, with the bar in them, and
+  a view brought twice as near read as
+  a closer drawing would (the plaques across the well can be read in
+  it). Tried once besides, with the page's frames running: a stop on
+  the middle storey holds, and so does a stop's zoom through a
+  change of the window's size. `npm test` passed whole (exit 0) on
+  the pins that came with it (`wwwad-core` `e7389ac`, `wwwad-walk`
+  `6ef3ccb`). The owner opened both links from the working copy,
+  served to his own device, the same day: "Looks good!" (which
+  device was not said). **Not known:** the cure for a touch
+  numbered below zero has not been tried on an iPhone here; and a
+  picture that gives a time (`"t"`) from a walking view is now taken
+  at that time, where it was taken a sixtieth of a second after it.
 - **Voice, and the sound under the shared loudspeaker** (22 December
   2026, the same browser): `npm run test:voice` passed, in two
   browsers against the real server. It shows that the loudspeaker

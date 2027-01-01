@@ -1,0 +1,10 @@
+{"w":390,"h":780,"touch":true,"mobile":true,"address":"?tour=tower.gallery","tol":0.02,"eval":[
+{"js": "['a link to one stop opens there; on a screen taller than it is wide, at the stop\\'s other framing, on the same storey', [...document.getElementById('tourHere').children].map((e) => e.textContent).join(', '), __dbg.P.x, __dbg.P.z, __dbg.P.gy]", "expect": ["a link to one stop opens there; on a screen taller than it is wide, at the stop's other framing, on the same storey", "The upper gallery, 2 of 2", -14.9, 0, 7]},
+{"js": "['the bar fits the screen', (() => { const bar = document.getElementById('tour').getBoundingClientRect(); return bar.left >= 0 && bar.right <= innerWidth && bar.bottom <= innerHeight; })(), [...document.querySelectorAll('#tour button, #tour a')].every((b) => b.getBoundingClientRect().height >= 40)]", "expect": ["the bar fits the screen", true, true]},
+{"js": "['the hint gives way to the bar, and nothing of the chat is under it', getComputedStyle(document.getElementById('hint')).display, document.getElementById('chat').getBoundingClientRect().height]", "expect": ["the hint gives way to the bar, and nothing of the chat is under it", "none", 0]},
+{"js": "(document.getElementById('tourNext').click(), ['next: on arriving, which has one framing for every screen', __dbg.P.x, __dbg.P.z, __dbg.P.gy, __dbg.zoom])", "expect": ["next: on arriving, which has one framing for every screen", 0, 7.5, 0, 1]}
+],"shots":[
+{"out":"shots/tour_gallery_phone.jpg","tour":"tower.gallery","ui":1},
+{"out":"shots/tour_gallery_near_phone.jpg","tour":"tower.gallery","zoom":2,"ui":1},
+{"out":"shots/tour_arrival_phone.jpg","tour":"tower.arrival","ui":1}
+]}

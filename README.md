@@ -113,6 +113,32 @@ npm run build
 To find the coordinates of a spot, stand on it with `#position=on`
 after the address: `http://localhost:8780/#position=on`.
 
+### Looking at work as it is made
+
+`npm run serve` answers this machine alone. To look from a phone, or
+from any other machine, as your agent works, which is how a place
+gets built quickest, serve it at an address of this machine's that
+the other device can reach:
+
+```
+npm run serve -- --host 192.0.2.10
+```
+
+with your machine's address in place of that one. If the machine is on
+a private network you trust, use its address there. `--host 0.0.0.0`
+listens on every network the machine is on, which is more than a
+phone in the same room needs. Leave it running: after each change the
+agent builds the page again, and you load it again. If you do not
+know which address to use, tell your agent where the page is running
+and how your phone gets onto the network, and ask it to help.
+
+Your agent will send you links that open the page at a view of what
+it has just made: `?tour=tower` after the address opens the first of
+a few views, with nobody else there and arrows to step through them
+(`src/70-tour.js`, and "Showing the owner" in `AGENTS.md`). The tour
+called `tower` has two views only, which the tests use; others come
+and go with whatever is being tried.
+
 ## Portals
 
 There are six: to the Palazzo Lariano, Amagasa Street, Hainmoor,
@@ -176,6 +202,8 @@ a list of friends, or everyone but a list of those you keep out.
   leads to.
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
+- `src/70-tour.js` tours: views the page can be opened at, alone, for
+  looking at work as it is made.
 - `deploy/`, `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` running it for
   real.
 - `docs/DESIGN.md` what the place is.

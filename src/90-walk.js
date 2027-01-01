@@ -106,6 +106,7 @@ async function main() {
   window.__boot('ready'); document.body.dataset.ready = '1';
   walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card and nothing to press
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
+  if (tour) tourBegin();                                    // the address asked for a tour: its bar, and its first view (70-tour.js)
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame(t); });
@@ -116,12 +117,21 @@ async function main() {
 // Never set on the published page.
 function installDebug() {
   window.__dbg = {
-    // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.
+    // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, { pos: [x, y, z], look: [x, y, z] },
+    // or { tour: 'tower.gallery' } for a stop of a tour (70-tour.js), which is then the view the owner is shown by that name.
+    // With any of them, t: seconds puts the page's clock there first, for a picture of something that moves at a moment of it,
+    // and zoom: times brings the view nearer. With a stop that has a time of its own, after: seconds is that much later than it:
+    // the start, the middle and the end of something are then three shots of one stop, and its time is written down once.
+    // (The time of day is another clock: "cfg":{"clock":N} in a spec holds it still, and a stop may set it, with `clock`.)
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
-      if (s.t !== undefined) clock = s.t;
-      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]); walker.setMode('walk'); update(0.016); }
-      else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
+      if (s.tour) { const stop = tourShot(s.tour); if (!stop) throw new Error('no such stop of a tour: ' + s.tour); if (stop.clock !== undefined) clockReads(stop.clock); delete stop.clock; s = Object.assign(stop, s); }
+      if (s.after) s.t = (s.t || 0) + s.after;
+      const step = 0.016;                                  // a walking view moves the body on by one frame, and the clock with it
+      if (s.t !== undefined) clock = s.place !== undefined || s.walk ? s.t - step : s.t;
+      camera.zoom = s.zoom || 1;                            // a view that asks for none is at 1, whatever the one before was. Before the towers are chosen and the view is sized, which both read it (draw, and resize or the line below)
+      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]); walker.setMode('walk'); update(step); }
+      else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(step); }
       else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); inkUniforms.uTime.value = clock; for (const fn of animated) fn(clock, 0); }
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else resize();
       draw();
@@ -130,6 +140,9 @@ function installDebug() {
     // Drive the real body in a straight line and report where it ends up. The height is given within the tower's one period, as it is everywhere else.
     walk: (from, to, speed, under) => { const r = walker.walkLine(from, to, speed, under); r.y = +withinTower(r.y).toFixed(2); keepWithinTower(); return r; },
     P, PLACES, THREE, scene, camera, renderer, net, keys, floorAt: groundAt, portalLeaving: () => portalWays.leaving,
+    get clock() { return clock; },                          // the page's own clock, in seconds: what a stop of a tour, or a shot's t, sets
+    get zoom() { return camera.zoom; },                     // how near the view is brought: 1 unless a stop or a shot says otherwise
+    timeOfDay: () => liveClock(), TOURS,                    // the other clock, which a stop's `clock` and #clock= set (50-furnish.js); and the tours' lists, so that a test can give a stop a time of day and take it away again
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
     drawVisitors: (list) => { others = list; return paintFigures(); },      // for a picture with figures in it and no server
     // The files that arrive after the page (00-setup.js): settled when every one has come or been given up. The tools that
@@ -169,7 +182,7 @@ function installDebug() {
       const period = (y) => typeof y !== 'number' || (y >= 0 && y < TOWER_H);      // each is listed for the periods above and below as well: count it once
       return { within: far.map((v) => +v.toFixed(2)), floors: floors.filter((f) => period(f.y) && inIt(f)).length, solids: colliders.filter((c) => period(c.y0) && inIt(c)).length, storeyTakes: +(32 * STOREY / (looseAt(100).y - looseAt(132).y)).toFixed(3), climbedOne: +(looseY(30, 0) - looseY(30, 1)).toFixed(3), climbedTwo: +(looseY(30, 0) - looseY(30, 2)).toFixed(3), climbed: LOOSE.climbed };
     },
-    clockAsked, clockReads: (n) => { clockShift = n - Date.now() / 1000; }, soundListen, musicHeard, chantHeard, chantWhen, chantEpisode, gloop, ownSound: sound, soundStart: soundAsked, soundPlaying, soundFrame: () => soundFrame(true), tread,
+    clockAsked, clockReads, soundListen, musicHeard, chantHeard, chantWhen, chantEpisode, gloop, ownSound: sound, soundStart: soundAsked, soundPlaying, soundFrame: () => soundFrame(true), tread,
     // Voice chat and the sound controls (85-voice.js), for the shared voice test, which looks for them under these names: read
     // when asked for, since they are made after these hooks could be. The tower's own sound is `ownSound`, above.
     get voice() { return voice; }, get sound() { return soundControls; },
