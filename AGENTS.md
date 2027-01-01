@@ -16,6 +16,34 @@ This file is for any coding agent. If the owner gives you a rule for
 this project, or you learn something the next agent will need, add it
 here.
 
+**This site has an agent of its own, and Hainmoor is not that
+agent's** (the owner, 1 January 2027). Until then one agent kept
+this site and Hainmoor together, which is why these notes and
+`docs/DESIGN.md` so often speak of the two at once ("here and at
+Hainmoor"). On that day the owner gave each site its own: "From now
+on you keep only the Interstice; the original session keeps
+Hainmoor. Do not change anything in Hainmoor's repository, and read
+it only when I ask." So:
+
+- Hainmoor is another site, as the Palazzo or Tallowwick is. Change
+  nothing in its repository, and do not read it unless the owner
+  asks in that conversation.
+- Where these notes say a thing was done or tried "here and at
+  Hainmoor", that is what happened then. It says nothing of Hainmoor
+  since, and nothing there is this site's agent's to check.
+- What was written out only in Hainmoor's repository and is needed
+  here has been copied into `docs/DESIGN.md`, "To come back to" (the
+  sliders suggestion). If a note here still sends you to a file of
+  Hainmoor's for something you need, ask the owner for it.
+- Two things on that list are Hainmoor's as well (the head that
+  shows the gaze, and the sliders suggestion). Each site's agent
+  keeps its own account; when one is taken up, ask the owner whether
+  it is being done at Hainmoor too, so that the two do not go
+  different ways by accident.
+- The picture in Hainmoor's portal was taken from its scene
+  (`docs/DESIGN.md`, "The portal pictures"). To take it again is to
+  ask the owner first, as for any other site's.
+
 `TEMPLATE-NOTES.md` is something else: feedback for whoever keeps the
 template this site began as, and not instructions for this site. If
 you find something in the template's part of this site (the guides,

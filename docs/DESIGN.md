@@ -873,8 +873,8 @@ one is decided against for now, and may be looked at again:
   each other's gaze; "Tests passed OK"): "One issue is that in
   neither of our sites does the pitch of someone's gaze alter how
   their head looks -- we need to address that, but not right now".
-  So it is here, and on Hainmoor's list in that repository, and
-  nothing is built. What is known, read in the code and not tried:
+  So it is here, and on Hainmoor's own list, which its agent keeps,
+  and nothing is built. What is known, read in the code and not tried:
   this page already tells the server which way up or down its
   visitor looks (`me` in `src/80-visitors.js` gives `P.pitch`), and
   the shared code hands a site each visitor's `pitch`; but a figure
@@ -885,15 +885,33 @@ one is decided against for now, and may be looked at again:
 
 
 - **Sliders for a site's own sound, under "Advanced" in the sound
-  menu**: a suggestion for whoever keeps the template and core,
-  which the owner asked to be reminded of once the template update
-  then on its way had been taken in (23 December 2026). It came of
-  taking the trial switches out of this site and Hainmoor; the whole
-  of it, with his words, is in Hainmoor's repository
-  (`docs/REMAKE.md`, "The list"). Here the chant's loudness is
-  perhaps the one number worth a slider. Reminded once that update
-  was in, he logged it for later: "there may be other stuff we
-  should do first." Not yet passed on. Since then the template has
+  menu**: a suggestion for whoever keeps the template and core, to
+  pass on and not to build here. It came of taking the trial
+  switches out of this site and Hainmoor (23 December 2026), when
+  the owner said: "We can potentially put sliders into advanced
+  settings for the important ones, no?" That section of the sound
+  menu is the shared code's (`wwwad-core`'s `wwwad-sound.js`), and a
+  site cannot add to it. What would be asked of whoever keeps the
+  template and core: that a site may hand the sound controls numbers
+  of its own (a name, a range, what it is as built, and something to
+  call when it moves), shown under "Advanced" beside the voice
+  code's, given back by "Copy settings as JSON" and put back by
+  "Reset advanced"; and that "Advanced" not be hidden from a visitor
+  who cannot speak when a site has such numbers, since trying is
+  mostly done on a server with no sign-in. Here the chant's loudness
+  is perhaps the one number worth a slider (Hainmoor named several
+  of its own). One thing to say with it: a slider is remembered by
+  the browser, as a switch in the address was not, which is the trap
+  the mix already has (`AGENTS.md`, "Voice": "Reset the mix").
+
+  He asked to be reminded of it once the template update then on its
+  way had been taken in: "you can remind me that we should pass the
+  sliders suggestion on to the template side. Please document that
+  in our to do list so that it doesn't get dropped". That update
+  (the microphone fix, `wwwad-core` `39b4d7e`) was taken in the same
+  day and he was reminded. His answer: "Please log it as a future
+  item; there may be other stuff we should do first." Not yet passed
+  on. Since then the template has
   advice of its own (its entry of 26 December 2026, "sliders for the
   owner to balance a place's sounds", read on 30 December 2026),
   which goes the other way: a temporary panel of the site's own,
@@ -901,7 +919,15 @@ one is decided against for now, and may be looked at again:
   your sliders into the shared menu". Told so, the owner kept it
   pending (30 December 2026): "I think that we should keep our
   sliders suggestion pending. I need to decide which direction I
-  prefer." So it is not passed on and not withdrawn.
+  prefer." So it is not passed on and not withdrawn, until he has
+  chosen between the two ways. Raise it when he asks what is on this
+  list (done on 31 December 2026, when it was still pending). When
+  he says to pass it on, write it as an entry in a new
+  `TEMPLATE-NOTES.md` for him to hand over, and tell him that
+  Hainmoor's agent holds the same suggestion, so that it is not sent
+  twice. (Until 1 January 2027 the whole of this was written out
+  only in Hainmoor's repository, which is no longer this site's
+  agent's to read: `AGENTS.md`, near its top.)
 
 - **The Cartographer's figure** is to move out of the site, once the
   shared code lets each visitor, and so each bot, bring an avatar of
@@ -922,9 +948,10 @@ one is decided against for now, and may be looked at again:
   "Let's put the wall-aware sound on our list. Provisionally we
   should do it for hainmoor's barrow, but I think that the
   Interstice is open enough that sound has many possible routes and
-  so should not use it. But we can revisit". So it is on Hainmoor's
-  list (that repository's `docs/REMAKE.md`, "The list") and not
-  built here. Do not build it here unless he asks.
+  so should not use it. But we can revisit". So it is not built
+  here. (At Hainmoor it was built for the barrow that day, and for
+  nothing else there; he tried it on the deployed site: "That worked
+  well!") Do not build it here unless he asks.
 
 
 And two things are done with, and kept here for what they leave:
