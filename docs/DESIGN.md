@@ -765,12 +765,19 @@ only way to judge the motion.
   and the four stops of `?tour=gaze` at a desktop's shape and a
   phone's. The owner looked at those stops on the working copy,
   served to his own device: "That is just right! Let's go with
-  that." **Not checked:** the head moving, which only stills have
-  shown (it should ease to a new angle as the other person's view
-  moves); two real people on two devices; and the solid ink of the
-  shadow on a real phone's graphics chip, though it is one line of
-  the shader and uses no random numbers. Nothing about it changes
-  what a page sends: the look was already sent.
+  that." **Deployed and tried by the owner with two devices** the
+  same day (commit `3f65c2c`; asked from outside, the public page
+  was that build byte for byte): "Deployed and confirmed working.
+  Movement is smooth and natural. Usefully, if two figures stand
+  very close, and then I centre each one on the other's screen,
+  we're looking straight down the centre of the hood, which gives a
+  good proxy for eye contact. Everything looks just right!" So the
+  head moving, which only stills had shown here, is seen; which
+  devices they were was not said. That two people who centre each
+  other look down each other's hoods follows from the view being at
+  the middle of the cowl's opening (`EYES`): keep it there. Nothing
+  about any of this changes what a page sends: the look was already
+  sent.
 - **Voice, and the sound under the shared loudspeaker** (22 December
   2026, the same browser): `npm run test:voice` passed, in two
   browsers against the real server. It shows that the loudspeaker
@@ -1133,7 +1140,9 @@ Choices that someone might otherwise undo by accident.
   cloth in light hatching just inside, deeper hatching behind that,
   and then solid ink, which is the one place in the tower where the
   paper is covered outright (hatching here never closes up). His
-  answer: "That is just right! Let's go with that." The views he
+  answer: "That is just right! Let's go with that.", and of the
+  deployed site, with two devices, "Movement is smooth and natural"
+  ("What has and has not been checked", above). The views he
   chose from are kept: `?tour=gaze` after the address. The round
   head is gone. The Cartographer keeps his own head, hat and beard,
   and does not tip: he is a bot's figure (whether a bot sends a

@@ -338,7 +338,12 @@ owner.
   over a round head because it shows from the side and from behind
   as well, and it shows which way a figure faces. Keep both true if
   the figure changes: a head with a front, that tips. `EYES` there
-  is the middle of the cowl's opening, and the view is from it.
+  is the middle of the cowl's opening, and the view is from it: two
+  people who stand close and centre each other on their screens each
+  look straight down the other's hood, which the owner found "a good
+  proxy for eye contact" on the deployed site (1 January 2027,
+  commit `3f65c2c`: "Deployed and confirmed working. Movement is
+  smooth and natural").
   `npm run test:gaze` checks that a page is told and that the head
   tips as far; it cannot say how it looks, and `?tour=gaze` after
   the address is the view to judge that from. The Cartographer is a
