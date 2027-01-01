@@ -745,6 +745,10 @@ only way to judge the motion.
   numbered below zero has not been tried on an iPhone here; and a
   picture that gives a time (`"t"`) from a walking view is now taken
   at that time, where it was taken a sixtieth of a second after it.
+  Later that day the pin moved once more, to `wwwad-core` `47b8c79`,
+  for the test tools alone (one site's browser tests at a time on a
+  machine): `npm test` passed whole on it, and the page it builds is
+  the one already deployed.
 - **Voice, and the sound under the shared loudspeaker** (22 December
   2026, the same browser): `npm run test:voice` passed, in two
   browsers against the real server. It shows that the loudspeaker

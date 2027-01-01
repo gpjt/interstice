@@ -51,15 +51,20 @@ the tests, the shared tools) that is wrong, misleading or missing, add
 it there as you meet it, leaving out what is true only of the owner's
 own machines. After a deployment, or any other whole piece of work
 that added to it, tell the owner what is new in it and ask them to
-share it with the template's owner. **There is one at present, begun
-afresh on 1 January 2027**: what taking the tours into this site
-found ("Showing the owner", below). The owner has been told of it;
-when he has passed it on and says so, take it out, so that nothing
-is sent twice. The file before it had all been given to the
-template's keeper (its first six sections on 18 December 2026, which
-were answered that day, and the two later items on 22 December 2026,
-with the second set of voice notes), and on 22 December 2026 the
-owner had it taken out. That one can be read with
+share it with the template's owner. **There is no such file at
+present.** The last was begun on 1 January 2027 and held what taking
+the tours into this site found ("Showing the owner", below). The
+owner passed it on that day and the template's keeper answered it:
+its three notes on the steps are in the template's steps now
+(the template's `347a637`), and the lock it asked for, so that two
+sites' browser tests do not run at once, was built in the shared
+tools (`wwwad-core` at `47b8c79`; "Commands", below). So it was
+taken out; it can be read with `git show bfa41ea:TEMPLATE-NOTES.md`.
+The file before that had all been given to the template's keeper
+(its first six sections on 18 December 2026, which were answered
+that day, and the two later items on 22 December 2026, with the
+second set of voice notes), and on 22 December 2026 the owner had it
+taken out. That one can be read with
 `git show 2b5c011:TEMPLATE-NOTES.md`, which is also the form to
 follow: each item says what happened, what it rests on, and one thing
 that would have prevented it. When there is something new and no
@@ -290,6 +295,16 @@ owner.
     site too, for anyone who has it. What he checked there was not
     said; the touch on an iPhone is still not known to have been
     tried.
+  - Since later on 1 January 2027 `wwwad-core` is at `47b8c79`, by
+    the template's entry "one site's browser tests at a time"
+    (`wwwad-walk` is as it was). Only core's test tools and their
+    guide differ: the first browser a test process starts waits for
+    its turn on the machine ("Commands", below). This site's agent
+    had asked for it, after its tests met another site's. The page
+    and the server are as they were, so **nothing needs deploying**:
+    the page built on this pin was the public page byte for byte.
+    `npm test` passed whole on it (exit 0), with no other site's
+    tests running, so nothing here has yet been seen to wait.
   - Also in core since 26 December 2026 and not used here: a site
     may tell the voice code what lies between two people
     (`between`; `node_modules/wwwad-core/docs/VOICE.md`, "What lies
@@ -440,7 +455,15 @@ npm run test:tour        # the tour's bar and its stops, at a desktop's shape an
 ```
 
 Run browser tests one at a time. Several at once, drawing without a
-graphics card, make each other time out.
+graphics card, make each other time out. Another site's tests on the
+same machine count too, and you may not know of them: since 1
+January 2027 the shared tools wait for each other by themselves. A
+test that finds another running prints whose it is waiting for (by
+the name of that site's folder) and goes on when that one ends, so a
+suite can take longer than it does alone. Between the commands of
+one `npm test` another site's command may take its turn.
+`tools/amagasa-picture.cjs` starts a browser of its own and takes no
+turn: it draws one flat picture in a few seconds, by hand.
 
 A new walking route goes into `test/walk.json` as a line with no
 expectation: a string holding the expression, like the `js` of the
