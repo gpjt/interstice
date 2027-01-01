@@ -739,7 +739,9 @@ only way to judge the motion.
   the pins that came with it (`wwwad-core` `e7389ac`, `wwwad-walk`
   `6ef3ccb`). The owner opened both links from the working copy,
   served to his own device, the same day: "Looks good!" (which
-  device was not said). **Not known:** the cure for a touch
+  device was not said). Deployed by him that day (commit `8315054`):
+  "Deployed and checked"; asked from outside, the public page was
+  that build byte for byte. **Not known:** the cure for a touch
   numbered below zero has not been tried on an iPhone here; and a
   picture that gives a time (`"t"`) from a walking view is now taken
   at that time, where it was taken a sixtieth of a second after it.

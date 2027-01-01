@@ -283,6 +283,13 @@ owner.
     this changes what the site keeps, logs, stores in a browser or
     sends to anyone**: a tour makes no connection and remembers
     nothing, and the address is only rewritten in place.
+    **Deployed and checked by the owner** (1 January 2027, commit
+    `8315054`, the full update with a restart): "Deployed and
+    checked". Asked from outside the same day, the public page was
+    that build byte for byte. So a tour's link opens on the public
+    site too, for anyone who has it. What he checked there was not
+    said; the touch on an iPhone is still not known to have been
+    tried.
   - Also in core since 26 December 2026 and not used here: a site
     may tell the voice code what lies between two people
     (`between`; `node_modules/wwwad-core/docs/VOICE.md`, "What lies
