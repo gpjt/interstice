@@ -273,7 +273,10 @@ owner.
       walking library's). An iPhone's numbers for touches are
       reported to be sometimes negative, and there a second thumb on
       one side took over from the first. `npm run test:page` checks
-      it. Not tried on an iPhone here.
+      it. Not tried on an iPhone here, and no longer waited for
+      (the owner, 1 January 2027: "if and when someone with an
+      iPhone uses it, hopefully they'll ping us if there is an
+      issue").
     - In core and of no effect here while avatars are off: a figure
       of a visitor's own tips its head as its wearer looks up and
       down, and is shown level in the You panel's frame. The server
@@ -291,8 +294,7 @@ owner.
     checked". Asked from outside the same day, the public page was
     that build byte for byte. So a tour's link opens on the public
     site too, for anyone who has it. What he checked there was not
-    said; the touch on an iPhone is still not known to have been
-    tried.
+    said.
   - Since later on 1 January 2027 `wwwad-core` is at `47b8c79`, by
     the template's entry "one site's browser tests at a time"
     (`wwwad-walk` is as it was). Only core's test tools and their
@@ -700,7 +702,8 @@ In the order you will come to them:
   two links can show the two ways. When the choice is made, write
   the number into the code and take the control out. (This page
   reads no such setting now: every trial switch it had was taken
-  out in December 2026, each number left as built.)
+  out in December 2026, each number left as built, and the last,
+  `#chant=start`, on 1 January 2027.)
 - **Look at every stop yourself before you send it**, as the owner
   will see it: with the bar, and at a phone's shape as well as a
   desktop's.
@@ -1332,8 +1335,11 @@ their own). Read the whole of the one they choose before starting.
   finds it; run that before taking pictures.
 - The chant's phrase is chosen by the clock (`chantWhen` in
   `src/70-sound.js`), so a visitor may wait up to two minutes for
-  it. To hear it at once, and in order, put `#chant=start` after the
-  address.
+  it. `#clock=` after the address, and a reload, puts this visitor's
+  clock where a phrase is about to begin (the sphere's entry, above,
+  has the number for the first). There was a setting that sang the
+  song from its beginning, `#chant=start`; the owner had it taken
+  out on 1 January 2027.
 - A sign's words are drawn on a canvas, not put in the page as text,
   and they are this site's own. If a visitor's name or anything from
   the server is ever written on one, clean it first as for any other

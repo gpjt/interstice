@@ -254,16 +254,20 @@ chant up and it is never any higher, as the stairs are.
 All of it is made by the page from noise and a few tones: nothing is
 downloaded. The loudspeaker at the top of the page turns it on and
 off, and it is off until a visitor first presses that ("Decisions",
-below, says why that changed). One switch after the address is for hearing
-the chant: `#chant=start` sings the song from its beginning, a phrase
-every ten seconds or so, whatever the clock says. It needs a reload.
-(Until 23 December 2026 there were four more, for trying it:
-`#chant=plain`, which left out the part under the tune, and
-`#chant=loud`, `#chant=still` and `#chant=off`. Shown every switch
+below, says why that changed). No switch after the address is for the
+chant any more. (Until 23 December 2026 there were five:
+`#chant=plain`, which left out the part under the tune,
+`#chant=loud`, `#chant=still`, `#chant=off`, and `#chant=start`,
+which sang the song from its beginning, a phrase every ten seconds
+or so, whatever the clock said. Shown every switch
 the two sites still read, the owner had those that were for trying
-something taken out, and kept `#clock=`, `#day=` and
+something taken out that day, and kept `#clock=`, `#day=` and
 `#chant=start`, which are for seeing and hearing what comes
-seldom. They can be read at `git show 999c80b:src/70-sound.js`.)
+seldom. The four can be read at `git show 999c80b:src/70-sound.js`.
+On 1 January 2027 he had `#chant=start` taken out as well: "We can
+drop chant=start". It can be read at
+`git show 3bd2ae3:src/70-sound.js`. `#clock=` still puts a visitor
+just before any phrase.)
 
 ## Places
 
@@ -580,11 +584,12 @@ What to know before changing any of it:
   roof's edge would bend with them.
 - **A visitor who has asked for less motion gets the pictures alone.**
   The movement is compiled out of the shader for them, not slowed.
-- **Vaporum Base's has been seen only in stills** (28 December
+- **Vaporum Base's was made from stills** (28 December
   2026): they show the steam over the cups, the jet leaving the
   tank and thinning, and each lamp lit on its gantry or mast, and
-  nothing about how any of it moves. The owner has not yet watched
-  it. Nothing of the jet is drawn right of the window post that
+  nothing about how any of it moves. The owner watched it on his
+  phone, on the deployed site, on 1 January 2027: "it looks
+  great!" Nothing of the jet is drawn right of the window post that
   stands in front of the ship (the third number of its second set),
   since the post is nearer than the ship. That place has no air
   outside, which is why the jet spreads and is gone and does not
@@ -745,7 +750,10 @@ only way to judge the motion.
   device was not said). Deployed by him that day (commit `8315054`):
   "Deployed and checked"; asked from outside, the public page was
   that build byte for byte. **Not known:** the cure for a touch
-  numbered below zero has not been tried on an iPhone here; and a
+  numbered below zero has not been tried on an iPhone here, and is
+  no longer waited for (the owner, 1 January 2027: "if and when
+  someone with an iPhone uses it, hopefully they'll ping us if
+  there is an issue"); and a
   picture that gives a time (`"t"`) from a walking view is now taken
   at that time, where it was taken a sixtieth of a second after it.
   Later that day the pin moved once more, to `wwwad-core` `47b8c79`,
@@ -811,9 +819,11 @@ only way to judge the motion.
   there and not away from it. The owner then walked up to it on a
   server here with the sound on ("That works really well!", said of
   the portal with its radio; of what moves in the picture he said
-  nothing by itself). **Not checked:** how
-  it looks on a phone's graphics chip (a shader that is right here
-  may not be there, as the mist once was not), and the walk through
+  nothing by itself). **Seen by the owner on a phone** (1 January
+  2027, his Fold, on the deployed site): "it looks great!" That was
+  the one thing outstanding about how it looks: a shader that is
+  right here may not be on a phone's graphics chip, as the mist once
+  was not. **Not checked:** the walk through
   it either way on the deployed sites.
 - **Looked at in pictures**: the arrival view at a desktop size and at
   a phone's; each kind of bay close to; a portal from in front, from
@@ -876,7 +886,7 @@ only way to judge the motion.
     purpose that played the voice part plainly, in his twelve
     phrases: "notes and lengths are correct as far as I can tell".
     He has since heard the whole of it in the place, from the
-    beginning (`#chant=start`), and found it good (18 December
+    beginning (`#chant=start`, a switch since taken out), and found it good (18 December
     2026): that is the tune, the part under it, which the agent read
     from the same score and thinned to the notes the harmony turns
     on, and the note each phrase comes to rest on, which the agent

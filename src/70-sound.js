@@ -25,20 +25,16 @@
 // Under test there is no sound unless the test asks (TEST.sound).
 //
 // Nobody who wrote this could hear it. To try things from the address bar:
-//   #chant=start   the song from its beginning, phrase after phrase with ten seconds between, and not the phrase the
-//                  clock gives: for hearing the whole of it, which takes about eleven minutes
 //   #clock=1410    the clock reads half a minute before the song begins again (50-furnish.js): the sphere's rings come
-//                  flat together and the first phrase is sung. Not with #chant=start, which does not go by the clock.
-// Reload after changing it. (Until 23 December 2026 there were four more for trying the chant: #chant=plain, the tune
-// with nothing under it; loud; still, one pitch on every storey; and off. The owner had them taken out.)
+//                  flat together and the first phrase is sung.
+// Reload after changing it. (There were once five more, for trying the chant: #chant=plain, the tune with nothing under
+// it; loud; still, one pitch on every storey; and off, which the owner had taken out on 23 December 2026; and #chant=start,
+// the song from its beginning, a phrase every ten seconds or so whatever the clock said, taken out on 1 January 2027.)
 // ===========================================================================
 
-const sound = { on: false, level: 1, ctx: null, out: null, hall: null, far: null, portals: [], next: {}, since: 0, at: null, choir: [], key: 0, opt: null, phrase: 0, slot: null };
-{
-  const asked = new URLSearchParams(location.hash.replace(/^#/, '')).get('chant');
-  // u: the length of a crotchet of the chant, in seconds (forty to the minute). A test may ask for it quicker.
-  sound.opt = Object.assign({ start: asked === 'start', u: 1.5 }, (TEST && typeof TEST.sound === 'object' && TEST.sound) || {});
-}
+const sound = { on: false, level: 1, ctx: null, out: null, hall: null, far: null, portals: [], next: {}, since: 0, at: null, choir: [], key: 0, opt: null, slot: null };
+// u: the length of a crotchet of the chant, in seconds (forty to the minute). A test may ask for it quicker.
+sound.opt = Object.assign({ u: 1.5 }, (TEST && typeof TEST.sound === 'object' && TEST.sound) || {});
 // How loud each kind of sound is, for the kind of device. The numbers for a phone are the ones the owner found right on
 // a phone, through its own speaker; a desktop's are those raised by what he found wanting on a desktop, with the two
 // set to play the same video equally loud (18 December 2026): the chant "a bit quiet", the treads and the building's
@@ -176,7 +172,7 @@ function startSound() {
   }
   raiseChoir();
   const now = ctx.currentTime;
-  sound.next = { steps: now + 25 + 30 * Math.random(), pen: now + 8 + 10 * Math.random(), page: now + 30 + 20 * Math.random(), creak: now + 40 + 40 * Math.random(), chant: now + (sound.opt.start ? 2 : 0) };
+  sound.next = { steps: now + 25 + 30 * Math.random(), pen: now + 8 + 10 * Math.random(), page: now + 30 + 20 * Math.random(), creak: now + 40 + 40 * Math.random(), chant: now };
 }
 
 // A bubble coming up through water: a short tone that rises as it goes, which is what a bubble does. They are pitched
@@ -349,7 +345,6 @@ function chantFrame(now) {
   const d = Math.max(Math.abs(P.x), Math.abs(P.z)), well = 1 - 0.55 * ease(10.5, 15, d) - 0.2 * ease(19.5, 21.5, d);      // out over the well; in a gallery; out on a balcony
   sound.chant.gain.setTargetAtTime(CHANT_LOUD * MIX.chant * well, now, 0.4);
   if (now < sound.next.chant) return;                                         // one is being sung, or a test has asked for quiet
-  if (sound.opt.start) { sound.next.chant = chantEpisode(now + 0.1, sound.phrase++) + 10; return; }      // from the beginning, whatever the clock says, and ten seconds between
   // By the clock. A phrase begins a second into its two minutes, and somebody who comes up to `late` seconds after
   // that still gets it, that much behind everybody else. Later than that, they wait for the next.
   const when = chantWhen(liveClock());                                         // the same clock the sphere goes by (50-furnish.js), which #clock= can set
