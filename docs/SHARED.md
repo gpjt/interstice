@@ -336,8 +336,16 @@ is in `docs/FIGURES.md`, and of what lies between two voices in
   is taller than the screen. "Reverb amount" moved there from 0.15
   to 0.6 was 0.15 again after a reload, and the browser kept only
   that the sound was on. No error or warning in either page. Looked
-  at in pictures, all of it. **Not checked:** how any of it sounds,
-  and the deployed site.
+  at in pictures, all of it. **Not checked:** how any of it sounds.
+  **Deployed by the owner the same day, as the whole update**
+  (commit `16cf9d0`): the build there gave the size it gives here,
+  with no refusal and no `NOTE`, so the server's `node_modules` and
+  its `package.json` agree again. Asked from outside, the public
+  page was this build byte for byte. The owner, signed in and
+  joined in with the sound on, found all three as they should be:
+  no "Advanced" and no "Tuning" at the plain address; "Tuning" at
+  `?sound=tune`, open, with its controls; and a number moved there
+  back at the site's own after a reload.
 
 ## Notes for the template's keeper
 

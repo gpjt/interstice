@@ -794,8 +794,11 @@ only way to judge the motion.
   no "Tuning" at the plain address; at `?sound=tune`, "Tuning" open
   with its controls, in ink; and a number moved there back at the
   site's own after a reload, with nothing of it kept in the
-  browser. `docs/SHARED.md` has the whole account. **Not checked:**
-  how it sounds, which is the owner's, and the deployed site.
+  browser. `docs/SHARED.md` has the whole account. **Deployed and
+  checked by the owner** the same day (commit `16cf9d0`; the public
+  page was that build byte for byte): he found the same three
+  things on the site itself. **Not checked:** how it sounds, which
+  is the owner's.
 - **Voice, and the sound under the shared loudspeaker** (22 December
   2026, the same browser): `npm run test:voice` passed, in two
   browsers against the real server. It shows that the loudspeaker
