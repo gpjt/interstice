@@ -833,12 +833,13 @@ only way to judge the motion.
   (exit 0). The owner looked at the working copy,
   served to his own device, and chose the place: "The broken bridge
   is right"; and of the finished version, with the desk reached by
-  the tour's arrows, "That looks excellent!" **Not checked:** how they swim. The agent has seen
-  stills only: the bend along the round and the beat of the tail
-  have been seen by nobody but the owner, who did not speak of them.
-  Which device he looked on was not said, so whether a phone draws
-  this new shader rightly is not known either (`docs/BUILDING.md`
-  says why that can differ).
+  the tour's arrows, "That looks excellent!" **Deployed by the
+  owner the same day** (commit `1ace1f6`; asked from outside, the
+  public page was that build byte for byte): "Live site deployed and
+  working." He had looked at the trial on his phone, so a phone has
+  drawn the koi's shader, and he has seen them swim: "I was actually
+  checking your original design on my phone, so it's been checked
+  there already." The agent has still seen stills only.
 - **Voice, and the sound under the shared loudspeaker** (22 December
   2026, the same browser): `npm run test:voice` passed, in two
   browsers against the real server. It shows that the loudspeaker

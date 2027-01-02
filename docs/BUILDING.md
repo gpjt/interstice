@@ -139,8 +139,8 @@ working on what it covers. The rules in `AGENTS.md` hold here too.
   three pictures and checks their round against what is solid).
   They have a vertex shader of their own, which bends a straight
   fish along its round and beats its tail, and the ink's fragment
-  shader; each is drawn twice, the second time as its outline. No
-  phone had drawn it when it was written.
+  shader; each is drawn twice, the second time as its outline. The
+  owner's phone drew it rightly (2 January 2027).
 - **A stop of a tour may give a day** (`day`), and the papers are
   then drawn as on that day while the view is there, whatever
   `#day=` or a spec's `"day"` says. The stop `koi.desk` does.
