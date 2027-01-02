@@ -325,7 +325,7 @@ is in `docs/FIGURES.md`, and of what lies between two voices in
   waited 71 of them for four other sites' tests, 48 before its first
   turn,
   which is the first time the lock of `47b8c79` was seen to hold
-  this site back (`TEMPLATE-NOTES.md` has what that showed). No
+  this site back ("Notes for the template's keeper", below). No
   shared test opens `?sound=tune`, so a script written for the day
   and not kept did: a visitor joined in at a phone's shape and
   another at a desktop's, against the tests' server. At the plain
@@ -350,14 +350,20 @@ is in `docs/FIGURES.md`, and of what lies between two voices in
 ## Notes for the template's keeper
 
 What `TEMPLATE-NOTES.md` and `TEMPLATE-VOICE-NOTES.md` are for is in
-`AGENTS.md`.
+`AGENTS.md`. Each is taken out once it has been passed on. **There
+is neither at present.**
 
-**`TEMPLATE-NOTES.md` was begun afresh on 2 January 2027**, with two
+The last `TEMPLATE-NOTES.md` was begun on 2 January 2027, with two
 items from taking the three entries above: the tests' turn goes to
-whoever asks first and not to whoever has waited longest, and no
-site's test pictures "Tuning" in the site's own page. It has not
-been passed on yet. When the owner says it has, take it out and say
-here which commit last held it.
+whoever asks first and not to whoever has waited longest (this
+site's suite waited 71 minutes of 84), and no site's test pictures
+"Tuning" in the site's own page. The owner passed the first on that
+day, whole, in a message that named the file for the second ("core
+has your message so you can clear down those notes"), so it was
+taken out; it can be read with
+`git show 59b715f:TEMPLATE-NOTES.md`. Neither had been answered
+when this was written: look in the template's `CHANGES.md` for what
+came of them.
 
 The `TEMPLATE-NOTES.md` before that was begun on 1 January 2027 and held
 what taking the tours into this site found (`docs/SHOWING.md`). The
