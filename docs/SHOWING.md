@@ -46,7 +46,11 @@ covers it all the same. A stop can also stand figures in the view
 visitors look without a second device. **The tour called `gaze`**
 is three of them looking up, level and down, from the front, the
 side, behind and along a bridge: the views the owner chose the cowl
-from, kept for the next change to the figure. **The tour called `tower` is two stops for
+from, kept for the next change to the figure. **The tour called `koi`**
+is the koi under the broken bridge from the bridge's end and from
+the belvedere, and the Cartographer's desk on a day when his plan
+and his erratum both have them: the views the owner chose their
+place from (2 January 2027). **The tour called `tower` is two stops for
 the tests** (`npm run test:tour`), where a visitor arrives and a view
 from the middle storey. It is not a tour of the place, and the place
 needs none: the owner asked whether every site was to have one "as
@@ -122,7 +126,11 @@ In the order you will come to them:
   page opens), and the sheet and the sphere are there at once. The
   chant takes it up only when the phrase being sung is over, and
   nobody has listened to that. The Cartographer's papers go by the
-  date, which `#day=` in the link sets and a tour keeps. If you make
+  date, which `#day=` in the link sets and a tour keeps; a stop may
+  give a `day` of its own, and then the papers are that day's while
+  the view is there, however the stop was come to. (The owner
+  stepped to the desk by the arrows from a link with no day in it
+  and found the day's own papers, with no koi: hence `day`.) If you make
   something new that moves, have it go by one of these two, and see
   that all that depends on the moment agrees when it is played
   again.

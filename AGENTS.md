@@ -286,7 +286,7 @@ npm run test:page        # the page as published, by keyboard, mouse and touch, 
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the portals' pictures: there when their files come, moving, still for a visitor who asked for less motion, and the place all right without them
 npm run test:sound       # every sound is made without falling over, the chant sings the notes it should, and the sphere's rings keep its time
-npm run test:papers      # the Cartographer's papers on a given day and the next, the loose sheet falling clear, and every portal on the directory's plan
+npm run test:papers      # the Cartographer's papers on a given day and the next, the loose sheet falling clear, the koi keeping below the eye, and every portal on the directory's plan
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: the loudspeaker works the tower's sound, and a voice gets from one to the other, from the correct side
@@ -422,8 +422,9 @@ uses what an earlier one defines.
 - `src/50-furnish.js` the plaques, maps, shelves, doors and windows
   (drawings made on a canvas as the page opens, and every word
   written on them), the Cartographer's papers, the directory's plan,
-  the loose sheet that falls down the well, the colour spilt in front
-  of each portal, and the armillary sphere. The desk itself and the
+  the loose sheet that falls down the well, the koi under the broken
+  bridge, the colour spilt in front of each portal, and the
+  armillary sphere. The desk itself and the
   directory's stand are in `src/40-scene.js`.
 - `src/60-portal.js` the portals: where each leads, which arch it is
   in, what is seen through it, what moves there, and when a visitor

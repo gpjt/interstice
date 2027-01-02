@@ -119,9 +119,13 @@ Three things there are different every day, and the same for
 everybody who comes that day (the day is Greenwich's, and turns at
 its midnight). The map has one thing more on it each day for eleven
 days, the last of them himself, marked "Self (one of)", and on the
-twelfth is a clean sheet with "Begun again." on it. An erratum on the
-desk has a number one higher than yesterday's, and one of twenty
-corrections. A slip over the desk says what was surveyed today and
+twelfth is a clean sheet with "Begun again." on it. On its last two
+days the plan also has two very small koi between the bridges' ends,
+one pale and one dark, head to tail, with "Koi (two)" under them. An
+erratum on the desk has a number one higher than yesterday's, and
+one of twenty-one corrections, the last of them "for ‘carp’ read
+‘koi’." (2 January 2027; the day that has both comes once in
+eighty-four, and 20831 is one). A slip over the desk says what was surveyed today and
 what was found, one of nineteen. A visitor who stays past midnight
 has yesterday's until they reload. `#day=` and a number after the
 address shows another day (`src/50-furnish.js` says how the days are
@@ -170,6 +174,25 @@ Cartographer's absurdity without the Cartographer. The first slip was
 at first a folded card stood on the rail; the owner found that it
 looked oddly balanced there and had it pinned to the post. The words
 are a first draft: he is to go over them when he has seen them in place.
+
+**Two koi.** In the chasm north of the tower, between the end of the
+broken bridge and the end of the one that comes to meet it, two koi
+swim round and round as if the chasm held water (2 January 2027).
+They are in ink: one pale with a few dark patches, one dark with a
+pale saddle, each about a metre long. Nothing points to them. A
+visitor who walks to the end of the bridge, where there is no
+balustrade, and looks down sees them come out from under their feet;
+they are seen from the belvedere below it as well, and perhaps just
+over the sill of the window above. There is one pair, and it is
+always five metres below the eye of whoever looks, so each visitor
+has their own and no two people on different floors see them in the
+same place; where they are on their round (52 seconds) comes from
+the clock, so at that they agree. They are not solid and make no
+sound, and for a visitor who has asked for less motion they hang
+still. The owner wants koi, and "Flow, my tears", somewhere in each
+of his sites and not prominent; here the song is the chant.
+`?tour=koi` after the address shows them, and the Cartographer's
+word on them ("Decisions" says how the place was chosen).
 
 **Sound.** Mostly silence. The visitor makes no footsteps: a robe
 moves as they walk, and that is all. Now and then someone else walks,
@@ -799,6 +822,23 @@ only way to judge the motion.
   page was that build byte for byte): he found the same three
   things on the site itself. **Not checked:** how it sounds, which
   is the owner's.
+- **The koi** (2 January 2027, the same browser). Looked at in
+  pictures: from the end of the broken bridge and from the belvedere
+  at a desktop's shape and a phone's, from straight above and from
+  one side close to, and the desk on day 20831, where the plan's koi
+  and the erratum can both be read. `npm run test:papers` says that
+  they are as far below the eye from the belvedere as from the
+  bridge a storey up, and that nothing of the tower's to walk on or
+  bump into is in their round; `npm test` passed whole with them in
+  (exit 0). The owner looked at the working copy,
+  served to his own device, and chose the place: "The broken bridge
+  is right"; and of the finished version, with the desk reached by
+  the tour's arrows, "That looks excellent!" **Not checked:** how they swim. The agent has seen
+  stills only: the bend along the round and the beat of the tail
+  have been seen by nobody but the owner, who did not speak of them.
+  Which device he looked on was not said, so whether a phone draws
+  this new shader rightly is not known either (`docs/BUILDING.md`
+  says why that can differ).
 - **Voice, and the sound under the shared loudspeaker** (22 December
   2026, the same browser): `npm run test:voice` passed, in two
   browsers against the real server. It shows that the loudspeaker
@@ -1108,6 +1148,30 @@ Choices that someone might otherwise undo by accident.
   drawing of a hand as the example (18 December 2026): short strokes
   in bundles, overlapping, at angles that drift. `uStroke`, `uPatch`,
   `uLean` and `uSwerve` in `src/10-ink.js` are how loose it is.
+- **The koi are under the broken bridge, one pair, and not easy to
+  come on** (2 January 2027). The owner asked how koi could be
+  fitted in, not prominently. Of what the agent offered he took all
+  three: two koi circling far down the well, koi on the
+  Cartographer's map now and then ("a nice little easter egg"), and
+  an erratum. He asked that the pair be "just one instance -- not
+  repeated like the floors -- always the same distance down from the
+  viewer. That would differ for different viewers at the same time,
+  but i think that's OK." Built in a corner of the well, they could
+  not be looked down on: a balustrade's coping hides whatever is
+  more than about fifty degrees below level, so they were seen only
+  from across the well, small, and lost in its hatching even at
+  1.6 m long with an outline drawn round them. The agent tried the
+  chasm under the end of the broken bridge as well, where there is
+  no rail, and showed him both. He chose it: "The broken bridge is
+  right, I agree. It's less immediately obvious -- something people
+  can find without getting their face rubbed in it, which I think is
+  a risk with a deliberately still scene like the Interstice." So
+  do not move them somewhere they are seen without being looked for,
+  do not add a sign to them, and do not give the tower a pair to
+  every period. They take no colour, from a portal's light or
+  anywhere. The agent had said the koi would be on "his sea chart":
+  his sea charts do not change, and it is his plan of the tower that
+  is drawn day by day, so they are on that, where the chasm is.
 - **A figure's head is a cowl, and it tips with its visitor's view**
   (1 January 2027). The owner found, with two devices on the
   deployed site, that nobody's head showed whether they were looking

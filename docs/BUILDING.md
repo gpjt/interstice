@@ -129,6 +129,21 @@ working on what it covers. The rules in `AGENTS.md` hold here too.
   rest). `__dbg.looseAt(t)` says where it is. Keep its path clear:
   it falls through the one part of the well that nothing crosses, and
   `npm run test:papers` fails if a floor or a solid is put there.
+- **The koi are where the eye is, less five metres**
+  (`KOI` and `paintKoi` in `src/50-furnish.js`): a picture from a
+  camera put anywhere has them five metres below that camera, in the
+  chasm north of the tower. They are one pair and are not copied
+  with the tower. Their round lies between the ends of the two
+  broken bridges: change the bridge, its broken stones or the
+  belvedere and look at them again (`npm run test:papers` takes
+  three pictures and checks their round against what is solid).
+  They have a vertex shader of their own, which bends a straight
+  fish along its round and beats its tail, and the ink's fragment
+  shader; each is drawn twice, the second time as its outline. No
+  phone had drawn it when it was written.
+- **A stop of a tour may give a day** (`day`), and the papers are
+  then drawn as on that day while the view is there, whatever
+  `#day=` or a spec's `"day"` says. The stop `koi.desk` does.
 - **The lists of what the papers say are counted on.** The erratum is
   chosen by the day's number over the length of `ERRATA`, and the
   survey likewise, so a line added or taken out changes what every

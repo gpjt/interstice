@@ -2,8 +2,9 @@
 // What the tower is furnished with: the lettered plaques over its arches, the
 // maps, the shelves of books, the doors that nothing leads to, the armillary
 // sphere that turns in the eye of the Concourse, the wash of colour that each
-// portal spills on the floor in front of it, and what the Cartographer has
-// left about the place: the notes he pins up and the map he is drawing.
+// portal spills on the floor in front of it, what the Cartographer has left
+// about the place (the notes he pins up, the map he is drawing, a sheet that
+// has got away), and two koi under the broken bridge.
 //
 // The plaques, maps, shelves and doors are drawings, not shapes: each is drawn
 // with ordinary canvas strokes, once, when the page opens, onto one big sheet
@@ -127,10 +128,14 @@ function drawMap(g, W, H, r, which) {
 // the first of January 1970; #day=0, 1, 2 ... go through the map from a clean sheet) and reload.
 //
 // Every word here is the site's own. The owner is to go over the wording (December 2026).
-const DAY = (() => {
+const DAY_ASKED = (() => {
   const asked = new URLSearchParams(location.hash.replace(/^#/, '')).get('day');
   return TEST && typeof TEST.day === 'number' ? TEST.day : asked !== null && /^\d+$/.test(asked) ? +asked : Math.floor(Date.now() / 864e5);
 })();
+let DAY = DAY_ASKED;
+// A stop of a tour may show the papers of a day of its own (`day`, 70-tour.js): they are drawn again for it, and again for
+// the day the page opened on at a stop that names none.
+function papersOn(day = DAY_ASKED) { if (day !== DAY) { DAY = day; paintSheet(); } }
 // The slips that stay. Where each is pinned is in furnish, below, by the same names.
 const NOTES = {
   gone: 'Gone to the stacks. Do not wait.',
@@ -145,7 +150,7 @@ const ERRATA = ['for ‘up’ read ‘up’.', 'for ‘North’ read ‘North, f
   'for ‘here’ read ‘there’, and the other way about.', 'for ‘infinite’ read ‘large’. (Reverted.)', 'for ‘the end of the bridge’ read ‘the bridge, so far’.', 'for ‘a tower’ read ‘the tower’.',
   'for ‘Thursday’ read ‘today’.', 'for ‘the last step’ read ‘the first step’.', 'the plate facing p. 12 is the right way up. Turn the reader.', 'for ‘downstairs’ read ‘upstairs, eventually’.',
   'for ‘one inch to the mile’ read ‘no scale’.', 'for ‘unexplored’ read ‘unexplored by me’.', 'for ‘the window’ read ‘a window’. There are several, all of them this one.', 'for ‘ceiling’ read ‘floor, from below’.',
-  'yesterday’s erratum was itself in error. Disregard it, and this.', 'for ‘exit’ read ‘entrance to somewhere else’.', 'for ‘silence’ read ‘eldritch chanting, faintly’.', 'for ‘lost’ read ‘not yet catalogued’.'];
+  'yesterday’s erratum was itself in error. Disregard it, and this.', 'for ‘exit’ read ‘entrance to somewhere else’.', 'for ‘silence’ read ‘eldritch chanting, faintly’.', 'for ‘lost’ read ‘not yet catalogued’.', 'for ‘carp’ read ‘koi’.'];
 // And the survey of the day: what was surveyed, and what was found.
 const SURVEYS = [['the north gallery', 'where it was.'], ['the stairs', 'one more than yesterday, or one fewer.'], ['the well', 'deep. Further soundings tomorrow.'], ['the broken bridge', 'still broken, to the same length.'],
   ['the tower opposite', 'occupied. He waved when I did.'], ['the ceiling', 'none. Looked twice.'], ['the east gallery', 'west of where it should be.'], ['the armillary', 'turning. Round what, not established.'],
@@ -213,6 +218,18 @@ function drawDeskMap(g, W, H, r) {
   if (done(10)) {                                            // what it is
     const cw = 250, ch = 62, cx = W - cw - 34, cy = H - ch - 34; g.fillStyle = '#fff'; g.fillRect(cx, cy, cw, ch); g.fillStyle = '#000'; box(g, r, cx, cy, cw, ch, 1.8, 0.8);
     lettering(g, 'A PLAN of the INTERSTICE', cx + cw / 2, cy + 22, 16, { upright: true, fit: cw - 70, spaced: 1.5 }); lettering(g, 'as far as it goes', cx + cw / 2, cy + 45, 17, { fit: cw - 22 }); pen = [cx + cw - 30, cy + 48];
+  }
+  if (done(10)) {                                            // and, on the two days that are left to the sheet, what swims between the bridges' ends (the koi, below): one pale and one dark, head to tail
+    const kx = px + s + 111, ky = m, L = 19;
+    [0, 1].forEach((i) => {
+      const a = 0.5 + i * PI; g.save(); g.translate(kx + Math.cos(a) * 10, ky + Math.sin(a) * 10); g.rotate(a + PI / 2);
+      g.beginPath(); g.moveTo(L * 0.5, 0); g.bezierCurveTo(L * 0.3, -L * 0.24, -L * 0.1, -L * 0.17, -L * 0.28, -L * 0.03); g.lineTo(-L * 0.5, -L * 0.17); g.lineTo(-L * 0.4, 0); g.lineTo(-L * 0.5, L * 0.17); g.lineTo(-L * 0.28, L * 0.03); g.bezierCurveTo(-L * 0.1, L * 0.17, L * 0.3, L * 0.24, L * 0.5, 0); g.closePath();
+      g.fillStyle = i ? '#000' : '#fff'; g.fill(); g.lineWidth = 1.1; g.stroke();
+      g.fillStyle = i ? '#fff' : '#000'; g.beginPath(); g.arc(L * 0.08, 0, L * 0.075, 0, TAU); g.fill(); g.fillStyle = '#000';
+      for (const e of [-1, 1]) { g.lineWidth = 0.9; g.beginPath(); g.moveTo(L * 0.22, e * L * 0.15); g.lineTo(L * 0.06, e * L * 0.31); g.stroke(); }
+      g.restore();
+    });
+    lettering(g, 'Koi (two)', kx, ky + 31, 15);
   }
   if (done(11)) {                                            // and where he is in it
     const dx = px + 24, dy = m - s + 13; stroke(g, r, dx - 5, dy - 5, dx + 5, dy + 5, 1.6, 0.2); stroke(g, r, dx - 5, dy + 5, dx + 5, dy - 5, 1.6, 0.2);
@@ -311,6 +328,95 @@ attribute vec3 aOffset; attribute float aShade;
 uniform vec3 uAt; uniform mat3 uTurn;
 varying vec3 vPos; varying vec2 vUv; varying float vShade;
 void main() { vPos = uTurn * position + uAt + aOffset; vUv = uv; vShade = aShade; gl_Position = projectionMatrix * viewMatrix * vec4(vPos, 1.0); }`;
+
+// --- two koi, under the broken bridge ---------------------------------------------------------------------
+// Two koi swim round and round in the chasm north of the tower, between the end of the broken bridge and the end of
+// the one that comes to meet it, as if the chasm held water. They are in ink like everything else: one pale with a few
+// dark patches, one dark with a pale saddle. Nothing points to them. A visitor who walks to the end of the bridge, where
+// there is no balustrade, and looks down, sees them come out from under their feet; they can be seen from the belvedere
+// below it too. The owner chose the place (2 January 2027): "something people can find without getting their face
+// rubbed in it". A corner of the well was tried first and dropped: a balustrade's coping hides whatever is more than
+// about fifty degrees below level, so nothing in the well can be looked down on, only across at, and there the koi
+// were small and lost in the hatching.
+//
+// There is one pair, not a pair to every period of the tower, and they are always the same distance below the eye of
+// whoever is looking (the owner, the same day): so each visitor has their own pair, at their own height, and two people
+// on different floors do not see them in the same place. Where they are on their round comes from the clock, as the
+// loose sheet's place does, so at least they are at the same point of it for everybody.
+//
+// Their round keeps between the two bridges' ends and their broken stones, which are at z = -26.2 and -29.8, but for the
+// tip of a tail, and that only at the height of the stones, where nobody is placed to see it. They are not solid, and
+// nothing of this tower's is in their way (a test says so, test/papers.json). If the bridge is changed, look at this again.
+const KOI = { x: 0, z: -28, round: 1.65, deep: 5, long: 1.05, lap: 52, beat: 2.1, swing: 0.15, line: 0.016 };      // the middle of their round, and how wide it is; metres below the eye; a fish's length; seconds to go round, and to one stroke of the tail; how far the tail swings, and how thick a fish's outline is, in lengths
+// Where each is at a time by the clock (seconds): how far round (radians, from the east by the south), how far from the
+// middle, how far above or below the other, and where it is in the stroke of its tail. The second keeps about half a round
+// from the first, a little nearer the middle, and neither keeps exactly to anything.
+function koiAt(t) {
+  const part = (period, shift = 0) => TAU * (t % period) / period + shift;
+  return [0, 1].map((i) => ({
+    a: part(KOI.lap) + i * (PI + 0.35 * Math.sin(part(67))),
+    r: KOI.round + (i ? -0.16 : 0.1) + 0.1 * Math.sin(part(37, i * 2)),
+    y: (i ? -0.14 : 0.1) + 0.06 * Math.sin(part(23, i)),
+    beat: part(KOI.beat, i * 1.3),
+  }));
+}
+let paintKoi = () => {};                                   // set by furnish; puts them where they are for this frame (90-walk.js calls it)
+// A koi is built straight, nose at z = 0.5 and the root of its tail at -0.42, in lengths; this bends it along its round
+// and sends the stroke of its tail down it, and then it is inked like anything else (the fragment shader is the ink's own).
+const KOI_VERTEX = /* glsl */`
+attribute vec4 aEdge; attribute vec4 aParam;
+uniform vec4 uFish;            // how far round its middle is; how far from the middle of the round; its height; where its tail is in its stroke
+uniform vec4 uPond;            // the middle of the round (x, z); how long a fish is; how far its tail swings
+uniform float uHull;           // more than nothing for the fish's outline: the same shape a little swollen, seen from within, and all ink
+varying vec3 vPos; varying vec3 vN; varying vec2 vUv; varying vec4 vEdge; varying vec4 vParam; varying vec3 vTint;
+void main() {
+  vTint = vec3(-1.0);
+  float size = uPond.z, back = clamp((0.3 - position.z) / 1.1, 0.0, 1.0);      // the head is nearly still, and the tail swings most
+  float amp = uPond.w * back * back, ph = uFish.w + position.z * 5.5;
+  float side = amp * sin(ph), slope = amp * 5.5 * cos(ph) - 2.0 * uPond.w * back / 1.1 * sin(ph);
+  float bend = atan(slope), cb = cos(bend), sb = sin(bend);
+  vec3 n = vec3(normal.x * cb + normal.z * sb, normal.y, normal.z * cb - normal.x * sb);
+  float a = uFish.x + position.z * size / uFish.y;
+  vec3 away = vec3(cos(a), 0.0, sin(a)), on = vec3(-away.z, 0.0, away.x);      // from the middle of the round, and the way it swims
+  vec3 p = vec3(uPond.x, uFish.z + position.y * size, uPond.y) + away * (uFish.y + (position.x + side) * size);
+  vN = n.x * away + vec3(0.0, n.y, 0.0) + n.z * on;
+  p += normalize(vN) * uHull * size; vPos = p;
+  vUv = uv * size; vEdge = uHull > 0.0 ? vec4(1000.0) : aEdge * size; vParam = uHull > 0.0 ? vec4(0.0, 3.0, 0.0, 0.0) : aParam;
+  gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+}`;
+// One koi's shape. `dark` says which parts of its back are dark: (how far along, from 1 at the nose to 9 at the tail; how
+// far round, 0 to 4 across the back from its right side to its left).
+function koiShape(dark) {
+  const b = makeBuilder(2), SIDES = 10, pale = -0.3, deep = 0.72;
+  // Rings from the nose back: [how far along, half its width, half its height, the height of its middle].
+  const rings = [[0.5, 0.012, 0.012, 0], [0.46, 0.05, 0.04, 0], [0.38, 0.085, 0.07, 0.005], [0.26, 0.115, 0.1, 0.01], [0.1, 0.13, 0.125, 0.015], [-0.06, 0.12, 0.12, 0.012], [-0.2, 0.09, 0.1, 0.008], [-0.32, 0.055, 0.075, 0.004], [-0.42, 0.028, 0.055, 0], [-0.44, 0.004, 0.03, 0]];
+  const ringAt = ([z, rx, ry, cy], t) => [rx * Math.cos(t), cy + ry * Math.sin(t), z];
+  rings.forEach((B, m) => {
+    if (!m) return;
+    const A = rings[m - 1], rm = (A[1] + A[2] + B[1] + B[2]) / 4;
+    const n = (t) => {                                     // which way the skin faces: square to the ring and to the line from ring to ring, and outward (as for the cowl, 80-visitors.js)
+      const a = ringAt(A, t), c = ringAt(B, t), u = ringAt(A, t + 0.01), v = ringAt(A, t - 0.01), ring = [u[0] - v[0], u[1] - v[1], u[2] - v[2]], along = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const x = [ring[1] * along[2] - ring[2] * along[1], ring[2] * along[0] - ring[0] * along[2], ring[0] * along[1] - ring[1] * along[0]], way = x[0] * Math.cos(t) + x[1] * Math.sin(t) >= 0 ? 1 : -1;
+      return [x[0] * way, x[1] * way, x[2] * way];
+    };
+    for (let i = 0; i < SIDES; i++) {
+      const t0 = i * TAU / SIDES, t1 = t0 + TAU / SIDES;
+      b.quad(ringAt(A, t0), ringAt(A, t1), ringAt(B, t1), ringAt(B, t0), { face: n((t0 + t1) / 2), normals: [n(t0), n(t1), n(t1), n(t0)], round: 1, ink: [0, 0, 0, 0],
+        uv: [[t0 * rm, A[0]], [t1 * rm, A[0]], [t1 * rm, B[0]], [t0 * rm, B[0]]], shade: i < 5 && dark(m, i) ? deep : pale });
+    }
+  });
+  // Fins. The two by the head, swept back, are what says "koi" from above; two smaller further back; a line of fin along
+  // the back; and a long tail that lies over a little, as a koi's does, so that it is seen from above as well as from beside.
+  const fin = (p, face, ink) => b.quad(...p, { face, ink, shade: pale });
+  for (const e of [-1, 1]) {
+    fin([[e * 0.1, -0.02, 0.31], [e * 0.24, -0.04, 0.26], [e * 0.31, -0.05, 0.17], [e * 0.105, -0.02, 0.26]], [0, 1, 0], [1, 1, 0, 0]);      // by the head: rounded, in two pieces
+    fin([[e * 0.105, -0.02, 0.26], [e * 0.31, -0.05, 0.17], [e * 0.27, -0.05, 0.09], [e * 0.11, -0.02, 0.21]], [0, 1, 0], [0, 1, 1, 0]);
+    fin([[e * 0.09, -0.06, -0.01], [e * 0.08, -0.06, -0.09], [e * 0.19, -0.09, -0.17], [e * 0.17, -0.08, -0.06]], [0, 1, 0], [0, 1, 1, 1]);
+    fin([[0, 0.12, 0.14], [0, 0.185, 0.04], [0, 0.16, -0.18], [0, 0.1, -0.24]], [e, 0, 0], [1, 1, 1, 0]);
+    fin([[0, 0.03, -0.4], [e * 0.1, 0.04, -0.56], [e * 0.17, 0.05, -0.74], [0, 0.02, -0.6]], [0, 1, 0], [1, 1, 1, 0]);       // the tail: two lobes, spread
+  }
+  return b.geometry(true);
+}
 
 // --- shelves, doors and windows -------------------------------------------------------------------
 function drawShelves(g, W, H, r) {
@@ -712,5 +818,23 @@ function furnish() {
       at.set(p.x, looseY(p.y, LOOSE.climbed), p.z); turn.setFromMatrix4(m4.makeRotationFromEuler(euler.set(p.tip, p.yaw, p.roll)));
     };
     fall(); animated.push(fall);
+  }
+
+  // ----- the koi: two meshes, since each is patched in its own way and is in its own place. For a visitor who has asked
+  // for less motion they hang where they are, as fish do.
+  {
+    const shapes = [koiShape((m, i) => (m === 3 && (i === 1 || i === 2)) || (m === 5 && i >= 2) || (m === 6 && i >= 1 && i <= 3) || (m === 8 && i >= 1 && i <= 3)), koiShape((m, i) => m >= 2 && !(m === 4 && i >= 1 && i <= 3) && !(m === 7 && i === 2))];
+    const uPond = { value: new THREE.Vector4(KOI.x, KOI.z, KOI.long, KOI.swing) };
+    const fish = shapes.map((geometry) => {
+      const uFish = { value: new THREE.Vector4() };
+      // Drawn twice: itself, and its outline, which the ink's own way of finding a round thing's edge makes too thin to
+      // pick a fish out from what is behind it (seen in pictures, 2 January 2027).
+      for (const hull of [0, KOI.line]) {
+        const mesh = new THREE.Mesh(geometry, new THREE.ShaderMaterial({ vertexShader: KOI_VERTEX, fragmentShader: INK_FRAGMENT, side: hull ? THREE.BackSide : THREE.FrontSide, uniforms: { ...inkUniforms, uFish, uPond, uHull: { value: hull } } }));
+        mesh.frustumCulled = false; mesh.renderOrder = 4; scene.add(mesh);
+      }
+      return uFish.value;
+    });
+    paintKoi = () => koiAt(REDUCED ? 20 : wallClock()).forEach((k, i) => fish[i].set(k.a, k.r, camera.position.y - KOI.deep + k.y, k.beat));
   }
 }

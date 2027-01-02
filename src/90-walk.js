@@ -76,6 +76,7 @@ function update(dt) {
 function draw() {
   chooseTowers();                                          // which copies of the tower can be seen from here
   paintFigures();
+  paintKoi();                                              // the koi keep below whoever looks (50-furnish.js)
   renderer.render(scene, camera);
 }
 function frame(t) {
@@ -125,7 +126,7 @@ function installDebug() {
     // (The time of day is another clock: "cfg":{"clock":N} in a spec holds it still, and a stop may set it, with `clock`.)
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
-      if (s.tour) { const stop = tourShot(s.tour); if (!stop) throw new Error('no such stop of a tour: ' + s.tour); if (stop.clock !== undefined) clockReads(stop.clock); delete stop.clock; s = Object.assign(stop, s); }
+      if (s.tour) { const stop = tourShot(s.tour); if (!stop) throw new Error('no such stop of a tour: ' + s.tour); if (stop.clock !== undefined) clockReads(stop.clock); delete stop.clock; papersOn(stop.day); s = Object.assign(stop, s); }
       if (s.after) s.t = (s.t || 0) + s.after;
       const step = 0.016;                                  // a walking view moves the body on by one frame, and the clock with it
       if (s.t !== undefined) clock = s.place !== undefined || s.walk ? s.t - step : s.t;
@@ -168,6 +169,16 @@ function installDebug() {
     // time by the clock (seconds since 1970).
     sphereOff: (wall) => sphereAt(wall).map((a) => { const d = ((a % PI) + PI) % PI; return +(Math.min(d, PI - d) * 180 / PI).toFixed(1); }),
     looseAt,
+    // The koi: how far below the eye each is now; the furthest any part of either goes each way (x least and most, z least
+    // and most), and what there is to walk on or bump into in that at any height, which should be nothing; and how many
+    // seconds they take to go round.
+    koiSwim() {
+      paintKoi(); const reach = KOI.round + 0.3 + (0.15 + KOI.swing) * KOI.long, far = [KOI.x - reach, KOI.x + reach, KOI.z - reach, KOI.z + reach];
+      const inIt = (c) => (c.r ? c.cx + c.r > far[0] && c.cx - c.r < far[1] && c.cz + c.r > far[2] && c.cz - c.r < far[3] : c.x1 > far[0] && c.x0 < far[1] && c.z1 > far[2] && c.z0 < far[3]);
+      const period = (y) => typeof y !== 'number' || (y >= 0 && y < TOWER_H);
+      const below = scene.children.filter((m) => m.material && m.material.uniforms && m.material.uniforms.uHull && !m.material.uniforms.uHull.value).map((m) => +(camera.position.y - m.material.uniforms.uFish.value.z).toFixed(2));
+      return { below, within: far.map((v) => +v.toFixed(2)), floors: floors.filter((f) => period(f.y) && inIt(f)).length, solids: colliders.filter((c) => period(c.y0) && inIt(c)).length, lap: KOI.lap };
+    },
     // The directory's plan: what it says of each portal (its name and number, which storey it is on, and where in the tower it
     // puts the arch), and how far that is from the place people arrive at when they come through that portal, which is just inside it.
     directory: () => directoryEntries().map((e) => { const door = PLACES.find((p) => p[0].toLowerCase() === e.key + ' door'); return { key: e.key, name: e.name, number: e.number, storey: e.bay[0], x: +e.x.toFixed(1), z: +e.z.toFixed(1), door: door ? +Math.hypot(door[1] - e.x, door[2] - e.z).toFixed(1) : null }; }),

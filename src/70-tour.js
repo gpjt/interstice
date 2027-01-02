@@ -51,6 +51,9 @@
 //                                and when the words are pressed, as #clock= after the address does when the page opens, and runs on from
 //                                there. The sheet and the sphere are there at once; the chant takes it up when the phrase being sung is
 //                                over. A stop that gives none leaves that clock as it is, so it carries on from the stop before
+//   day: days since 1 January 1970   the Cartographer's papers are drawn as on that day while the view is at this stop (50-furnish.js),
+//                                and as on the day the page opened on at a stop that gives none: for the few of them that a day brings
+//                                round seldom. A picture's spec that gives "cfg":{"day":N} is overruled by a stop's own
 //   figures: [[x, z, heading, up], ...]   people who are not there: a figure is drawn at each spot, on the stop's floor, facing `heading`
 //                                and looking `up` degrees from level, for judging how figures look without a second device. They are
 //                                gone at the next stop. They are drawings only: they have no names, and nobody else sees them
@@ -84,6 +87,13 @@ const TOURS = {
     ['behind', 'From behind', 0, 6.9, 0, -2, { under: 0.4, figures: [[-0.8, 4, 0, 34], [0, 4, 0, 0], [0.8, 4, 0, -34]] }],
     ['far', 'From along a bridge', 13, 0, 90, -3, { under: 0.4, figures: [[5.2, 0.7, 180, 34], [5.2, 0, 180, 0], [5.2, -0.7, 180, -34]] }],
   ],
+  // The koi under the broken bridge (50-furnish.js), and the Cartographer's word on them: the views the owner chose the
+  // place from (2 January 2027). The desk is shown on a day when both his plan and his erratum have them.
+  koi: [
+    ['end', 'The broken bridge', 0, -25.3, 0, -58, { under: STOREY + 0.4 }],
+    ['belvedere', 'From the belvedere', 0, -22.1, 0, -40, { under: 0.4 }],
+    ['desk', 'His plan, and his erratum', 2.45, -17.5, 0, -46, { under: 2 * STOREY + 0.4, zoom: 1.5, day: 20831, tall: [2.78, -17.35, 0, -44, 1] }],
+  ],
 };
 
 // The climb comes round: a stop whose floor is above the tower's one period would be put in the copy overhead, and brought
@@ -104,7 +114,7 @@ const tour = (() => {
 // The shot tool's shots are the same shape, which is how one row serves a picture and a tour.
 function tourView(row) {
   const more = row[6] || {}, tall = more.tall && camera.aspect < 1, v = tall ? more.tall : row.slice(2, 6);
-  return { walk: [v[0], v[1]], yaw: v[2], pitch: v[3] || 0, under: more.under, t: more.t, clock: more.clock, zoom: (tall ? more.tall[4] : more.zoom) || 1, figures: more.figures || [] };
+  return { walk: [v[0], v[1]], yaw: v[2], pitch: v[3] || 0, under: more.under, t: more.t, clock: more.clock, zoom: (tall ? more.tall[4] : more.zoom) || 1, figures: more.figures || [], day: more.day };
 }
 // The view of a stop named as an address names it ('tower.gallery'), or null. For the test hooks in 90-walk.js. If that
 // tour is the one open, the tour goes to the stop as it does for a visitor, so that the bar in the picture, and the address,
@@ -123,6 +133,7 @@ function tourGo(step) {
   if (v.t !== undefined) clock = v.t;
   if (v.clock !== undefined) clockReads(v.clock);
   camera.zoom = v.zoom; camera.updateProjectionMatrix();
+  papersOn(v.day);                                         // the Cartographer's papers, as on the stop's day, or the day the page opened on
   others = v.figures.map(([x, z, heading, up]) => ({ x, y: groundAt(x, z, v.under), z, yaw: heading * PI / 180, pitch: (up || 0) * PI / 180, s: 1, tall: 1, bob: 0, colour: '#ffffff' }));       // the stop's stand-ins (80-visitors.js draws them)
   $('tourName').textContent = row[1]; $('tourCount').textContent = (tour.at + 1) + ' of ' + n;       // the words are this file's own, and are put in as text
   const address = new URL(location.href); address.searchParams.set('tour', tour.name + '.' + row[0]);       // only the tour's part of the address changes
