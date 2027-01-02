@@ -3,7 +3,7 @@
 // wwwad-core's shared code: wwwad-voice.js works the microphone and plays
 // the people nearby, and wwwad-sound.js is the loudspeaker, the microphone
 // button and the menu a visitor works them with. This file tells them about
-// this place. AGENTS.md, "Voice", says what may be changed here and what may
+// this place. docs/SOUND.md says what may be changed here and what may
 // not; node_modules/wwwad-core/docs/VOICE.md is the guide.
 //
 // A visitor who has joined in hears the others who have, each quieter with
@@ -19,13 +19,16 @@
 // ===========================================================================
 
 // How voices sound in this place, and how loud they and the tower's own sound are: the owner's numbers, found by ear on
-// the deployed site with someone talking to him (22 December 2026), and nobody else's. He moves the sliders in the sound
-// menu, opens "Advanced", presses "Copy settings as JSON", and what it copied is put here whole, in place of what is
-// here. The voice code takes its own numbers from it (`tune`: a long, bright echo, as a tall well of stone gives, and
-// how much the far ear hears of someone to one side) and the sound controls take theirs (`mix`: the tower's own sound as
-// it is made in 70-sound.js, and voices at 65% of full, since this is a quiet place). Both sliders in the menu read 100%
-// at this mix. After a change here he presses "Reset the mix" and "Reset advanced" in his own browser, which still
-// remembers his sliders, or he hears the mix twice over. Do not change these without him.
+// the deployed site with someone talking to him (22 December 2026), and nobody else's. He signs in and joins in, and then
+// opens the site with ?sound=tune after its address, which adds "Tuning" to the sound menu (a visitor is not shown it);
+// he moves the sliders, presses "Copy settings as JSON" before leaving the page, and what it copied is put here whole,
+// in place of what is here. The voice code takes its own numbers from it (`tune`: a long, bright echo, as a tall well of
+// stone gives, and how much the far ear hears of someone to one side) and the sound controls take theirs (`mix`: the
+// tower's own sound as it is made in 70-sound.js, and voices at 65% of full, since this is a quiet place). Both sliders
+// in the menu read 100% at this mix. After a change here he presses "Reset the mix" in his own browser, which still
+// remembers the two sliders at the top, or he hears the mix twice over. The numbers under "Tuning" are remembered by no
+// browser (since 2 January 2027; until then the section was "Advanced", and every visitor who had joined in had it).
+// Do not change these without him. docs/SOUND.md has the whole of it.
 const SOUND_SETTINGS = {"backgroundPercent":100,"voicesPercent":65,"farEar":0.3,"farDelay":true,"farDelayMs":1,"reverb":0.15,"reverbSeconds":3,"reverbBright":12000,"reverbDelayMs":25,"reverbFar":0.2};
 
 let voice = null;                                          // voice chat, once the page has a connection to ask

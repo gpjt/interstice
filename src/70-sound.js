@@ -79,7 +79,7 @@ function soundPlaying() { return sound.ctx && sound.on ? +(sound.out.gain.value 
 // The controls count nobody as having pressed anything until something like a press reaches the window.
 function soundAsked() { if (sound.ctx || !soundControls) return; dispatchEvent(new PointerEvent('pointerup')); if (!soundControls.on) document.querySelector('.wwwad-sound-on').click(); }
 
-// Music that is a file beside the page (static/sounds; AGENTS.md, "Pictures, models and sounds"): what a portal lets
+// Music that is a file beside the page (static/sounds; docs/FILES.md): what a portal lets
 // through when its world has music of its own. It is asked for as the page starts, like the pictures, and is not needed:
 // until it has come, and if it never does, that portal is silent. Tallowwick's is a lute, from that site's owner, made
 // to be played round and round: its end runs straight into its beginning, with nothing laid over the join (the owner,

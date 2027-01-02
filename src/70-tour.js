@@ -5,8 +5,8 @@
 // the link opens the page at a view of it with two arrows to step through
 // the others. It is how they look at work on a phone without having to walk
 // to it, and how the two of you come back to the same view after each
-// change. AGENTS.md, "Showing the owner", says when to make one and what
-// goes in it.
+// change. AGENTS.md, "Showing the owner", and docs/SHOWING.md say when to
+// make one and what goes in it.
 //
 //   ?tour=tower              the first stop of the tour called tower
 //   ?tour=tower.gallery      that tour, at its stop called gallery
@@ -43,7 +43,9 @@
 //                                more plainly (40-scene.js), and brought near it is still the plain drawing: look at the picture
 //   t: seconds                   the page's own clock is put to this on arriving, and again when the bar's words are pressed: for something
 //                                that moves, a second or two before the moment worth seeing, so that it need not be waited for. It is
-//                                the clock the portals' pictures move by, and the ink's own slight drift
+//                                the clock the portals' pictures move by, and the ink's own slight drift. A stop with none puts the view
+//                                back and leaves that clock running: pressing its words starts nothing again. So a stop with
+//                                anything in its view that moves by that clock wants a `t`, 0 if no moment is better than another
 //   clock: seconds               the other clock, the one every visitor shares: the time of day, which places the loose sheet, sets the
 //                                armillary sphere's rings and chooses the chant's phrase (50-furnish.js). It is put to this on arriving
 //                                and when the words are pressed, as #clock= after the address does when the page opens, and runs on from
@@ -90,7 +92,8 @@ for (const [name, stops] of Object.entries(TOURS)) for (const row of stops) if (
 
 // Which tour was asked for, by the page's address: the tour's name, then a stop's if one is named. A stop's name need only be
 // its own within its tour, since the address always says both. What the address says is only ever looked up in the lists
-// above: a name that is not there opens the page as usual.
+// above. A tour's name that is not there opens the page as usual. A stop's name that is not in its tour opens the tour at its
+// first stop, alone as any tour is: a link whose stop has since been renamed still shows the owner the tour.
 const tour = (() => {
   const asked = String(new URLSearchParams(location.search).get('tour') || '');
   const [name, stop] = asked.split('.'), stops = Object.hasOwn(TOURS, name) ? TOURS[name] : null;

@@ -13,7 +13,7 @@
 // the scene changes: every niche is a portal waiting to happen. There are
 // forty-eight. The new one is on the directory's plan on the Concourse without
 // being drawn there (50-furnish.js): look at it, since its name is placed by rule. The tests name the portals there
-// are, and must be told of it; AGENTS.md says which ("Adding a portal touches more than its line").
+// are, and must be told of it; docs/BUILDING.md says which ("Adding a portal touches more than its line").
 //
 // What is seen through a portal is the one thing here in colour. It is a
 // picture of the place it leads to, a file beside the page, shown as if it

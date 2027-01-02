@@ -725,7 +725,7 @@ only way to judge the motion.
   each result was compared with a figure worked out beforehand from the
   plan (the figure is in each route's name).
 - **Tours, for the owner to look at work as it is made** (1 January
-  2027, the same browser; `AGENTS.md`, "Showing the owner").
+  2027, the same browser; `docs/SHOWING.md`).
   `?tour=tower` after the address opens the page alone at a view,
   with a bar to step between views. It is the means and not a tour
   of the place: the one list, `tower`, has two stops for the tests
@@ -786,6 +786,16 @@ only way to judge the motion.
   the middle of the cowl's opening (`EYES`): keep it there. Nothing
   about any of this changes what a page sends: the look was already
   sent.
+- **"Tuning", the build's checks and the shorter `AGENTS.md`**
+  (2 January 2027, the same browser; `wwwad-core` at `c8f8e23`).
+  `npm test` passed whole on the new pin, and `npm run check` with
+  the size check in it. The sound menu was looked at in pictures at
+  a phone's shape and a desktop's, for someone who had joined in:
+  no "Tuning" at the plain address; at `?sound=tune`, "Tuning" open
+  with its controls, in ink; and a number moved there back at the
+  site's own after a reload, with nothing of it kept in the
+  browser. `docs/SHARED.md` has the whole account. **Not checked:**
+  how it sounds, which is the owner's, and the deployed site.
 - **Voice, and the sound under the shared loudspeaker** (22 December
   2026, the same browser): `npm run test:voice` passed, in two
   browsers against the real server. It shows that the loudspeaker
@@ -944,7 +954,12 @@ the template and core, the owner took up with core's agent himself
 on 2 January 2027: "I'll have the convo with core now". It is not
 this site's to pass on or to raise again; what comes of it will
 arrive, if it does, as a change to the template. The suggestion as
-it stood can be read with `git show 54d0a55:docs/DESIGN.md`.)
+it stood can be read with `git show 54d0a55:docs/DESIGN.md`. What
+came of it arrived the same day, as the template's entry "the voice
+numbers are the owner's 'Tuning', shown only at `?sound=tune`": the
+section that was "Advanced" is out of a visitor's sight, and sliders
+for a site's own sounds stay the site's to make for a while when
+something is being chosen. `docs/SOUND.md`, "Tuning", has it.)
 
 - **The Cartographer's figure** is to move out of the site, once the
   shared code lets each visitor, and so each bot, bring an avatar of
@@ -958,8 +973,7 @@ it stood can be read with `git show 54d0a55:docs/DESIGN.md`.)
 
 - **What a floor or a wall does to a voice: not here, for now.** The
   shared code can be told what lies between two people (`between`;
-  `AGENTS.md`, under what is not yours to change, has where its
-  guide is). Here a voice carries 24 m and the storeys are 7 m
+  `docs/SOUND.md` has where its guide is). Here a voice carries 24 m and the storeys are 7 m
   apart, so people on different floors hear each other as if no
   floor lay between. Told of it, the owner (30 December 2026):
   "Let's put the wall-aware sound on our list. Provisionally we

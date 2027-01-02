@@ -19,7 +19,9 @@ It began as a copy of
 
 You will almost certainly build with a coding agent. `AGENTS.md` is
 written for it, whichever one you use: the rules of the project, the
-commands, and where things are.
+commands, and where things are. It is kept short on purpose, since
+some agents load only the first part of such a file, and it points
+to a guide under `docs/` for each kind of work.
 
 ## Starting
 
@@ -135,7 +137,7 @@ and how your phone gets onto the network, and ask it to help.
 Your agent will send you links that open the page at a view of what
 it has just made: `?tour=tower` after the address opens the first of
 a few views, with nobody else there and arrows to step through them
-(`src/70-tour.js`, and "Showing the owner" in `AGENTS.md`). The tour
+(`src/70-tour.js`, and `docs/SHOWING.md`). The tour
 called `tower` has two views only, which the tests use; others come
 and go with whatever is being tried.
 
@@ -208,7 +210,10 @@ a list of friends, or everyone but a list of those you keep out.
   real.
 - `docs/DESIGN.md` what the place is.
 - `AGENTS.md` instructions for a coding agent; `CLAUDE.md` only points
-  to it.
+  to it. Its guides are in `docs/`: `SHOWING.md`, `BUILDING.md`,
+  `TESTS.md`, `FIGURES.md`, `FILES.md`, `SOUND.md`, `PUBLISHING.md`
+  and `SHARED.md`. `agents-size.mjs` keeps it short enough for every
+  agent to load whole (part of `npm run check`).
 
 The code for presence, chat, voice, sign-in and the server is
 [wwwad-core](https://github.com/gpjt/wwwad-core), and for walking

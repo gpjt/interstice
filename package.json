@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "scripts": {
     "build": "node build.mjs",
-    "check": "npm run build && node --check dist/app.mjs",
+    "check": "npm run build && node --check dist/app.mjs && node agents-size.mjs",
     "serve": "npm run build && node node_modules/wwwad-core/scripts/serve.cjs --port 8780",
     "smoke": "npm run check && node node_modules/wwwad-walk/test/tools/prod.cjs desktop",
     "test:page": "node build.mjs && node node_modules/wwwad-walk/test/tools/prod.cjs desktop && node node_modules/wwwad-walk/test/tools/prod.cjs touch && node node_modules/wwwad-walk/test/tools/live.cjs desktop && node node_modules/wwwad-walk/test/tools/live.cjs touch && node node_modules/wwwad-core/test/tools/fail.cjs",
@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#47b8c793fad51ed40a48b3617f858395a6d3c5c3628eccbbe525e9de8268bcb4",
+    "wwwad-core": "github:gpjt/wwwad-core#c8f8e2311b67945fb1abc0567274c79a4518b4baba73b2e22db1e00fa6586ddf",
     "wwwad-walk": "github:gpjt/wwwad-walk#6ef3ccb8180cf0c23b585021e1c8cdabb97d64751a6d4c0e1a8debc51b400fac"
   },
   "devDependencies": {

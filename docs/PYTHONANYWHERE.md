@@ -318,7 +318,10 @@ pa website reload --domain $USER.pythonanywhere.com
 ```
 
 When the commit of `wwwad-core` in `package.json` has changed, install
-the server again as well:
+the server again as well. (The build refuses until `npm ci` has been
+run, so the lines above stop at the build and say so. Its `NOTE`
+about a server with nothing installed is for a machine of your own:
+here the server is in the `wwwad` environment, and it can be left.)
 
 ```
 cd ~/$WWWAD_SITE && git pull && npm ci --omit=dev && npm run build
