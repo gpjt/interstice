@@ -934,55 +934,17 @@ only way to judge the motion.
 ## To come back to
 
 Things the owner has said he means to return to, kept here so that
-they are not lost. As of 1 January 2027: one may be passed on,
-later; one waits on avatars; and one is decided against for now, and
-may be looked at again. (A fourth, a figure's head that shows where
-its visitor looks, was built on 1 January 2027: "Decisions", below.)
-
-- **Sliders for a site's own sound, under "Advanced" in the sound
-  menu**: a suggestion for whoever keeps the template and core, to
-  pass on and not to build here. It came of taking the trial
-  switches out of this site and Hainmoor (23 December 2026), when
-  the owner said: "We can potentially put sliders into advanced
-  settings for the important ones, no?" That section of the sound
-  menu is the shared code's (`wwwad-core`'s `wwwad-sound.js`), and a
-  site cannot add to it. What would be asked of whoever keeps the
-  template and core: that a site may hand the sound controls numbers
-  of its own (a name, a range, what it is as built, and something to
-  call when it moves), shown under "Advanced" beside the voice
-  code's, given back by "Copy settings as JSON" and put back by
-  "Reset advanced"; and that "Advanced" not be hidden from a visitor
-  who cannot speak when a site has such numbers, since trying is
-  mostly done on a server with no sign-in. Here the chant's loudness
-  is perhaps the one number worth a slider (Hainmoor named several
-  of its own). One thing to say with it: a slider is remembered by
-  the browser, as a switch in the address was not, which is the trap
-  the mix already has (`AGENTS.md`, "Voice": "Reset the mix").
-
-  He asked to be reminded of it once the template update then on its
-  way had been taken in: "you can remind me that we should pass the
-  sliders suggestion on to the template side. Please document that
-  in our to do list so that it doesn't get dropped". That update
-  (the microphone fix, `wwwad-core` `39b4d7e`) was taken in the same
-  day and he was reminded. His answer: "Please log it as a future
-  item; there may be other stuff we should do first." Not yet passed
-  on. Since then the template has
-  advice of its own (its entry of 26 December 2026, "sliders for the
-  owner to balance a place's sounds", read on 30 December 2026),
-  which goes the other way: a temporary panel of the site's own,
-  shown only when asked for, nothing remembered, and "Do not put
-  your sliders into the shared menu". Told so, the owner kept it
-  pending (30 December 2026): "I think that we should keep our
-  sliders suggestion pending. I need to decide which direction I
-  prefer." So it is not passed on and not withdrawn, until he has
-  chosen between the two ways. Raise it when he asks what is on this
-  list (done on 31 December 2026, when it was still pending). When
-  he says to pass it on, write it as an entry in a new
-  `TEMPLATE-NOTES.md` for him to hand over, and tell him that
-  Hainmoor's agent holds the same suggestion, so that it is not sent
-  twice. (Until 1 January 2027 the whole of this was written out
-  only in Hainmoor's repository, which is no longer this site's
-  agent's to read: `AGENTS.md`, near its top.)
+they are not lost. As of 2 January 2027: one waits on avatars; and
+one is decided against for now, and may be looked at again. (Two
+more have left the list. A figure's head that shows where its
+visitor looks was built on 1 January 2027: "Decisions", below. And
+the suggestion of sliders for a site's own sounds under "Advanced"
+in the shared sound menu, which was to be passed to whoever keeps
+the template and core, the owner took up with core's agent himself
+on 2 January 2027: "I'll have the convo with core now". It is not
+this site's to pass on or to raise again; what comes of it will
+arrive, if it does, as a change to the template. The suggestion as
+it stood can be read with `git show 54d0a55:docs/DESIGN.md`.)
 
 - **The Cartographer's figure** is to move out of the site, once the
   shared code lets each visitor, and so each bot, bring an avatar of

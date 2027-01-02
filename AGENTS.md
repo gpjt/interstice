@@ -31,15 +31,16 @@ it only when I ask." So:
 - Where these notes say a thing was done or tried "here and at
   Hainmoor", that is what happened then. It says nothing of Hainmoor
   since, and nothing there is this site's agent's to check.
-- What was written out only in Hainmoor's repository and is needed
-  here has been copied into `docs/DESIGN.md`, "To come back to" (the
-  sliders suggestion). If a note here still sends you to a file of
-  Hainmoor's for something you need, ask the owner for it.
-- Two things on that list are Hainmoor's as well (the head that
-  shows the gaze, and the sliders suggestion). Each site's agent
-  keeps its own account; when one is taken up, ask the owner whether
-  it is being done at Hainmoor too, so that the two do not go
-  different ways by accident.
+- If a note here still sends you to a file of Hainmoor's for
+  something you need, ask the owner for it.
+- Two things that were on this site's list ("To come back to" in
+  `docs/DESIGN.md`) were Hainmoor's as well, and both have left it:
+  the head that shows the gaze was built here on 1 January 2027,
+  and the sliders suggestion the owner took up with core's agent
+  himself on 2 January 2027. If something shared between the two
+  sites comes up again, ask the owner whether it is being done at
+  Hainmoor too, so that the two do not go different ways by
+  accident.
 - The picture in Hainmoor's portal was taken from its scene
   (`docs/DESIGN.md`, "The portal pictures"). To take it again is to
   ask the owner first, as for any other site's.
